@@ -122,7 +122,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             }
             possibleWordsFromBigrams.Distinct().ToList();
             possibleWordsFromBigrams = possibleWordsFromBigrams.OrderBy(x => random.Next()).ToList();
-        }
+        } 
 
         private void MergeWordsForTest()
         {
