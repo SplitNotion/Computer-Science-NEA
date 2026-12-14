@@ -37,6 +37,8 @@
             lblCapsLockOnWarning = new Label();
             testTimer = new System.Windows.Forms.Timer(components);
             lblTimerDisplay = new Label();
+            lblRawWPMResult = new Label();
+            label1 = new Label();
             keyboardPanel.SuspendLayout();
             SuspendLayout();
             // 
@@ -119,11 +121,33 @@
             lblTimerDisplay.Text = "30";
             lblTimerDisplay.Visible = false;
             // 
+            // lblRawWPMResult
+            // 
+            lblRawWPMResult.AutoSize = true;
+            lblRawWPMResult.Font = new Font("Trebuchet MS", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRawWPMResult.Location = new Point(26, 252);
+            lblRawWPMResult.Name = "lblRawWPMResult";
+            lblRawWPMResult.Size = new Size(249, 100);
+            lblRawWPMResult.TabIndex = 7;
+            lblRawWPMResult.Text = "WPM:";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Trebuchet MS", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(72, 426);
+            label1.Name = "label1";
+            label1.Size = new Size(133, 59);
+            label1.TabIndex = 8;
+            label1.Text = "Raw:";
+            // 
             // PracticeTestPage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlDarkDark;
+            Controls.Add(label1);
+            Controls.Add(lblRawWPMResult);
             Controls.Add(lblTimerDisplay);
             Controls.Add(lblCapsLockOnWarning);
             Controls.Add(lbltypedWordProgressCounter);
@@ -148,5 +172,7 @@
         private Label lblCapsLockOnWarning;
         private System.Windows.Forms.Timer testTimer;
         private Label lblTimerDisplay;
+        private Label lblRawWPMResult;
+        private Label label1;
     }
 }

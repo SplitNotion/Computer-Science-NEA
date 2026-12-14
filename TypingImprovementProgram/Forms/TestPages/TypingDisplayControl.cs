@@ -162,7 +162,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                     Characters.RemoveAt(Characters.Count - 1); // removes extra space at end of test
                 }
             }
-            Invalidate();
+            Refresh();
         }
 
 

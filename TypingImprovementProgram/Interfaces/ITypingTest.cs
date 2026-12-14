@@ -10,6 +10,8 @@ namespace TypingImprovementProgram.Interfaces
     {
         int incorrectCounter { get; }
         int totalCharacterAttempts { get; }
+        int TotalCorrectWordCharacters { get; }
+        int TotalCharacters {  get; }
         int totalWords { get; }
         int userID { get; }
         double totalTestSeconds { get; }

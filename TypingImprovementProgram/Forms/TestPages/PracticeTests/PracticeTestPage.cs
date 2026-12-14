@@ -32,14 +32,18 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public int typedWords { get; set; }
         public int userID { get; set; }
         public double totalTestSeconds { get; set; }
+        public int totalCorrectWordCharacters { get; set; }
         int currentIndex = 0;
         private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
         private bool timerInUse = false;
         private int remainingTime;
 
+        public int TotalCharacters => totalCharacters;
+        public int TotalCorrectWordCharacters => totalCorrectWordCharacters;
         public int TotalWords => totalWords;
         public int TypedWords => typedWords;
         public string TestNote => "Practice Test";
+
 
 
 
@@ -56,9 +60,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
             TabStop = true;
 
             Controls.Add(display);
-
-            totalCharacters = display.TotalCharacters;
-            totalWords = display.TotalWords;
 
             KeyPress += PracticeTestPage_KeyPress; // calls key press method
         }
@@ -99,13 +100,16 @@ namespace TypingImprovementProgram.Forms.SetupPages
             keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
 
             display.MakeDisplayReady();
+            totalCharacters = display.TotalCharacters;
             totalWords = display.TotalWords;
             UpdateProgressLabel();
+            lblPracticeTestPage.Text = TestNote.ToUpper();
 
             display.Invalidate(); // calls to redraw (e.g. OnPaint method)
             this.Focus();
-
         }
+
+
 
         public void UpdateProgressLabel()
         {
@@ -122,6 +126,9 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         private void PracticeTestPage_KeyPress(object? sender, KeyPressEventArgs e) // method which reacts to each keypress
         {
+            char? incorrectCharacter = null;
+            int correctWordCharacters = 0;
+
             if (currentIndex == 0)
             {
                 typingTestManager.StartTiming();
@@ -134,13 +141,10 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 }
             }
 
-            char? incorrectCharacter = null;
-
             if (testFinished)
             {
                 return;
             }
-
 
             #region Backspace Key Function
             // allows for backspace, however disallowing over space between words
@@ -159,12 +163,11 @@ namespace TypingImprovementProgram.Forms.SetupPages
                         keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
                     }
                 }
-                display.Invalidate();
+                display.Refresh();  
                 return;
             }
             #endregion
 
-            totalCharacterAttempts++;
             totalCharacterAttempts++;
 
             if (currentIndex < display.Characters.Count)
@@ -172,7 +175,13 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 typingTestManager.RecordKey(display.Characters[currentIndex].Character);
             }
 
-            incorrectCharacter = typingTestManager.CharacterBigramAttributeAssignment(e.KeyChar, currentIndex, display.Characters); // Character Assignment
+            incorrectCharacter = typingTestManager.CharacterBigramAttributeAssignment(e.KeyChar, currentIndex, display.Characters, out correctWordCharacters); // Character Assignment
+            totalCorrectWordCharacters += correctWordCharacters;
+
+            if (incorrectCharacter != null)
+            {
+                incorrectCounter++;
+            }
 
             bool nextCharacterExists = typingTestManager.MoveToNextCharacter(ref currentIndex, display.Characters); // whether test can continue to next character, or test should end
 
@@ -205,7 +214,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                     display.CurrentLine++;
                 }
             }
-            display.Invalidate();
+            display.Refresh();
         }
 
         private void btnContinuePracticeTest_Click(object sender, EventArgs e)

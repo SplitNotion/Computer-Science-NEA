@@ -23,6 +23,8 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         private int userID;
         private string testNote;
         private double totalTestSeconds;
+        private int totalCorrectWordCharacters;
+        private int totalCharacters;
 
         private Dictionary<char, int> letterOpportunities = new Dictionary<char, int>();
         private Dictionary<string, int> bigramOpportunities = new Dictionary<string, int>();
@@ -30,8 +32,14 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         private List<string> hesitatedBigrams = new List<string>();
         private Dictionary<char, int> incorrectLetters = new Dictionary<char, int>();
         private Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
+
+
         public Dictionary<char, (double, bool)> problemLetters { get; private set; } = new Dictionary<char, (double, bool)>();
         public Dictionary<string, (double, bool)> problemBigrams { get; private set; } = new Dictionary<string, (double, bool)>();
+
+        public double testAccuracy;
+        public double netWPM;
+        public double rawWPM;
 
        
         private Dictionary<string, double> testLetters = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
@@ -44,6 +52,9 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             typedWords = typingTest.TypedWords;
             userID = typingTest.userID;
             testNote = typingTest.TestNote;
+            totalCorrectWordCharacters = typingTest.TotalCorrectWordCharacters;
+            totalTestSeconds = typingTest.totalTestSeconds;
+            totalCharacters = typingTest.TotalCharacters;
 
             hesitatedLetters = hesitationAnalyser.hesitatedLetters;
             hesitatedBigrams = hesitationAnalyser.hesitatedBigrams;
@@ -59,23 +70,16 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
         public void AnalyseTest()
         {
-
-            double testAccuracy = ((totalCharacterAttempts - (double)incorrectCounter) / totalCharacterAttempts) * 100;
+            testAccuracy = ((totalCharacterAttempts - (double)incorrectCounter) / totalCharacterAttempts) * 100;
             testAccuracy = Math.Round(testAccuracy, 2);
             
-            double WPM;
-            // changes WPM calculation depending on whether its part of a timed test or not
-            if (typedWords < totalWords)
-            {
-                WPM = typedWords / (totalTestSeconds / 60);
-                WPM = Math.Round(WPM, 1);
-            }
-            else
-            {
-                WPM = totalWords / (totalTestSeconds / 60);
-                WPM = Math.Round(WPM, 1);
-            }
+            netWPM = (totalCorrectWordCharacters / 5.0) *(60.0 / totalTestSeconds);
+            netWPM = Math.Round(netWPM, 1);
 
+            rawWPM = (totalCharacters / 5.0) * (60.0 / totalTestSeconds);
+            rawWPM = Math.Round(rawWPM, 1);
+
+            #region LetterAnalysis
             // Adds total weighting for letters in test
             Dictionary<char, int> letterWeighting = new Dictionary<char, int>(incorrectLetters);  
 
@@ -105,12 +109,11 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                     problemLetters.Add(letter, (errorRate, false));
                 }
             }
+            #endregion
 
-
+            #region BigramAnalysis
             // Adds total weighting for bigrams in test
             Dictionary<string, int> bigramWeighting = new Dictionary<string, int>(incorrectBigrams);
-
-
             foreach (var item in bigramOpportunities)
             {
                 string bigram = item.Key;
@@ -140,8 +143,8 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             // initialises all test data to be saved after data is analysed and finalised
             TestSaver testSaver = new TestSaver(this);
-            testSaver.SaveTest(userID, testNote, (int)WPM, (int)testAccuracy);
-            
+            testSaver.SaveTest(userID, testNote, (int)netWPM, (int)testAccuracy);
+            #endregion
         }
     }
 }

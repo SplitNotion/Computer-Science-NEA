@@ -35,11 +35,14 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public int typedWords { get; set; }
         public int userID { get; set; }
         public double totalTestSeconds { get; set; }
+        public int totalCorrectWordCharacters { get; set; }
         int currentIndex = 0;
         private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
 
+        public int TotalCorrectWordCharacters => totalCorrectWordCharacters;
         public int TotalWords => totalWords;
         public int TypedWords => typedWords;
+        public int TotalCharacters => totalCharacters;
         public string TestNote => "Baseline Test";
 
         // this initialises the typing display control, including its dimensions and position, plus some other fields and variables
@@ -78,7 +81,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
             display.MakeDisplayReady();
 
-            display.Invalidate(); // calls to redraw (e.g. OnPaint method)
+            display.Refresh(); // calls to redraw (e.g. OnPaint method)
             this.Focus();
 
         }
@@ -98,13 +101,14 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         private void BaselineTestPage_KeyPress(object? sender, KeyPressEventArgs e) // method which reacts to each keypress
         {
+            char? incorrectCharacter = null;
+            int correctWordCharacters = 0;
+
             if (currentIndex == 0)
             {
                 typingTestManager.StartTiming();
                 totalTypingTimeStopwatch.Start();
             }
-
-            char? incorrectCharacter = null;
 
             if (testFinished)
             {
@@ -129,19 +133,24 @@ namespace TypingImprovementProgram.Forms.SetupPages
                         keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
                     }
                 }
-                display.Invalidate();
+                display.Refresh();
                 return;
             }
             #endregion
 
             totalCharacterAttempts++;
-
             if (currentIndex < display.Characters.Count)
             {
                 typingTestManager.RecordKey(display.Characters[currentIndex].Character);
             }
 
-            incorrectCharacter = typingTestManager.CharacterBigramAttributeAssignment(e.KeyChar, currentIndex, display.Characters); // Character Assignment
+            incorrectCharacter = typingTestManager.CharacterBigramAttributeAssignment(e.KeyChar, currentIndex, display.Characters, out correctWordCharacters); // Character Assignment
+            totalCorrectWordCharacters += correctWordCharacters;
+
+            if (incorrectCharacter != null)
+            {
+                incorrectCounter++;
+            }
 
             bool nextCharacterExists = typingTestManager.MoveToNextCharacter(ref currentIndex, display.Characters); // whether test can continue to next character, or test should end
 
@@ -174,7 +183,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                     display.CurrentLine++;
                 }
             }
-            display.Invalidate();
+            display.Refresh();
         }
 
 
