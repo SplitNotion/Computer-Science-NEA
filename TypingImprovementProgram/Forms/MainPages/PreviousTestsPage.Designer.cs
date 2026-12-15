@@ -35,7 +35,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Name = "PreviousTestsPage";
-            Size = new Size(1042, 624);
+            Size = new Size(1512, 1113);
             ResumeLayout(false);
         }
 

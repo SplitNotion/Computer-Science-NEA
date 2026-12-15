@@ -17,7 +17,7 @@ namespace TypingImprovementProgram.Forms.MainPages
     {
         private int userID;
 
-        private string difficulty = "mixed";
+        private string difficulty = "Mixed";
         private int testTiming = -1;
         private int testWords = -1;
 
@@ -25,7 +25,6 @@ namespace TypingImprovementProgram.Forms.MainPages
         public PracticePage(int userID)
         {
             InitializeComponent();
-
             this.userID = userID;
             HideCustomLengthInputs();
         }
@@ -59,7 +58,7 @@ namespace TypingImprovementProgram.Forms.MainPages
                 button.BackColor = Color.White;
             }
             btnDifficultyMixed.BackColor = Color.Gray;
-            difficulty = "mixed";
+            difficulty = "Mixed";
         }
 
         private void btnDifficultyEasy_Click(object sender, EventArgs e)
@@ -69,7 +68,7 @@ namespace TypingImprovementProgram.Forms.MainPages
                 button.BackColor = Color.White;
             }
             btnDifficultyEasy.BackColor = Color.Gray;
-            difficulty = "easy";
+            difficulty = "Easy";
         }
 
         private void btnDifficultyMedium_Click(object sender, EventArgs e)
@@ -79,7 +78,7 @@ namespace TypingImprovementProgram.Forms.MainPages
                 button.BackColor = Color.White;
             }
             btnDifficultyMedium.BackColor = Color.Gray;
-            difficulty = "medium";
+            difficulty = "Medium";
         }
 
         private void btnDifficultyHard_Click(object sender, EventArgs e)
@@ -89,7 +88,7 @@ namespace TypingImprovementProgram.Forms.MainPages
                 button.BackColor = Color.White;
             }
             btnDifficultyHard.BackColor = Color.Gray;
-            difficulty = "hard";
+            difficulty = "Hard";
         }
 
         private void btnTimedNone_Click(object sender, EventArgs e)

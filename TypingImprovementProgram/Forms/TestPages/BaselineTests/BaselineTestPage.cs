@@ -43,7 +43,10 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public int TotalWords => totalWords;
         public int TypedWords => typedWords;
         public int TotalCharacters => totalCharacters;
+        public int TotalTypedCharacters => currentIndex - 1;
         public string TestNote => "Baseline Test";
+        public string Difficulty => "Fixed";
+
 
         // this initialises the typing display control, including its dimensions and position, plus some other fields and variables
         public BaselineTestPage(int userID)
@@ -189,28 +192,37 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         private void btnContinueBaselineTest_Click(object sender, EventArgs e)
         {
+            totalBaselineWords += totalWords;
+            totalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
+            hesitationAnalyser.AnalyseHesitaton(typingTestManager.timings);
+            PerformanceAnalyser performanceAnalyser = new PerformanceAnalyser(this, hesitationAnalyser, typingTestManager);
+
+            totalTypingTimeStopwatch.Reset();
+            incorrectCounter = 0;
+            totalCharacterAttempts = 0;
+            totalCorrectWordCharacters = 0;
+            typingTestManager = new TypingTestManager();
+            hesitationAnalyser = new HesitationAnalyser();
+
             display.Characters.Clear();
             currentIndex = 0;
             btnContinueBaselineTest.Visible = false;
             display.CurrentLine = 0;
             typedWords = 0;
 
+
             if (generator.testNumber != 3)
             {
                 testFinished = false;
                 LoadTest();
                 totalWords = display.TotalWords;
-                totalBaselineWords += totalWords;
+                totalCharacters = display.TotalCharacters;
+               // totalBaselineWords += totalWords;
                 UpdateProgressLabel();
             }
 
             else
             {
-                totalBaselineWords += totalWords;
-                totalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
-                hesitationAnalyser.AnalyseHesitaton(typingTestManager.timings);
-                PerformanceAnalyser performanceAnalyser = new PerformanceAnalyser(this, hesitationAnalyser, typingTestManager);
-
                 Controls.Remove(display);
                 lbltypedWordProgressCounter.Visible = false;
                 keyboardPanel.Visible = false;

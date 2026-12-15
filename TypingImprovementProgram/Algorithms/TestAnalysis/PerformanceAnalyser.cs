@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing.Text;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using TypingImprovementProgram.Forms.SetupPages;
@@ -24,7 +25,9 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         private string testNote;
         private double totalTestSeconds;
         private int totalCorrectWordCharacters;
+        private int totalTypedCharacters;
         private int totalCharacters;
+        private string difficulty;
 
         private Dictionary<char, int> letterOpportunities = new Dictionary<char, int>();
         private Dictionary<string, int> bigramOpportunities = new Dictionary<string, int>();
@@ -32,7 +35,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         private List<string> hesitatedBigrams = new List<string>();
         private Dictionary<char, int> incorrectLetters = new Dictionary<char, int>();
         private Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
-
+ 
 
         public Dictionary<char, (double, bool)> problemLetters { get; private set; } = new Dictionary<char, (double, bool)>();
         public Dictionary<string, (double, bool)> problemBigrams { get; private set; } = new Dictionary<string, (double, bool)>();
@@ -53,8 +56,11 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             userID = typingTest.userID;
             testNote = typingTest.TestNote;
             totalCorrectWordCharacters = typingTest.TotalCorrectWordCharacters;
+            totalTypedCharacters = typingTest.TotalTypedCharacters;
+
             totalTestSeconds = typingTest.totalTestSeconds;
             totalCharacters = typingTest.TotalCharacters;
+            difficulty = typingTest.Difficulty;
 
             hesitatedLetters = hesitationAnalyser.hesitatedLetters;
             hesitatedBigrams = hesitationAnalyser.hesitatedBigrams;
@@ -76,7 +82,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             netWPM = (totalCorrectWordCharacters / 5.0) *(60.0 / totalTestSeconds);
             netWPM = Math.Round(netWPM, 1);
 
-            rawWPM = (totalCharacters / 5.0) * (60.0 / totalTestSeconds);
+            rawWPM = (totalTypedCharacters / 5.0) * (60.0 / totalTestSeconds);
             rawWPM = Math.Round(rawWPM, 1);
 
             #region LetterAnalysis
@@ -140,11 +146,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                     problemBigrams.Add(bigram, (errorRate, false));
                 }
             }
+            #endregion
 
             // initialises all test data to be saved after data is analysed and finalised
             TestSaver testSaver = new TestSaver(this);
-            testSaver.SaveTest(userID, testNote, (int)netWPM, (int)testAccuracy);
-            #endregion
+            testSaver.SaveTest(userID, testNote, difficulty, (double)netWPM, (double)rawWPM, (double)Math.Round(testAccuracy, 1), (int)typedWords, (int)incorrectCounter, (double)Math.Round(totalTestSeconds, 1));
+            
         }
     }
 }

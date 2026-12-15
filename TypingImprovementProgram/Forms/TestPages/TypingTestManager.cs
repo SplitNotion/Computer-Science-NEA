@@ -183,22 +183,31 @@ namespace TypingImprovementProgram.Forms.TestPages
                 }
             }
 
+            // function which checks whether the current word has been fully typed correctly. This data is used to calculate net and raw WPM.
             if (currentIndex == characters.Count - 1 || characters[currentIndex + 1].Character == ' ')
             {
-                if (incorrectlyTyped == true)
+                bool wordCorrect = true;
+
+                for (int i = currentIndex; i >= 0 && characters[i].Character != ' '; i--)
                 {
-                    incorrectlyTyped = false;
-                }
-                else
-                {
-                    for (int i = currentIndex; i >= 0 && characters[i].Character != ' '; i--)
+                    if (characters[i].State != CharacterState.Correct)
                     {
-                        totalCorrectWordCharacters++;
+                        wordCorrect = false;
+                        break;
                     }
+                    totalCorrectWordCharacters++;
+                }
+
+                if (wordCorrect)
+                {
                     if (currentIndex < characters.Count - 1)
                     {
                         totalCorrectWordCharacters++;
                     }
+                }
+                else
+                {
+                    totalCorrectWordCharacters = 0;
                 }
             }
 
@@ -208,11 +217,6 @@ namespace TypingImprovementProgram.Forms.TestPages
             }
 
             return expectedCharacter;
-        }
-
-        public void SharedContinueButtonFunctionality()
-        {
-
         }
     }
 }

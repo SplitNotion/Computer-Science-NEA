@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PracticeTestPage));
             lblPracticeTestPage = new Label();
             btnContinuePracticeTest = new Button();
             keyboardPanel = new Panel();
@@ -37,29 +38,24 @@
             lblCapsLockOnWarning = new Label();
             testTimer = new System.Windows.Forms.Timer(components);
             lblTimerDisplay = new Label();
-            lblRawWPMResult = new Label();
-            label1 = new Label();
+            lblWPMResult = new Label();
+            lblrawWPMResult = new Label();
+            lblAccuracyResult = new Label();
+            lblTotalMistakesResult = new Label();
+            lblTestDurationResult = new Label();
+            lblTestOptions = new Label();
             keyboardPanel.SuspendLayout();
             SuspendLayout();
             // 
             // lblPracticeTestPage
             // 
-            lblPracticeTestPage.AutoSize = true;
-            lblPracticeTestPage.Font = new Font("Trebuchet MS", 42F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPracticeTestPage.Location = new Point(3, 0);
+            resources.ApplyResources(lblPracticeTestPage, "lblPracticeTestPage");
             lblPracticeTestPage.Name = "lblPracticeTestPage";
-            lblPracticeTestPage.Size = new Size(536, 89);
-            lblPracticeTestPage.TabIndex = 0;
-            lblPracticeTestPage.Text = "PRACTICE TEST";
             // 
             // btnContinuePracticeTest
             // 
-            btnContinuePracticeTest.Font = new Font("Trebuchet MS", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnContinuePracticeTest.Location = new Point(1401, 18);
+            resources.ApplyResources(btnContinuePracticeTest, "btnContinuePracticeTest");
             btnContinuePracticeTest.Name = "btnContinuePracticeTest";
-            btnContinuePracticeTest.Size = new Size(318, 117);
-            btnContinuePracticeTest.TabIndex = 1;
-            btnContinuePracticeTest.Text = "Continue ➔";
             btnContinuePracticeTest.UseVisualStyleBackColor = true;
             btnContinuePracticeTest.Click += btnContinuePracticeTest_Click;
             // 
@@ -67,43 +63,27 @@
             // 
             keyboardPanel.BackColor = Color.CadetBlue;
             keyboardPanel.Controls.Add(keyboardVisualiserControl1);
-            keyboardPanel.Location = new Point(247, 654);
+            resources.ApplyResources(keyboardPanel, "keyboardPanel");
             keyboardPanel.Name = "keyboardPanel";
-            keyboardPanel.Size = new Size(1220, 400);
-            keyboardPanel.TabIndex = 2;
             // 
             // keyboardVisualiserControl1
             // 
-            keyboardVisualiserControl1.Dock = DockStyle.Fill;
-            keyboardVisualiserControl1.Font = new Font("Arial", 24F);
-            keyboardVisualiserControl1.Location = new Point(0, 0);
+            resources.ApplyResources(keyboardVisualiserControl1, "keyboardVisualiserControl1");
             keyboardVisualiserControl1.Name = "keyboardVisualiserControl1";
-            keyboardVisualiserControl1.Size = new Size(1220, 400);
-            keyboardVisualiserControl1.TabIndex = 0;
             keyboardVisualiserControl1.TabStop = false;
             // 
             // lbltypedWordProgressCounter
             // 
-            lbltypedWordProgressCounter.AutoSize = true;
-            lbltypedWordProgressCounter.Font = new Font("Segoe UI", 28.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbltypedWordProgressCounter.Location = new Point(41, 254);
+            resources.ApplyResources(lbltypedWordProgressCounter, "lbltypedWordProgressCounter");
             lbltypedWordProgressCounter.Name = "lbltypedWordProgressCounter";
-            lbltypedWordProgressCounter.Size = new Size(95, 62);
-            lbltypedWordProgressCounter.TabIndex = 3;
-            lbltypedWordProgressCounter.Text = "0/0";
             // 
             // lblCapsLockOnWarning
             // 
-            lblCapsLockOnWarning.AutoSize = true;
+            resources.ApplyResources(lblCapsLockOnWarning, "lblCapsLockOnWarning");
             lblCapsLockOnWarning.BackColor = SystemColors.ControlDarkDark;
             lblCapsLockOnWarning.BorderStyle = BorderStyle.FixedSingle;
-            lblCapsLockOnWarning.Font = new Font("Segoe UI", 28.2F);
             lblCapsLockOnWarning.ForeColor = Color.Salmon;
-            lblCapsLockOnWarning.Location = new Point(173, 252);
             lblCapsLockOnWarning.Name = "lblCapsLockOnWarning";
-            lblCapsLockOnWarning.Size = new Size(410, 64);
-            lblCapsLockOnWarning.TabIndex = 5;
-            lblCapsLockOnWarning.Text = "CAPS LOCK IS ON!";
             // 
             // testTimer
             // 
@@ -112,42 +92,52 @@
             // 
             // lblTimerDisplay
             // 
-            lblTimerDisplay.AutoSize = true;
-            lblTimerDisplay.Font = new Font("Segoe UI", 36F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTimerDisplay.Location = new Point(41, 235);
+            resources.ApplyResources(lblTimerDisplay, "lblTimerDisplay");
             lblTimerDisplay.Name = "lblTimerDisplay";
-            lblTimerDisplay.Size = new Size(105, 81);
-            lblTimerDisplay.TabIndex = 6;
-            lblTimerDisplay.Text = "30";
-            lblTimerDisplay.Visible = false;
             // 
-            // lblRawWPMResult
+            // lblWPMResult
             // 
-            lblRawWPMResult.AutoSize = true;
-            lblRawWPMResult.Font = new Font("Trebuchet MS", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRawWPMResult.Location = new Point(26, 252);
-            lblRawWPMResult.Name = "lblRawWPMResult";
-            lblRawWPMResult.Size = new Size(249, 100);
-            lblRawWPMResult.TabIndex = 7;
-            lblRawWPMResult.Text = "WPM:";
+            resources.ApplyResources(lblWPMResult, "lblWPMResult");
+            lblWPMResult.Name = "lblWPMResult";
             // 
-            // label1
+            // lblrawWPMResult
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Trebuchet MS", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(72, 426);
-            label1.Name = "label1";
-            label1.Size = new Size(133, 59);
-            label1.TabIndex = 8;
-            label1.Text = "Raw:";
+            resources.ApplyResources(lblrawWPMResult, "lblrawWPMResult");
+            lblrawWPMResult.Name = "lblrawWPMResult";
+            // 
+            // lblAccuracyResult
+            // 
+            resources.ApplyResources(lblAccuracyResult, "lblAccuracyResult");
+            lblAccuracyResult.Name = "lblAccuracyResult";
+            // 
+            // lblTotalMistakesResult
+            // 
+            resources.ApplyResources(lblTotalMistakesResult, "lblTotalMistakesResult");
+            lblTotalMistakesResult.Name = "lblTotalMistakesResult";
+            // 
+            // lblTestDurationResult
+            // 
+            resources.ApplyResources(lblTestDurationResult, "lblTestDurationResult");
+            lblTestDurationResult.Name = "lblTestDurationResult";
+            // 
+            // lblTestOptions
+            // 
+            resources.ApplyResources(lblTestOptions, "lblTestOptions");
+            lblTestOptions.BackColor = SystemColors.ControlDarkDark;
+            lblTestOptions.ForeColor = SystemColors.ControlLight;
+            lblTestOptions.Name = "lblTestOptions";
             // 
             // PracticeTestPage
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlDarkDark;
-            Controls.Add(label1);
-            Controls.Add(lblRawWPMResult);
+            Controls.Add(lblTestOptions);
+            Controls.Add(lblTestDurationResult);
+            Controls.Add(lblTotalMistakesResult);
+            Controls.Add(lblAccuracyResult);
+            Controls.Add(lblrawWPMResult);
+            Controls.Add(lblWPMResult);
             Controls.Add(lblTimerDisplay);
             Controls.Add(lblCapsLockOnWarning);
             Controls.Add(lbltypedWordProgressCounter);
@@ -155,7 +145,6 @@
             Controls.Add(btnContinuePracticeTest);
             Controls.Add(lblPracticeTestPage);
             Name = "PracticeTestPage";
-            Size = new Size(1736, 1106);
             KeyUp += CapsLockChecker;
             keyboardPanel.ResumeLayout(false);
             ResumeLayout(false);
@@ -172,7 +161,11 @@
         private Label lblCapsLockOnWarning;
         private System.Windows.Forms.Timer testTimer;
         private Label lblTimerDisplay;
-        private Label lblRawWPMResult;
-        private Label label1;
+        private Label lblWPMResult;
+        private Label lblrawWPMResult;
+        private Label lblAccuracyResult;
+        private Label lblTotalMistakesResult;
+        private Label lblTestDurationResult;
+        private Label lblTestOptions;
     }
 }

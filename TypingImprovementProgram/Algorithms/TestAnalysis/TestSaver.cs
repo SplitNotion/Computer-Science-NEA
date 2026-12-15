@@ -24,9 +24,9 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             problemBigrams = performanceAnalyser.problemBigrams;
         }
 
-        public int SaveTest(int userID, string testNote, int WPM, int testAccuracy)
+        public int SaveTest(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double testAccuracy, int totalWords, int totalMistakes, double testDuration)
         {
-            return databaseManager.SaveTestResults(userID, testNote, WPM, testAccuracy, problemLetters, problemBigrams);
+            return databaseManager.SaveTestResults(userID, testNote, difficulty, netWPM, rawWPM, testAccuracy, totalWords, totalMistakes, testDuration, problemLetters, problemBigrams);
         }
 
     }

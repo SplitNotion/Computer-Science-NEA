@@ -141,18 +141,22 @@ namespace TypingImprovementProgram.Database
                         IF NOT EXISTS (
                             SELECT *
                             FROM INFORMATION_SCHEMA.TABLES
-                            WHERE TABLE_NAME = 'Tests'
+                            WHERE TABLE_NAME = 'Tests' 
                         )
                         BEGIN
                             CREATE TABLE Tests
                             (
                                 TestID INT PRIMARY KEY IDENTITY(1,1),
-                                UserID INT,
+                                UserID INT NOT NULL,
                                 TestNote VARCHAR(30) NOT NULL,
                                 TestDate DATETIME NOT NULL,
-                                WPM INT,
+                                TotalWords INT NOT NULL,
+                                Difficulty VARCHAR(10) NOT NULL,
+                                NetWPM FLOAT NOT NULL,
+                                RawWPM FLOAT NOT NULL,
                                 Accuracy FLOAT NOT NULL,
-
+                                TotalMistakes INT NOT NULL,
+                                TestDuration FLOAT NOT NULL,
                                 FOREIGN KEY (UserID) REFERENCES Users(UserID)
                             );
                         END
@@ -409,7 +413,7 @@ namespace TypingImprovementProgram.Database
         }
 
         #region TestCompletion
-        public int SaveTestResults(int userID, string testNote, int WPM, double accuracy, Dictionary<char, (double errorRate, bool hesitated)> problemLetters, Dictionary<string, (double errorRate, bool hesitated)> problemBigrams)
+        public int SaveTestResults(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double accuracy, int totalWords, int totalMistakes, double testDuration, Dictionary<char, (double errorRate, bool hesitated)> problemLetters, Dictionary<string, (double errorRate, bool hesitated)> problemBigrams)
         {
             int testID = 0;
 
@@ -422,15 +426,20 @@ namespace TypingImprovementProgram.Database
                     try
                     {
                         // creates a new test record in the Tests database and returns the TestID from that record, so then that ID can be used as the foreign key for the ProblemLetters and ProblemBigrams records of the same test
-                        string sql = @"INSERT INTO Tests(UserID, TestNote, TestDate, WPM, Accuracy) OUTPUT INSERTED.TestID VALUES (@UserID, @TestNote, @TestDate, @WPM, @Accuracy)";
+                        string sql = @"INSERT INTO Tests(UserID, TestNote, TestDate, NetWPM, RawWPM, Accuracy, TotalWords, Difficulty, TotalMistakes, TestDuration) OUTPUT INSERTED.TestID VALUES (@UserID, @TestNote, @TestDate, @NetWPM, @RawWPM, @Accuracy, @TotalWords, @Difficulty, @TotalMistakes, @TestDuration)";
 
                         using (var command = new SqlCommand(sql, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@UserID", userID);
                             command.Parameters.AddWithValue("@TestNote", testNote);
                             command.Parameters.AddWithValue("@TestDate", DateTime.Now);
-                            command.Parameters.AddWithValue("@WPM", WPM);
+                            command.Parameters.AddWithValue("@NetWPM", netWPM);
+                            command.Parameters.AddWithValue("@RawWPM", rawWPM);
                             command.Parameters.AddWithValue("@Accuracy", accuracy);
+                            command.Parameters.AddWithValue("@TotalWords", totalWords);
+                            command.Parameters.AddWithValue("@Difficulty", difficulty);
+                            command.Parameters.AddWithValue("@TotalMistakes", totalMistakes);
+                            command.Parameters.AddWithValue("@TestDuration", testDuration);
 
                             testID = (int)command.ExecuteScalar();
                         }

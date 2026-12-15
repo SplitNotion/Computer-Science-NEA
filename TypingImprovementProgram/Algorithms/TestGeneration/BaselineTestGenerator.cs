@@ -54,11 +54,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
 
                 string tempSentence = string.Join(" ", tempWordList);
 
-                if (line != 3)
-                {
-                    tempSentence += " ";
-                }
-
+                tempSentence += " ";
                 linesTest.Add(tempSentence);
             }
 

@@ -10,6 +10,7 @@ namespace TypingImprovementProgram.Interfaces
     {
         int incorrectCounter { get; }
         int totalCharacterAttempts { get; }
+        int TotalTypedCharacters { get; }  // total number of characters the user has typed (including spaces, ignoring retyped letters)
         int TotalCorrectWordCharacters { get; }
         int TotalCharacters {  get; }
         int totalWords { get; }
@@ -18,5 +19,6 @@ namespace TypingImprovementProgram.Interfaces
         int TypedWords { get; }
         int TotalWords { get; }
         string TestNote { get; }
+        string Difficulty { get; }
     }
 }

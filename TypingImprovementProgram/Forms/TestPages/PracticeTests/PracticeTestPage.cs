@@ -14,6 +14,7 @@ using TypingImprovementProgram.Algorithms.TestGeneration;
 using TypingImprovementProgram.Forms.TestPages;
 using TypingImprovementProgram.Models;
 using TypingImprovementProgram.Interfaces;
+using System.Security.Policy;
 
 namespace TypingImprovementProgram.Forms.SetupPages
 {
@@ -21,7 +22,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
     {
         TypingDisplayControl display = new TypingDisplayControl();
         TypingTestManager typingTestManager = new TypingTestManager();
-        PracticeTestGenerator generator;    
+        PracticeTestGenerator generator;
         HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
 
         bool testFinished = false;
@@ -37,13 +38,15 @@ namespace TypingImprovementProgram.Forms.SetupPages
         private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
         private bool timerInUse = false;
         private int remainingTime;
-
+        public string difficulty;
+        
         public int TotalCharacters => totalCharacters;
         public int TotalCorrectWordCharacters => totalCorrectWordCharacters;
         public int TotalWords => totalWords;
         public int TypedWords => typedWords;
+        public int TotalTypedCharacters => currentIndex - 1;
         public string TestNote => "Practice Test";
-
+        public string Difficulty => difficulty;
 
 
 
@@ -51,7 +54,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public PracticeTestPage()
         {
             InitializeComponent();
-            // this.BackColor = Color.FromArgb(20, 32, 45);
             lblCapsLockOnWarning.Visible = Control.IsKeyLocked(Keys.CapsLock);
             btnContinuePracticeTest.Visible = false;
 
@@ -66,8 +68,8 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         public void InitialiseTest(string difficulty, int testTiming, int testWords, int userID)
         {
+            this.difficulty = difficulty;
             this.userID = userID;
-
             generator = new PracticeTestGenerator(difficulty, testTiming, testWords);
             this.remainingTime = testTiming;
             CheckTimer();
@@ -104,6 +106,12 @@ namespace TypingImprovementProgram.Forms.SetupPages
             totalWords = display.TotalWords;
             UpdateProgressLabel();
             lblPracticeTestPage.Text = TestNote.ToUpper();
+            lblAccuracyResult.Visible = false;
+            lblrawWPMResult.Visible = false;
+            lblWPMResult.Visible = false;
+            lblTotalMistakesResult.Visible = false;
+            lblTestDurationResult.Visible = false;
+            lblTestOptions.Visible = false;
 
             display.Invalidate(); // calls to redraw (e.g. OnPaint method)
             this.Focus();
@@ -118,7 +126,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         private void CapsLockChecker(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.CapsLock)
+            if (e.KeyCode == Keys.CapsLock && testFinished == false)
             {
                 lblCapsLockOnWarning.Visible = Control.IsKeyLocked(Keys.CapsLock);
             }
@@ -163,7 +171,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                         keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
                     }
                 }
-                display.Refresh();  
+                display.Refresh();
                 return;
             }
             #endregion
@@ -220,7 +228,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
         private void btnContinuePracticeTest_Click(object sender, EventArgs e)
         {
             display.Characters.Clear();
-            currentIndex = 0;
             btnContinuePracticeTest.Visible = false;
             display.CurrentLine = 0;
 
@@ -233,8 +240,33 @@ namespace TypingImprovementProgram.Forms.SetupPages
             lblTimerDisplay.Visible = false;
             keyboardPanel.Visible = false;
             testFinished = true;
+            ManageResultsScreen(performanceAnalyser.netWPM, performanceAnalyser.rawWPM, performanceAnalyser.testAccuracy);
+
+            currentIndex = 0;
         }
 
+        private void ManageResultsScreen(double netWPM, double rawWPM, double accuracy)
+        {
+            lblPracticeTestPage.Text = "RESULTS";
+            lblWPMResult.Text = $"  YOUR TYPING SPEED:\n{netWPM} WPM";
+            lblrawWPMResult.Text = $"  Raw WPM:\n{rawWPM}";
+            lblAccuracyResult.Text = $"  Accuracy: \n{accuracy}%";
+            lblTestDurationResult.Text = $"  Test Duration: \n{Math.Round(totalTestSeconds, 1)} secs";
+            lblTotalMistakesResult.Text = $"   Total Mistakes: \n {incorrectCounter}";
+            lblTestOptions.Text = $"Difficulty: {difficulty}\nNumber of Words: {typedWords}";
+
+
+            lblTotalMistakesResult.Location = new Point(206, 465);
+            lblTestDurationResult.Location = new Point(861, 465);
+
+
+            lblAccuracyResult.Visible = true;
+            lblrawWPMResult.Visible = true;
+            lblWPMResult.Visible = true;
+            lblTotalMistakesResult.Visible = true;
+            lblTestDurationResult.Visible = true;
+            lblTestOptions.Visible = true;
+        }
 
         private void testTimer_Tick(object sender, EventArgs e)
         {

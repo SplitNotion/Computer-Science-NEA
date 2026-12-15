@@ -40,17 +40,17 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         {
             switch (difficulty)
             {
-                case "easy":
+                case "Easy":
                     minimumDifficulty = 20;
                     maximumDifficulty = 50;
                     wordsPerLine = 15;
                     return;
-                case "medium":
+                case "Medium":
                     minimumDifficulty = 51;
                     maximumDifficulty = 65;
                     wordsPerLine = 15;
                     return;
-                case "hard":
+                case "Hard":
                     minimumDifficulty = 66; 
                     maximumDifficulty = 100;
                     wordsPerLine = 15;
@@ -75,8 +75,6 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             MergeWordsForTest();
         }
 
-
-
         private void ChooseLetters(Dictionary<char, (double errorRate, bool hesitation)> problemLetters)
         {
             double usageWeight;
@@ -85,7 +83,6 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             foreach (var letter in problemLetters)
             {
                 usageWeight = letter.Value.errorRate;
-
                 if (usageWeight > 0.3 || letter.Value.hesitation)
                 {
                     chosenLetters.Add(letter.Key);

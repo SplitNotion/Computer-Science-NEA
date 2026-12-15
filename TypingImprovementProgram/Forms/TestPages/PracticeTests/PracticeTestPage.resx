@@ -117,7 +117,466 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="lblPracticeTestPage.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="lblPracticeTestPage.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 42pt, style=Bold</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="lblPracticeTestPage.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblPracticeTestPage.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="lblPracticeTestPage.Size" type="System.Drawing.Size, System.Drawing">
+    <value>536, 89</value>
+  </data>
+  <data name="lblPracticeTestPage.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblPracticeTestPage.Text" xml:space="preserve">
+    <value>PRACTICE TEST</value>
+  </data>
+  <data name="&gt;&gt;lblPracticeTestPage.Name" xml:space="preserve">
+    <value>lblPracticeTestPage</value>
+  </data>
+  <data name="&gt;&gt;lblPracticeTestPage.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblPracticeTestPage.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblPracticeTestPage.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="btnContinuePracticeTest.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 24pt</value>
+  </data>
+  <data name="btnContinuePracticeTest.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnContinuePracticeTest.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1401, 18</value>
+  </data>
+  <data name="btnContinuePracticeTest.Size" type="System.Drawing.Size, System.Drawing">
+    <value>318, 117</value>
+  </data>
+  <data name="btnContinuePracticeTest.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="btnContinuePracticeTest.Text" xml:space="preserve">
+    <value>Continue ➔</value>
+  </data>
+  <data name="&gt;&gt;btnContinuePracticeTest.Name" xml:space="preserve">
+    <value>btnContinuePracticeTest</value>
+  </data>
+  <data name="&gt;&gt;btnContinuePracticeTest.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnContinuePracticeTest.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnContinuePracticeTest.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="keyboardVisualiserControl1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="keyboardVisualiserControl1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 24pt</value>
+  </data>
+  <data name="keyboardVisualiserControl1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="keyboardVisualiserControl1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1220, 400</value>
+  </data>
+  <data name="keyboardVisualiserControl1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;keyboardVisualiserControl1.Name" xml:space="preserve">
+    <value>keyboardVisualiserControl1</value>
+  </data>
+  <data name="&gt;&gt;keyboardVisualiserControl1.Type" xml:space="preserve">
+    <value>TypingImprovementProgram.Forms.SetupPages.KeyboardVisualiserControl, TypingImprovementProgram, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;keyboardVisualiserControl1.Parent" xml:space="preserve">
+    <value>keyboardPanel</value>
+  </data>
+  <data name="&gt;&gt;keyboardVisualiserControl1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="keyboardPanel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>247, 654</value>
+  </data>
+  <data name="keyboardPanel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1220, 400</value>
+  </data>
+  <data name="keyboardPanel.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;keyboardPanel.Name" xml:space="preserve">
+    <value>keyboardPanel</value>
+  </data>
+  <data name="&gt;&gt;keyboardPanel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;keyboardPanel.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;keyboardPanel.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 28.2pt</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>41, 254</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>95, 62</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="lbltypedWordProgressCounter.Text" xml:space="preserve">
+    <value>0/0</value>
+  </data>
+  <data name="&gt;&gt;lbltypedWordProgressCounter.Name" xml:space="preserve">
+    <value>lbltypedWordProgressCounter</value>
+  </data>
+  <data name="&gt;&gt;lbltypedWordProgressCounter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbltypedWordProgressCounter.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lbltypedWordProgressCounter.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="lblCapsLockOnWarning.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblCapsLockOnWarning.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 28.2pt</value>
+  </data>
+  <data name="lblCapsLockOnWarning.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblCapsLockOnWarning.Location" type="System.Drawing.Point, System.Drawing">
+    <value>173, 252</value>
+  </data>
+  <data name="lblCapsLockOnWarning.Size" type="System.Drawing.Size, System.Drawing">
+    <value>410, 64</value>
+  </data>
+  <data name="lblCapsLockOnWarning.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="lblCapsLockOnWarning.Text" xml:space="preserve">
+    <value>CAPS LOCK IS ON!</value>
+  </data>
+  <data name="&gt;&gt;lblCapsLockOnWarning.Name" xml:space="preserve">
+    <value>lblCapsLockOnWarning</value>
+  </data>
+  <data name="&gt;&gt;lblCapsLockOnWarning.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblCapsLockOnWarning.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblCapsLockOnWarning.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
   <metadata name="testTimer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="lblTimerDisplay.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblTimerDisplay.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 36pt, style=Bold</value>
+  </data>
+  <data name="lblTimerDisplay.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblTimerDisplay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>41, 235</value>
+  </data>
+  <data name="lblTimerDisplay.Size" type="System.Drawing.Size, System.Drawing">
+    <value>105, 81</value>
+  </data>
+  <data name="lblTimerDisplay.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="lblTimerDisplay.Text" xml:space="preserve">
+    <value>30</value>
+  </data>
+  <data name="lblTimerDisplay.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;lblTimerDisplay.Name" xml:space="preserve">
+    <value>lblTimerDisplay</value>
+  </data>
+  <data name="&gt;&gt;lblTimerDisplay.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTimerDisplay.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblTimerDisplay.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="lblWPMResult.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblWPMResult.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 45pt, style=Bold</value>
+  </data>
+  <data name="lblWPMResult.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblWPMResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>465, 176</value>
+  </data>
+  <data name="lblWPMResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>782, 190</value>
+  </data>
+  <data name="lblWPMResult.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="lblWPMResult.Text" xml:space="preserve">
+    <value>YOUR TYPING SPEED:
+0 WPM
+</value>
+  </data>
+  <data name="lblWPMResult.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;lblWPMResult.Name" xml:space="preserve">
+    <value>lblWPMResult</value>
+  </data>
+  <data name="&gt;&gt;lblWPMResult.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblWPMResult.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblWPMResult.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="lblrawWPMResult.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblrawWPMResult.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 36pt, style=Bold</value>
+  </data>
+  <data name="lblrawWPMResult.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblrawWPMResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>310, 420</value>
+  </data>
+  <data name="lblrawWPMResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>357, 152</value>
+  </data>
+  <data name="lblrawWPMResult.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lblrawWPMResult.Text" xml:space="preserve">
+    <value>  Raw WPM:
+ 0</value>
+  </data>
+  <data name="lblrawWPMResult.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lblrawWPMResult.Name" xml:space="preserve">
+    <value>lblrawWPMResult</value>
+  </data>
+  <data name="&gt;&gt;lblrawWPMResult.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblrawWPMResult.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblrawWPMResult.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="lblAccuracyResult.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblAccuracyResult.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 36pt, style=Bold</value>
+  </data>
+  <data name="lblAccuracyResult.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblAccuracyResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1033, 420</value>
+  </data>
+  <data name="lblAccuracyResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>308, 152</value>
+  </data>
+  <data name="lblAccuracyResult.TabIndex" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="lblAccuracyResult.Text" xml:space="preserve">
+    <value>Accuracy:
+0
+</value>
+  </data>
+  <data name="lblAccuracyResult.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;lblAccuracyResult.Name" xml:space="preserve">
+    <value>lblAccuracyResult</value>
+  </data>
+  <data name="&gt;&gt;lblAccuracyResult.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblAccuracyResult.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblAccuracyResult.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="lblTotalMistakesResult.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblTotalMistakesResult.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 36pt, style=Bold</value>
+  </data>
+  <data name="lblTotalMistakesResult.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblTotalMistakesResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>280, 572</value>
+  </data>
+  <data name="lblTotalMistakesResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>447, 152</value>
+  </data>
+  <data name="lblTotalMistakesResult.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="lblTotalMistakesResult.Text" xml:space="preserve">
+    <value>Total Mistakes:
+0</value>
+  </data>
+  <data name="lblTotalMistakesResult.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;lblTotalMistakesResult.Name" xml:space="preserve">
+    <value>lblTotalMistakesResult</value>
+  </data>
+  <data name="&gt;&gt;lblTotalMistakesResult.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTotalMistakesResult.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblTotalMistakesResult.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="lblTestDurationResult.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblTestDurationResult.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 36pt, style=Bold</value>
+  </data>
+  <data name="lblTestDurationResult.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblTestDurationResult.Location" type="System.Drawing.Point, System.Drawing">
+    <value>1002, 572</value>
+  </data>
+  <data name="lblTestDurationResult.Size" type="System.Drawing.Size, System.Drawing">
+    <value>427, 152</value>
+  </data>
+  <data name="lblTestDurationResult.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="lblTestDurationResult.Text" xml:space="preserve">
+    <value>Test Duration:
+0</value>
+  </data>
+  <data name="lblTestDurationResult.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>TopCenter</value>
+  </data>
+  <data name="&gt;&gt;lblTestDurationResult.Name" xml:space="preserve">
+    <value>lblTestDurationResult</value>
+  </data>
+  <data name="&gt;&gt;lblTestDurationResult.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTestDurationResult.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblTestDurationResult.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lblTestOptions.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblTestOptions.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Trebuchet MS, 28.2pt, style=Italic</value>
+  </data>
+  <data name="lblTestOptions.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="lblTestOptions.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 988</value>
+  </data>
+  <data name="lblTestOptions.Size" type="System.Drawing.Size, System.Drawing">
+    <value>303, 118</value>
+  </data>
+  <data name="lblTestOptions.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="lblTestOptions.Text" xml:space="preserve">
+    <value>Test Options:
+Total Words:
+</value>
+  </data>
+  <data name="&gt;&gt;lblTestOptions.Name" xml:space="preserve">
+    <value>lblTestOptions</value>
+  </data>
+  <data name="&gt;&gt;lblTestOptions.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTestOptions.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblTestOptions.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>8, 20</value>
+  </data>
+  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1736, 1106</value>
+  </data>
+  <data name="&gt;&gt;testTimer.Name" xml:space="preserve">
+    <value>testTimer</value>
+  </data>
+  <data name="&gt;&gt;testTimer.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Timer, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>PracticeTestPage</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.UserControl, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>
