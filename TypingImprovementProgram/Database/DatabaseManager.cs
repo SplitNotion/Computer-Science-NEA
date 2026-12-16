@@ -432,6 +432,82 @@ namespace TypingImprovementProgram.Database
                 }
             }
         }
+
+        public void ChangeUsername(int userID, string newUsername)
+        {
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                string sql = @"UPDATE Users 
+                               SET Username = @Username
+                               WHERE UserID = @UserID";
+
+                using (var command = new SqlCommand(sql,connection))
+                {
+                    command.Parameters.AddWithValue("@Username", newUsername);
+                    command.Parameters.AddWithValue("@UserID", userID);
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public void ChangePassword(int userID, string newPassword)
+        {
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                string sql = @"UPDATE Users 
+                               SET PasswordHash = @PasswordHash
+                               WHERE UserID = @UserID";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@PasswordHash", newPassword);
+                    command.Parameters.AddWithValue("@UserID", userID);
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public bool VerifyUsername(int userID, string currentUsername)
+        {
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                string sql = @"SELECT COUNT(*)
+                               FROM Users
+                               WHERE UserID = @UserID
+                               AND Username = @Username";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@Username", currentUsername);
+                    command.Parameters.AddWithValue("@UserID", userID);
+                    return (int)command.ExecuteScalar() > 0;
+                }
+
+            }
+        }
+
+        public bool VerifyPassword(int userID, string currentPassword)
+        {
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                string sql = @"SELECT COUNT(*)
+                               FROM Users
+                               WHERE UserID = @UserID
+                               AND PasswordHash = @Password";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@Password", currentPassword);
+                    command.Parameters.AddWithValue("@UserID", userID);
+                    return (int)command.ExecuteScalar() > 0;
+                }
+
+            }
+        }
         #endregion
 
         #region TestCompletion

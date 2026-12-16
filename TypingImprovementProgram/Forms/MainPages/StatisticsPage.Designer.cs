@@ -180,7 +180,7 @@
             lblCurrentProblemLetters.AutoSize = true;
             lblCurrentProblemLetters.Font = new Font("Trebuchet MS", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCurrentProblemLetters.ImeMode = ImeMode.NoControl;
-            lblCurrentProblemLetters.Location = new Point(424, 936);
+            lblCurrentProblemLetters.Location = new Point(403, 936);
             lblCurrentProblemLetters.Name = "lblCurrentProblemLetters";
             lblCurrentProblemLetters.Size = new Size(50, 55);
             lblCurrentProblemLetters.TabIndex = 18;
@@ -192,7 +192,7 @@
             lblCurrentProblemBigrams.AutoSize = true;
             lblCurrentProblemBigrams.Font = new Font("Trebuchet MS", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCurrentProblemBigrams.ImeMode = ImeMode.NoControl;
-            lblCurrentProblemBigrams.Location = new Point(424, 1031);
+            lblCurrentProblemBigrams.Location = new Point(403, 1029);
             lblCurrentProblemBigrams.Name = "lblCurrentProblemBigrams";
             lblCurrentProblemBigrams.Size = new Size(50, 55);
             lblCurrentProblemBigrams.TabIndex = 19;
