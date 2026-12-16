@@ -45,24 +45,27 @@ namespace TypingImprovementProgram.Forms.MainPages
         private void DisplayWPMChart()
         {
             chartStatsVisualiser.Series[0].Points.Clear();
-            foreach (DataRow row in userStats.Rows)
+            foreach (DataRow row in userStats.Rows.Cast<DataRow>().Reverse())
             {
                 DateTime testDate = Convert.ToDateTime(row["TestDate"]);
                 double netWPM = Convert.ToDouble(row["NetWPM"]);
-                chartStatsVisualiser.Series[0].Points.AddXY(testDate, netWPM);
+                int pointIndex = chartStatsVisualiser.Series[0].Points.AddXY(testDate, netWPM);
+                chartStatsVisualiser.Series[0].Points[pointIndex].AxisLabel = testDate.ToString("dd/MM HH:mm");
             }
             chartStatsVisualiser.ChartAreas[0].AxisY.Title = "Net Words Per Minute";
             chartStatsVisualiser.Series[0].Color = Color.Blue;
+
         }
 
         private void DisplayAccuracyChart()
         {
             chartStatsVisualiser.Series[0].Points.Clear();
-            foreach (DataRow row in userStats.Rows)
+            foreach (DataRow row in userStats.Rows.Cast<DataRow>().Reverse())
             {
                 DateTime testDate = Convert.ToDateTime(row["TestDate"]);
                 double Accuracy = Convert.ToDouble(row["Accuracy"]);
-                chartStatsVisualiser.Series[0].Points.AddXY(testDate, Accuracy);
+                int pointIndex = chartStatsVisualiser.Series[0].Points.AddXY(testDate, Accuracy);
+                chartStatsVisualiser.Series[0].Points[pointIndex].AxisLabel = testDate.ToString("dd/MM HH:mm");
             }
             chartStatsVisualiser.ChartAreas[0].AxisY.Title = "Accuracy %";
             chartStatsVisualiser.Series[0].Color = Color.OrangeRed;
