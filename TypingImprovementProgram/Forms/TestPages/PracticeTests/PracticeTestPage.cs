@@ -44,7 +44,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public int TotalCorrectWordCharacters => totalCorrectWordCharacters;
         public int TotalWords => totalWords;
         public int TypedWords => typedWords;
-        public int TotalTypedCharacters => currentIndex - 1;
+        public int TotalTypedCharacters => currentIndex;
         public string TestNote => "Practice Test";
         public string Difficulty => difficulty;
 

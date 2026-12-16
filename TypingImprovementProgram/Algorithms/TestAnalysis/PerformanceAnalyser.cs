@@ -79,7 +79,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             testAccuracy = ((totalCharacterAttempts - (double)incorrectCounter) / totalCharacterAttempts) * 100;
             testAccuracy = Math.Round(testAccuracy, 2);
             
-            netWPM = (totalCorrectWordCharacters / 5.0) *(60.0 / totalTestSeconds);
+            netWPM = (totalCorrectWordCharacters / 5.0) * (60.0 / totalTestSeconds);
             netWPM = Math.Round(netWPM, 1);
 
             rawWPM = (totalTypedCharacters / 5.0) * (60.0 / totalTestSeconds);

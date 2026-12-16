@@ -21,7 +21,6 @@ namespace TypingImprovementProgram.Forms.MainPages
             InitializeComponent();
             this.userID = userID;
             RefreshTestHistory();
-
         }
 
         private void RefreshTestHistory()
@@ -30,8 +29,6 @@ namespace TypingImprovementProgram.Forms.MainPages
             dataGridViewPreviousTests.DefaultCellStyle.Font = new Font("Segue UI", 16);
             dataGridViewPreviousTests.DataSource = databaseManager.GetUserPreviousTests(userID);
             dataGridViewPreviousTests.ColumnHeadersHeight = 45;
-            //dataGridViewPreviousTests.Rows[0].DefaultCellStyle.BackColor = SystemColors.ControlLight;
-
         }
 
         private void btnDeleteLatestTest_Click(object sender, EventArgs e)

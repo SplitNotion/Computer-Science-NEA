@@ -43,7 +43,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public int TotalWords => totalWords;
         public int TypedWords => typedWords;
         public int TotalCharacters => totalCharacters;
-        public int TotalTypedCharacters => currentIndex - 1;
+        public int TotalTypedCharacters => currentIndex;
         public string TestNote => "Baseline Test";
         public string Difficulty => "Fixed";
 

@@ -57,7 +57,7 @@ namespace TypingImprovementProgram.Forms
         private void btnSidebarStatistics_Click(object sender, EventArgs e) // open statistics page button event
         {
             panelContent.Controls.Clear();
-            StatisticsPage statsPage = new StatisticsPage();
+            StatisticsPage statsPage = new StatisticsPage(userID);
             statsPage.Dock = DockStyle.Fill;
             panelContent.Controls.Add(statsPage);
             lblPageName.Text = "Statistics";

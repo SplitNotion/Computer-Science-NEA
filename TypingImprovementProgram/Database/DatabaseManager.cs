@@ -751,6 +751,7 @@ namespace TypingImprovementProgram.Database
                 string sql = @"SELECT TestID from Tests
                         WHERE TestID = (SELECT TOP 1 TestID FROM Tests 
                         WHERE UserID = @UserID 
+                        AND TestNote != 'Baseline Test'
                         ORDER BY TestDate DESC,
                         TestID DESC)";
 
@@ -767,7 +768,9 @@ namespace TypingImprovementProgram.Database
                     }
                 }
 
-                sql = @"DELETE FROM TestProblemLetters 
+                if (testID != 0)
+                {
+                    sql = @"DELETE FROM TestProblemLetters 
                         WHERE TestID = @TestID;
                         
                         DELETE FROM TestProblemBigrams
@@ -776,13 +779,53 @@ namespace TypingImprovementProgram.Database
                         DELETE FROM Tests
                         WHERE TestID = @TestID";
 
-                using (var command = new SqlCommand(sql, connection))
+                    using (var command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@TestID", testID);
+                        command.ExecuteNonQuery();
+                    }
+                }
+
+                else
                 {
-                    command.Parameters.AddWithValue("@TestID", testID);
-                    command.ExecuteNonQuery();
+                    MessageBox.Show("Baseline Tests cannot be deleted. ", "Warning!", MessageBoxButtons.OK);
                 }
             }
         }
+        #endregion
+
+        #region StatisticsManagement
+        public void GetUserStatistics(int userID, out double averageWPM, out double bestWPM, out double averageAccuracy)
+        {
+            averageWPM = 0.0;
+            bestWPM = 0.0;
+            averageAccuracy = 0.0;
+
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                string sql = @"SELECT AVG(NetWPM), MAX(NetWPM), AVG(Accuracy)
+                               FROM Tests
+                               WHERE UserID = @UserID";
+
+                using (var command = new SqlCommand(sql,connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            averageWPM = Math.Round(reader.GetDouble(0), 1);
+                            bestWPM = Math.Round(reader.GetDouble(1), 1);
+                            averageAccuracy = Math.Round(reader.GetDouble(2), 1);
+                        }
+                    }
+                }
+            }
+        }
+
+
         #endregion
     }
 }
