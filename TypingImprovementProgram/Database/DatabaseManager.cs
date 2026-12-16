@@ -2,6 +2,7 @@
 using Microsoft.VisualBasic.ApplicationServices;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -228,8 +229,6 @@ namespace TypingImprovementProgram.Database
             InsertIntoWordBigrams(wordID, word, BigramIDs);
         }
 
-
-
         private void InsertIntoWordLetters(int wordID, Word word)
         {
             using (var connection = GetConnection())
@@ -251,7 +250,6 @@ namespace TypingImprovementProgram.Database
                 }
             }
         }
-
         private void InsertIntoWordDifficulty(int wordID, WordDifficulty difficulty)
         {
             using (var connection = GetConnection())
@@ -329,9 +327,9 @@ namespace TypingImprovementProgram.Database
                 }
             }
         }
-
         #endregion
 
+        #region UserAccountManagement
         public int InsertNewUserAccount(string username, string password)
         {
             // method which creates a new record/user account in the Users database, however if it already exists then it returns and error to
@@ -411,6 +409,30 @@ namespace TypingImprovementProgram.Database
                 }
             }
         }
+
+        public void GetAccountDetails(int userID, out string username)
+        {
+            using (var connection = GetConnection())
+            {
+                username = "";
+                connection.Open();
+                string sql = @"SELECT Username FROM Users WHERE UserID = @UserID";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            username = (string)reader["Username"];
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
 
         #region TestCompletion
         public int SaveTestResults(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double accuracy, int totalWords, int totalMistakes, double testDuration, Dictionary<char, (double errorRate, bool hesitated)> problemLetters, Dictionary<string, (double errorRate, bool hesitated)> problemBigrams)
@@ -505,7 +527,7 @@ namespace TypingImprovementProgram.Database
         }
         #endregion
 
-        #region Practice Test Generation
+        #region PracticeTestGeneration
         public (Dictionary<char, (double, bool)> currentProblemLetters, Dictionary<string, (double, bool)> currentProblemBigrams, Dictionary<char, (double, bool)> previousProblemLetters, Dictionary<string, (double, bool)> previousProblemBigrams) GetLatestUserLetterBigramProblems(int userID)
         {
             Dictionary<char, (double errorRate, bool hesitation)> currentProblemLetters = new Dictionary<char, (double, bool)>();
@@ -531,14 +553,11 @@ namespace TypingImprovementProgram.Database
                         while (reader.Read())
                         {
                             testIDs.Add((int)reader["TestID"]);
-
                         }
                     }
                 }
-
                 currentProblemLetters = GetProblemLetters(testIDs[0]);
                 currentProblemBigrams = GetProblemBigrams(testIDs[0]);
-
 
                 if (testIDs.Count > 1)
                 {
@@ -607,8 +626,6 @@ namespace TypingImprovementProgram.Database
             return problemBigrams;
         }
 
-
-
         public List<string> GetWordsFromChosenBigrams(string bigram)
         {
             List<string> possibleWords = new List<string>();
@@ -637,7 +654,6 @@ namespace TypingImprovementProgram.Database
             }
             return possibleWords;
         }
-
 
         public List<string> GetWordsFromChosenLetters(char letter)
         {
@@ -668,7 +684,6 @@ namespace TypingImprovementProgram.Database
             return possibleWords;
         }
 
-
         public List<string> GetRemainingRandomWords(int numberofWords, int scoreMinimum, int scoreMaximum)
         {
             List<string> remainingWords = new List<string>();
@@ -676,7 +691,9 @@ namespace TypingImprovementProgram.Database
             using (var connection = GetConnection())
             {
                 connection.Open();
-                string sql = @"SELECT TOP (@Amount) Words.WordID, Words.Word FROM Words WHERE Words.DifficultyScore BETWEEN @ScoreMinimum AND @ScoreMaximum ORDER BY NEWID();";
+                string sql = @"SELECT TOP (@Amount) Words.WordID, Words.Word FROM Words 
+                               WHERE Words.DifficultyScore BETWEEN @ScoreMinimum AND @ScoreMaximum 
+                               ORDER BY NEWID();";
 
                 using (var command = new SqlCommand(sql, connection))
                 {
@@ -696,17 +713,46 @@ namespace TypingImprovementProgram.Database
             }
             return remainingWords;
         }
-
-
         #endregion
 
-        public void GetAccountDetails(int userID, out string username)
+        #region PreviousTestsManagement
+        public DataTable GetUserPreviousTests(int userID)
         {
+            DataTable table = new DataTable();
+
             using (var connection = GetConnection())
             {
-                username = "";
                 connection.Open();
-                string sql = @"SELECT Username FROM Users WHERE UserID = @UserID";
+
+                string sql = @"SELECT TestNote, Difficulty, NetWPM, RawWPM, Accuracy, TotalMistakes, TotalWords, TestDuration, TestDate FROM Tests
+                               WHERE UserID = @UserID
+                               ORDER BY TestDate DESC";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(table);
+                    }
+                }
+            }
+            return table;
+        }
+
+        public void DeleteLatestTest(int userID)
+        {
+            int testID = 0;
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+
+                string sql = @"SELECT TestID from Tests
+                        WHERE TestID = (SELECT TOP 1 TestID FROM Tests 
+                        WHERE UserID = @UserID 
+                        ORDER BY TestDate DESC,
+                        TestID DESC)";
 
                 using (var command = new SqlCommand(sql, connection))
                 {
@@ -714,13 +760,29 @@ namespace TypingImprovementProgram.Database
 
                     using (var reader = command.ExecuteReader())
                     {
-                        if (reader.Read())
+                        while (reader.Read())
                         {
-                            username = (string)reader["Username"];
+                            testID = (int)reader["TestID"];
                         }
                     }
                 }
+
+                sql = @"DELETE FROM TestProblemLetters 
+                        WHERE TestID = @TestID;
+                        
+                        DELETE FROM TestProblemBigrams
+                        WHERE TestID = @TestID;
+                        
+                        DELETE FROM Tests
+                        WHERE TestID = @TestID";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@TestID", testID);
+                    command.ExecuteNonQuery();
+                }
             }
         }
+        #endregion
     }
 }

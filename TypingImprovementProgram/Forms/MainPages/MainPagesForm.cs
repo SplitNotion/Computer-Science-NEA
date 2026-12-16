@@ -66,7 +66,7 @@ namespace TypingImprovementProgram.Forms
         private void btnSidebarPrevTests_Click(object sender, EventArgs e) // open previous tests page button event
         {
             panelContent.Controls.Clear();
-            PreviousTestsPage prevTestsPage = new PreviousTestsPage();
+            PreviousTestsPage prevTestsPage = new PreviousTestsPage(userID);
             prevTestsPage.Dock = DockStyle.Fill;
             panelContent.Controls.Add(prevTestsPage);
             lblPageName.Text = "Previous Tests";
