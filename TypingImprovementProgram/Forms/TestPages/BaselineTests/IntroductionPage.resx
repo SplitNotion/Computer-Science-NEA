@@ -117,4 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="lblIntroductionText.Text" xml:space="preserve">
+    <value>Welcome! You will now complete three baseline tests. Each test contains 36 words of varying levels
+of difficulty.
+
+The background timer begins once you first start typing, and stops once you finish typing the 
+last word.
+
+The purpose of this test is to form an immediate basis of the words you may be struggling with,
+so that the first practise test you generate has something to work with. This also gives you an idea
+of what to expect.
+
+Press 'Accept' to continue to the Baseline Tests.</value>
+  </data>
 </root>

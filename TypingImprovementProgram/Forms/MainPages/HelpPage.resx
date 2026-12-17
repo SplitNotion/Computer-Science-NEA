@@ -117,4 +117,28 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="lbl1.Text" xml:space="preserve">
+    <value>During each test, the system records both the letters and bigrams (e.g. 'en') which you either make a mistake, or hesitate, on. This data is then used to
+help generate the words that appear in the next test the user generates.</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Net WPM = Your typing speed not including the words which contain errors. In essence, it is your real typing speed after subtracting error penalties.
+
+Raw WPM = Your typing speed including words the words you made errors on. This value will therefore always be equal to or greater than Net WPM.
+
+Accuracy = The percentage of incorrect characters typed / total characters typed.
+
+Problem Letters = The letters which the system believes you are struggling with. These are calculated from the previous test, and are used to generate 
+                                the next test.
+
+Problem Bigrams = The same as Problem Letters, except they are bigrams such as 'en' and 'or'.</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>This feature is useful is you have a 'bad test' where you don't do well, and you would rather the system to discount the data in that test and not use
+the data to generate future tests. Note: You are unable to delete the Baseline Tests.</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>After completing the Baseline Tests, you can view your test results in the Previous Tests Screen or the Statistics Screen. Alternatively, you can directly
+start practicing and generate a new test in the Practice Screen.</value>
+  </data>
 </root>

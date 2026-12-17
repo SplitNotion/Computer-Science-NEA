@@ -28,15 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IntroductionPage));
             btnIntroductionAccept = new Button();
             lblIntroductionText = new Label();
             SuspendLayout();
             // 
             // btnIntroductionAccept
             // 
-            btnIntroductionAccept.Location = new Point(654, 467);
+            btnIntroductionAccept.Font = new Font("Segoe UI Semibold", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnIntroductionAccept.Location = new Point(569, 628);
+            btnIntroductionAccept.Margin = new Padding(3, 2, 3, 2);
             btnIntroductionAccept.Name = "btnIntroductionAccept";
-            btnIntroductionAccept.Size = new Size(389, 116);
+            btnIntroductionAccept.Size = new Size(340, 87);
             btnIntroductionAccept.TabIndex = 0;
             btnIntroductionAccept.Text = "Accept";
             btnIntroductionAccept.UseVisualStyleBackColor = true;
@@ -46,21 +49,22 @@
             // 
             lblIntroductionText.AutoSize = true;
             lblIntroductionText.Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblIntroductionText.Location = new Point(489, 387);
+            lblIntroductionText.Location = new Point(41, 120);
             lblIntroductionText.Name = "lblIntroductionText";
-            lblIntroductionText.Size = new Size(752, 54);
+            lblIntroductionText.Size = new Size(1422, 495);
             lblIntroductionText.TabIndex = 1;
-            lblIntroductionText.Text = "This is a placeholder. Please press accept.";
+            lblIntroductionText.Text = resources.GetString("lblIntroductionText.Text");
             // 
             // IntroductionPage
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Coral;
             Controls.Add(lblIntroductionText);
             Controls.Add(btnIntroductionAccept);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "IntroductionPage";
-            Size = new Size(1750, 1160);
+            Size = new Size(1531, 870);
             ResumeLayout(false);
             PerformLayout();
         }
