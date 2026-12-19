@@ -32,7 +32,8 @@ namespace TypingImprovementProgram.Forms.MainPages
             double bestWPM = 0.0;
             double averageAccuracy = 0.0;
 
-            databaseManager.GetUserStatistics(userID, out averageWPM, out bestWPM, out averageAccuracy);
+
+            databaseManager.GetUserStatistics(userID, out averageWPM, out bestWPM, out averageAccuracy, out _);
 
             lblAverageWPMValue.Text = averageWPM.ToString();
             lblBestWPMValue.Text = bestWPM.ToString();

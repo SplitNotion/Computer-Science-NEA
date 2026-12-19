@@ -19,18 +19,29 @@ namespace TypingImprovementProgram
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
 
-            //ApplicationConfiguration.Initialize();
-            Application.Run(new LoginPageForm());
-            //Application.Run(new MainPagesForm(1));
-            //Application.Run(new PracticeTestForm(3));
-
             DatabaseManager database = new DatabaseManager();
-            database.CreateTables();
+            bool tableCreated = database.CreateTables();
 
-            WordAnalyser analyser = new WordAnalyser();
-            analyser.AnalyseFile("words.txt");
+            if (tableCreated)
+            {
+                //MessageBox.Show("Test");
+                Application.Run(new LoginPageForm(tableCreated));
+                
+                WordAnalyser analyser = new WordAnalyser();
+                analyser.AnalyseFile("words.txt");
+            }
+            else
+            {
+                Application.Run(new LoginPageForm());
+            }
 
-            List<Word> analysedWords = analyser.AnalyseFile("words.txt");
+           // Application.Run(new LoginPageForm());
+
+
+            //WordAnalyser analyser = new WordAnalyser();
+            //analyser.AnalyseFile("words.txt");
+
+            //List<Word> analysedWords = analyser.AnalyseFile("words.txt");
         }
     }
 }

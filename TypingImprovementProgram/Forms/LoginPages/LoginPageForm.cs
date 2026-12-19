@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using TypingImprovementProgram.Algorithms.WordAnalysis;
 using TypingImprovementProgram.Database;
 using TypingImprovementProgram.Forms.SetupPages;
@@ -25,6 +26,25 @@ namespace TypingImprovementProgram.Forms.LoginPages
             loginDisplay.IfCreateAccountClicked += CreateAccountClicked;
 
             ShowScreen(loginDisplay);
+        }
+
+        public LoginPageForm(bool tableCreated)
+        {
+            InitializeComponent();
+
+            LoginDisplay loginDisplay = new LoginDisplay();
+
+            loginDisplay.IfCreateAccountClicked += CreateAccountClicked;
+
+            ShowScreen(loginDisplay);
+
+            this.Shown += (s, e) =>
+            {
+                if (tableCreated)
+                {
+                    MessageBox.Show("   Please restart the application. Database tables are\n   initialising!", "WARNING!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            };
         }
 
         private void CreateAccountClicked(object sender, EventArgs e)

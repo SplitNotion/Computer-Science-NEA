@@ -171,9 +171,9 @@
             label1.ImeMode = ImeMode.NoControl;
             label1.Location = new Point(4, 936);
             label1.Name = "label1";
-            label1.Size = new Size(368, 165);
+            label1.Size = new Size(334, 165);
             label1.TabIndex = 17;
-            label1.Text = "Current Problem\r\nLetters and \r\nBigrams:";
+            label1.Text = "Latest Problem\r\nLetters and \r\nBigrams:";
             label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblCurrentProblemLetters

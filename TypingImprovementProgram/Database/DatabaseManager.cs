@@ -30,7 +30,7 @@ namespace TypingImprovementProgram.Database
         }
 
         #region InitalTableGenerationInsertion
-        public void CreateTables()
+        public bool CreateTables()
         {
             // creates all necessary SQL tables required for the program. Checks whether they already exist also.
             using (var connection = GetConnection())
@@ -38,12 +38,15 @@ namespace TypingImprovementProgram.Database
                 connection.Open();
 
                 string sql = @"
+                        DECLARE @TableCreated BIT = 0;
+
                         IF NOT EXISTS (
                             SELECT *
                             FROM INFORMATION_SCHEMA.TABLES
                             WHERE TABLE_NAME = 'Words'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE Words
                             (
                                 WordID INT PRIMARY KEY IDENTITY(1,1),
@@ -60,6 +63,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'WordLetters'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE WordLetters
                             (
                                 WordLetterID INT PRIMARY KEY IDENTITY(1,1),
@@ -77,6 +81,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'WordDifficulty'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE WordDifficulty
                             (
                                 WordID INT PRIMARY KEY,
@@ -98,6 +103,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'PossibleBigrams'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE PossibleBigrams
                             (
                                 BigramID INT PRIMARY KEY IDENTITY(1,1),
@@ -112,6 +118,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'WordBigrams'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE WordBigrams
                             (
                                 WordID INT,
@@ -129,6 +136,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'Users'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE Users
                             (
                                 UserID INT PRIMARY KEY IDENTITY(1,1),
@@ -145,6 +153,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'Tests' 
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE Tests
                             (
                                 TestID INT PRIMARY KEY IDENTITY(1,1),
@@ -168,6 +177,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'TestProblemLetters'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE TestProblemLetters
                             (
                                 TestProblemLetterID INT PRIMARY KEY IDENTITY(1,1),
@@ -186,6 +196,7 @@ namespace TypingImprovementProgram.Database
                             WHERE TABLE_NAME = 'TestProblemBigrams'
                         )
                         BEGIN
+                            SET @TableCreated = 1;
                             CREATE TABLE TestProblemBigrams
                             (
                                 TestProblemBigramID INT PRIMARY KEY IDENTITY(1,1),
@@ -197,12 +208,15 @@ namespace TypingImprovementProgram.Database
                                 FOREIGN KEY (TestID) REFERENCES Tests(TestID)
                             );
                         END
+
+                        SELECT @TableCreated
                         ";
 
 
                 using (var command = new SqlCommand(sql, connection))
                 {
-                    command.ExecuteNonQuery();
+                    bool tableCreated = Convert.ToBoolean(command.ExecuteScalar());
+                    return tableCreated;
                 }
             }
         }
@@ -442,7 +456,7 @@ namespace TypingImprovementProgram.Database
                                SET Username = @Username
                                WHERE UserID = @UserID";
 
-                using (var command = new SqlCommand(sql,connection))
+                using (var command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.AddWithValue("@Username", newUsername);
                     command.Parameters.AddWithValue("@UserID", userID);
@@ -871,20 +885,21 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region StatisticsManagement
-        public void GetUserStatistics(int userID, out double averageWPM, out double bestWPM, out double averageAccuracy)
+        public void GetUserStatistics(int userID, out double averageWPM, out double bestWPM, out double averageAccuracy, out int numberOfTests)
         {
             averageWPM = 0.0;
             bestWPM = 0.0;
             averageAccuracy = 0.0;
+            numberOfTests = 0;
 
             using (var connection = GetConnection())
             {
                 connection.Open();
-                string sql = @"SELECT AVG(NetWPM), MAX(NetWPM), AVG(Accuracy)
+                string sql = @"SELECT AVG(NetWPM), MAX(NetWPM), AVG(Accuracy), COUNT(*)
                                FROM Tests
                                WHERE UserID = @UserID";
 
-                using (var command = new SqlCommand(sql,connection))
+                using (var command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.AddWithValue("@UserID", userID);
 
@@ -895,13 +910,46 @@ namespace TypingImprovementProgram.Database
                             averageWPM = Math.Round(reader.GetDouble(0), 1);
                             bestWPM = Math.Round(reader.GetDouble(1), 1);
                             averageAccuracy = Math.Round(reader.GetDouble(2), 1);
+                            numberOfTests = reader.GetInt32(3);
                         }
                     }
                 }
             }
         }
 
+        public void GetLatestTestStatistics(int userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy)
+        {
+            testDate = DateTime.MinValue;
+            difficulty = "";
+            netWPM = 0.0; 
+            accuracy = 0.0;
 
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+                string sql = @"SELECT TOP 1 TestDate, Difficulty, NetWPM, Accuracy
+                               FROM Tests
+                               WHERE UserID = @UserID
+                               ORDER BY TestDate DESC, TestID DESC";
+
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userID);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            testDate = reader.GetDateTime(0);
+                            difficulty = reader.GetString(1);
+                            netWPM = Math.Round(reader.GetDouble(2), 1);
+                            accuracy = Math.Round(reader.GetDouble(3), 1);
+                        }
+                    }
+                }
+
+            }
+        }
         #endregion
     }
 }

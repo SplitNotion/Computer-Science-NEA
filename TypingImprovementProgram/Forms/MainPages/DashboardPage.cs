@@ -14,11 +14,45 @@ namespace TypingImprovementProgram.Forms
     public partial class DashboardPage : UserControl
     {
         DatabaseManager databaseManager = new DatabaseManager();
+
         public DashboardPage(int userID)
         {
             InitializeComponent();
             databaseManager.GetAccountDetails(userID, out string username);
             lblWelcomeUser.Text = $"Welcome, {username}!";
+            PopulateDashboardData(userID);
+            this.Paint += DrawSectionBorders;
+
+        }
+
+        private void PopulateDashboardData(int userID)
+        {
+            databaseManager.GetUserStatistics(userID, out double averageWPM, out double bestWPM, out double averageAccuracy, out int numberOfTests);
+            lblAverageWPM.Text = averageWPM.ToString();
+            lblBestWPM.Text = bestWPM.ToString();
+            lblAverageAccuracy.Text = averageAccuracy.ToString() + "%";
+            lblTestsCompleted.Text = numberOfTests.ToString();
+
+
+
+            databaseManager.GetLatestTestStatistics(userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy);
+            lblTestDate.Text = testDate.ToString();
+            lblLatestAccuracy.Text = accuracy.ToString() + "% Accuracy";
+            lblLatestWPM.Text = netWPM.ToString() + " WPM";
+            lblLatestDifficulty.Text = difficulty.ToString() + " Difficulty";
+        }
+
+        private void DrawSectionBorders(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            
+            
+            using (Pen pen = new Pen(Color.Black, 4))
+            {
+                g.DrawRectangle(pen, 7, 160, 1300, 160); // upper section
+                g.DrawRectangle(pen, 7, 435, 1300, 160); // lower section
+
+            }
         }
     }
 }
