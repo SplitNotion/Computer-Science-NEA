@@ -35,11 +35,14 @@ namespace TypingImprovementProgram.Forms
 
 
 
-            databaseManager.GetLatestTestStatistics(userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy);
+            databaseManager.GetLatestTestStatistics(userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy, out int totalWordsTyped, out double bestAccuracy);
             lblTestDate.Text = testDate.ToString();
             lblLatestAccuracy.Text = accuracy.ToString() + "% Accuracy";
             lblLatestWPM.Text = netWPM.ToString() + " WPM";
             lblLatestDifficulty.Text = difficulty.ToString() + " Difficulty";
+            lblBestAccuracy.Text = bestAccuracy.ToString();
+            lblTotalWordsTyped.Text = totalWordsTyped.ToString();
+
         }
 
         private void DrawSectionBorders(object sender, PaintEventArgs e)
@@ -50,7 +53,8 @@ namespace TypingImprovementProgram.Forms
             using (Pen pen = new Pen(Color.Black, 4))
             {
                 g.DrawRectangle(pen, 7, 160, 1300, 160); // upper section
-                g.DrawRectangle(pen, 7, 435, 1300, 160); // lower section
+                g.DrawRectangle(pen, 7, 400, 1300, 160); // middle section
+                g.DrawRectangle(pen, 7, 630, 1300, 160); // lower section
 
             }
         }

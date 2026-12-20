@@ -917,17 +917,28 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void GetLatestTestStatistics(int userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy)
+        public void GetLatestTestStatistics(int userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy, out int totalWordsTyped, out double bestAccuracy)
         {
             testDate = DateTime.MinValue;
             difficulty = "";
             netWPM = 0.0; 
             accuracy = 0.0;
+            totalWordsTyped = 0;
+            bestAccuracy = 0.0; 
 
             using (var connection = GetConnection())
             {
                 connection.Open();
-                string sql = @"SELECT TOP 1 TestDate, Difficulty, NetWPM, Accuracy
+                string sql = @"SELECT TOP 1 TestDate, Difficulty, NetWPM, Accuracy, 
+                               (SELECT SUM(TotalWords) 
+                                FROM Tests
+                                WHERE UserID = @UserID), 
+                               (SELECT MAX(Accuracy) 
+                                FROM Tests
+                                WHERE UserID = @UserID),
+                               (SELECT MAX(NETWPM) 
+                                FROM Tests
+                                WHERE UserID = @UserID)
                                FROM Tests
                                WHERE UserID = @UserID
                                ORDER BY TestDate DESC, TestID DESC";
@@ -944,6 +955,8 @@ namespace TypingImprovementProgram.Database
                             difficulty = reader.GetString(1);
                             netWPM = Math.Round(reader.GetDouble(2), 1);
                             accuracy = Math.Round(reader.GetDouble(3), 1);
+                            totalWordsTyped = reader.GetInt32(4);
+                            bestAccuracy = Math.Round(reader.GetDouble(5), 1);
                         }
                     }
                 }
