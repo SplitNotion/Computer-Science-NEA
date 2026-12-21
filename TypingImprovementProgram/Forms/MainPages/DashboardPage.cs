@@ -40,7 +40,7 @@ namespace TypingImprovementProgram.Forms
             lblLatestAccuracy.Text = accuracy.ToString() + "% Accuracy";
             lblLatestWPM.Text = netWPM.ToString() + " WPM";
             lblLatestDifficulty.Text = difficulty.ToString() + " Difficulty";
-            lblBestAccuracy.Text = bestAccuracy.ToString();
+            lblBestAccuracy.Text = bestAccuracy.ToString() + "%";
             lblTotalWordsTyped.Text = totalWordsTyped.ToString();
 
         }

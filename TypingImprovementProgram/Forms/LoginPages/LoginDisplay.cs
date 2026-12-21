@@ -17,7 +17,6 @@ namespace TypingImprovementProgram.Forms.LoginPages
     public partial class LoginDisplay : UserControl
     {
         public event EventHandler IfCreateAccountClicked;
-        DatabaseManager databaseManager = new DatabaseManager();
 
         public int userID { get; private set; }
         public bool baselineCompleted { get; private set; }
@@ -66,7 +65,7 @@ namespace TypingImprovementProgram.Forms.LoginPages
         // validates the details inputted into the login page textboxes, whilst also retrieving the user's ID and whether they have completed the baseline test on successful login
         private bool LoginValidator(string username, string password)
         {
-            string validationResult = AccountValidator.AccountLoginValidator(username, password, out int userID, out bool baselineCompleted);
+            string validationResult = AccountValidator.AccountLoginValidator(username, password, out Models.User userData);
 
             if (validationResult != "Successful Login!")
             {
@@ -75,8 +74,8 @@ namespace TypingImprovementProgram.Forms.LoginPages
             }
             else
             {
-                this.userID = userID;
-                this.baselineCompleted = baselineCompleted;
+                this.userID = userData.UserID;
+                this.baselineCompleted = userData.BaselineCompleted;
                 return true;
             }
         }

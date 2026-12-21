@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Database;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace TypingImprovementProgram.Forms.MainPages
 {
@@ -53,7 +54,7 @@ namespace TypingImprovementProgram.Forms.MainPages
             valid = AccountValidator.UsernameChangeValidator(textBoxCurrentUsername.Text, textBoxNewUsername.Text, textBoxConfirmUsername.Text);
             if (valid)
             {
-                if (databaseManager.VerifyUsername(userID, textBoxCurrentUsername.Text) == true)
+                if (databaseManager.VerifyUsername(userID, textBoxCurrentUsername.Text))
                 {
                     databaseManager.ChangeUsername(userID, textBoxConfirmUsername.Text);
                     MessageBox.Show("Username updated!", "", MessageBoxButtons.OK);
@@ -73,9 +74,9 @@ namespace TypingImprovementProgram.Forms.MainPages
 
             if (valid)
             {
-                if (databaseManager.VerifyPassword(userID, textBoxCurrentPassword.Text) == true)
+                if (databaseManager.VerifyPassword(userID, textBoxCurrentPassword.Text))
                 {
-                    databaseManager.ChangePassword(userID, textBoxConfirmPassword.Text);
+                    databaseManager.ChangePassword(userID, PasswordHasher.HashPassword(textBoxNewPassword.Text));
                     MessageBox.Show("Password updated!", "", MessageBoxButtons.OK);
                 }
                 else
@@ -84,6 +85,9 @@ namespace TypingImprovementProgram.Forms.MainPages
                 }
             }
 
+            textBoxCurrentPassword.Clear();
+            textBoxNewPassword.Clear();
+            textBoxConfirmPassword.Clear();
         }
 
         private void btnDeleteAccount_Click(object sender, EventArgs e)

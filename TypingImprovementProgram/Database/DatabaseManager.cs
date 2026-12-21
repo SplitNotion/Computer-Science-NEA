@@ -497,21 +497,35 @@ namespace TypingImprovementProgram.Database
 
         public bool VerifyPassword(int userID, string currentPassword)
         {
+            string storedHash = null;
+
             using (var connection = GetConnection())
             {
                 connection.Open();
-                string sql = @"SELECT COUNT(*)
+                string sql = @"SELECT PasswordHash 
                                FROM Users
-                               WHERE UserID = @UserID
-                               AND PasswordHash = @Password";
+                               WHERE UserID = @UserID";
 
                 using (var command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.AddWithValue("@Password", currentPassword);
                     command.Parameters.AddWithValue("@UserID", userID);
-                    return (int)command.ExecuteScalar() > 0;
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            storedHash = (string)reader["PasswordHash"];
+                        }
+                    }
                 }
 
+                if (storedHash == null)
+                {
+                    return false;
+                }
+
+                return PasswordHasher.VerifyPassword(currentPassword, storedHash);
             }
         }
         #endregion

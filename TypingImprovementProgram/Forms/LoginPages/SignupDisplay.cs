@@ -54,7 +54,6 @@ namespace TypingImprovementProgram.Forms.LoginPages
             {
                 DatabaseManager databaseManager = new DatabaseManager();
                 int userID = databaseManager.InsertNewUserAccount(username, PasswordHasher.HashPassword(password));
-                //int userID = databaseManager.InsertNewUserAccount(username, password);
 
                 if (userID != -1)
                 {

@@ -172,41 +172,38 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             }
         }
 
-        public static string AccountLoginValidator(string username, string password, out int userID, out bool baselineCompleted)
+        public static string AccountLoginValidator(string username, string password, out Models.User userData)
         {
-            userID = -1;
-            baselineCompleted = false;
+            userData = null;
 
             if (string.IsNullOrWhiteSpace(username))
             {
                 if (string.IsNullOrEmpty(password))
                 {
-                    return "Boxes have been left blank!";
+                    return "   Boxes have been left blank!";
                 }
-                return "Username has been left blank!";
+                return "   Username has been left blank!";
             }
 
             if (string.IsNullOrEmpty(password))
             {
-                return "Password has been left blank";
+                return "   Password has been left blank!";
             }
 
-            Models.User userData = DatabaseManager.GetUserDetailsForLogin(username);
+            userData = DatabaseManager.GetUserDetailsForLogin(username);
 
             if (userData == null)
             {
-                return "Username not found!";
+                return "   Username not found!";
             }
 
             if (PasswordHasher.VerifyPassword(password, userData.PasswordHash))
             {
-                userID = userData.UserID;
-                baselineCompleted = userData.BaselineCompleted;
                 return "Successful Login!";
             }
             else
             {
-                return "Incorrect Password!";
+                return "   Incorrect Password!";
             }
         }
     }
