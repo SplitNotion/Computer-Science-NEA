@@ -528,6 +528,74 @@ namespace TypingImprovementProgram.Database
                 return PasswordHasher.VerifyPassword(currentPassword, storedHash);
             }
         }
+
+        public static bool DeleteUserAccount(int userID)
+        {
+            using (var connection = GetConnection())
+            {
+                connection.Open();
+
+                using (var transaction = connection.BeginTransaction())
+                {
+                    try
+                    {
+                        // Delete TestProblemLetters Data
+                        string sql = @"DELETE FROM TestProblemLetters
+                                       WHERE TestID IN (SELECT TestID FROM Tests WHERE UserID = @UserID)";
+
+                        using (var command = new SqlCommand(sql, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@UserID", userID);
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Delete TestProblemBigrams Data
+                        sql = @"DELETE FROM TestProblemBigrams
+                                       WHERE TestID IN (SELECT TestID FROM Tests WHERE UserID = @UserID)";
+
+                        using (var command = new SqlCommand(sql, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@UserID", userID);
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Delete Tests Data
+                        sql = @"DELETE FROM Tests 
+                                       WHERE UserID = @UserID";
+
+                        using (var command = new SqlCommand(sql, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@UserID", userID);
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Delete Users Data
+                        sql = @"DELETE FROM Users
+                                       WHERE UserID = @UserID";
+
+                        using (var command = new SqlCommand(sql, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@UserID", userID);
+                            int affectedRows = command.ExecuteNonQuery();  
+
+                            if (affectedRows == 0)
+                            {
+                                transaction.Rollback();
+                                return false;
+                            }
+                        }
+
+                        transaction.Commit();
+                        return true;
+                    }
+                    catch
+                    {
+                        transaction.Rollback(); 
+                        return false;
+                    }
+                }
+            }
+        }
         #endregion
 
         #region TestCompletion
@@ -544,7 +612,9 @@ namespace TypingImprovementProgram.Database
                     try
                     {
                         // creates a new test record in the Tests database and returns the TestID from that record, so then that ID can be used as the foreign key for the ProblemLetters and ProblemBigrams records of the same test
-                        string sql = @"INSERT INTO Tests(UserID, TestNote, TestDate, NetWPM, RawWPM, Accuracy, TotalWords, Difficulty, TotalMistakes, TestDuration) OUTPUT INSERTED.TestID VALUES (@UserID, @TestNote, @TestDate, @NetWPM, @RawWPM, @Accuracy, @TotalWords, @Difficulty, @TotalMistakes, @TestDuration)";
+                        string sql = @"INSERT INTO Tests(UserID, TestNote, TestDate, NetWPM, RawWPM, Accuracy, TotalWords, Difficulty, TotalMistakes, TestDuration) 
+                                       OUTPUT INSERTED.TestID 
+                                       VALUES (@UserID, @TestNote, @TestDate, @NetWPM, @RawWPM, @Accuracy, @TotalWords, @Difficulty, @TotalMistakes, @TestDuration)";
 
                         using (var command = new SqlCommand(sql, connection, transaction))
                         {
@@ -598,7 +668,7 @@ namespace TypingImprovementProgram.Database
                     catch (Exception ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Data saving failed. Please contact the program developer, or stop trying to break the program...", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        MessageBox.Show("Data saving failed. Please try again, or contact the program developer!", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                         throw;
                     }
                 }

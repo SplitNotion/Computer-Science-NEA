@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Database;
+using TypingImprovementProgram.Forms.LoginPages;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace TypingImprovementProgram.Forms.MainPages
@@ -65,6 +66,9 @@ namespace TypingImprovementProgram.Forms.MainPages
                 }
             }
 
+            textBoxCurrentUsername.Clear();
+            textBoxNewUsername.Clear();
+            textBoxConfirmUsername.Clear();
         }
 
         private void btnUpdatePassword_Click(object sender, EventArgs e)
@@ -77,7 +81,7 @@ namespace TypingImprovementProgram.Forms.MainPages
                 if (databaseManager.VerifyPassword(userID, textBoxCurrentPassword.Text))
                 {
                     databaseManager.ChangePassword(userID, PasswordHasher.HashPassword(textBoxNewPassword.Text));
-                    MessageBox.Show("Password updated!", "", MessageBoxButtons.OK);
+                    MessageBox.Show("   Password updated!", "SUCCESS", MessageBoxButtons.OK);
                 }
                 else
                 {
@@ -92,7 +96,22 @@ namespace TypingImprovementProgram.Forms.MainPages
 
         private void btnDeleteAccount_Click(object sender, EventArgs e)
         {
+            DialogResult userSelection = MessageBox.Show("   Are you sure you want to delete your account? This is a\n   permanent action.", "WARNING", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
+            if (DialogResult.Yes == userSelection)
+            {
+                if (DatabaseManager.DeleteUserAccount(userID))
+                {
+                    MessageBox.Show("   Account Successfully Deleted.", "SUCCESS", MessageBoxButtons.OK);
+                    this.FindForm().Hide();
+                    LoginPageForm loginPageForm = new LoginPageForm();
+                    loginPageForm.Show();
+                }
+                else
+                {
+                    MessageBox.Show("   Account Deletion Unsuccessful!", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                }
+            }
         }
 
         public void CapsLockChecker(object sender, KeyEventArgs e)
