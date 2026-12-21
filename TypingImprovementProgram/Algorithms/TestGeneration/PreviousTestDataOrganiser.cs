@@ -8,7 +8,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
     internal class PreviousTestDataOrganiser
     {
-        public Dictionary<char, (double errorRate, bool hesitation)> CombineLetterData(Dictionary<char, (double errorRate, bool hesitation)> previousTestLetters, Dictionary<char, (double errorRate, bool hesitation)> currentTestLetters)
+        public static Dictionary<char, (double errorRate, bool hesitation)> CombineLetterData(Dictionary<char, (double errorRate, bool hesitation)> previousTestLetters, Dictionary<char, (double errorRate, bool hesitation)> currentTestLetters)
         {
             Dictionary<char, (double, bool)> combinedLetterData = new Dictionary<char, (double, bool)>();
 
@@ -44,7 +44,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             return combinedLetterData;
         }
 
-        public Dictionary<string, (double errorRate, bool hesitation)> CombineBigramData(Dictionary<string, (double errorRate, bool hesitation)> previousTestBigrams, Dictionary<string, (double errorRate, bool hesitation)> currentTestBigrams)
+        public static Dictionary<string, (double errorRate, bool hesitation)> CombineBigramData(Dictionary<string, (double errorRate, bool hesitation)> previousTestBigrams, Dictionary<string, (double errorRate, bool hesitation)> currentTestBigrams)
         {
             Dictionary<string, (double, bool)> combinedBigramData = new Dictionary<string, (double, bool)>();
 

@@ -19,14 +19,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
     {
         private int incorrectCounter;
         private int totalCharacterAttempts;
-        private int totalWords;
         private int typedWords;
         private int userID;
         private string testNote;
         private double totalTestSeconds;
         private int totalCorrectWordCharacters;
         private int totalTypedCharacters;
-        private int totalCharacters;
         private string difficulty;
 
         private Dictionary<char, int> letterOpportunities = new Dictionary<char, int>();
@@ -45,13 +43,13 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         public double rawWPM;
 
        
-        private Dictionary<string, double> testLetters = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
+        private Dictionary<char, double> testLetters = new Dictionary<char, double>(); // can delete once problem boundary multipliers are finalised
+        private Dictionary<string, double> testBigrams = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
 
         public PerformanceAnalyser(ITypingTest typingTest, HesitationAnalyser hesitationAnalyser, TypingTestManager typingTestManager)
         {
             incorrectCounter = typingTest.incorrectCounter;
             totalCharacterAttempts = typingTest.totalCharacterAttempts;
-            totalWords = typingTest.TotalWords;
             typedWords = typingTest.TypedWords;
             userID = typingTest.userID;
             testNote = typingTest.TestNote;
@@ -59,7 +57,6 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             totalTypedCharacters = typingTest.TotalTypedCharacters;
 
             totalTestSeconds = typingTest.totalTestSeconds;
-            totalCharacters = typingTest.TotalCharacters;
             difficulty = typingTest.Difficulty;
 
             hesitatedLetters = hesitationAnalyser.hesitatedLetters;
@@ -103,7 +100,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 double errorRate = ((double)errors / opportunities);
                 bool hesitated = hesitatedLetters.Contains(letter);
 
-                // testLetters.Add(letter, errorRate);
+                testLetters.Add(letter, errorRate);
 
                 if (opportunities >= 5 && (errorRate >= 0.02 && hesitated))
                 {
@@ -134,7 +131,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 double errorRate = ((double)errors / opportunities);
                 bool hesitated = hesitatedBigrams.Contains(bigram);
 
-                //testLetters.Add(bigram, errorRate);
+                testBigrams.Add(bigram, errorRate);
 
                 if (opportunities >= 3 && (errorRate >= 0.15 && hesitated))
                 {
@@ -148,6 +145,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             }
             #endregion
 
+            int yes = 5;
             // initialises all test data to be saved after data is analysed and finalised
             TestSaver testSaver = new TestSaver(this);
             testSaver.SaveTest(userID, testNote, difficulty, (double)netWPM, (double)rawWPM, (double)Math.Round(testAccuracy, 1), (int)typedWords, (int)incorrectCounter, (double)Math.Round(totalTestSeconds, 1));

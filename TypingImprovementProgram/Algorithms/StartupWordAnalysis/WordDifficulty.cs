@@ -110,6 +110,7 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
         }
 
 
+        // calculates the distance between the physical keys of two sequentially typed characters
         private double CalculateCharDistance(char firstChar, char secondChar)
         {
             var charPosition1 = FingerMapping.KeyPositions[firstChar];
@@ -121,7 +122,8 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
             return Math.Sqrt((xCoordDistance * xCoordDistance) + (yCoordDistance * yCoordDistance));
         }
 
-        public void CalculateDistanceScore(double minDistance, double maxDistance)     // calculates the Distance Score
+        // calculates the Distance Score
+        public void CalculateDistanceScore(double minDistance, double maxDistance)   
         {
             double normalised = (AverageDistance - minDistance) / (maxDistance - minDistance);
 

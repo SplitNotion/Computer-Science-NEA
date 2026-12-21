@@ -16,15 +16,10 @@ namespace TypingImprovementProgram
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-
-            DatabaseManager database = new DatabaseManager();
-            bool tableCreated = database.CreateTables();
+            bool tableCreated = DatabaseManager.CreateTables();
 
             if (tableCreated)
             {
-                //MessageBox.Show("Test");
                 Application.Run(new LoginPageForm(tableCreated));
                 
                 WordAnalyser analyser = new WordAnalyser();
@@ -34,14 +29,6 @@ namespace TypingImprovementProgram
             {
                 Application.Run(new LoginPageForm());
             }
-
-           // Application.Run(new LoginPageForm());
-
-
-            //WordAnalyser analyser = new WordAnalyser();
-            //analyser.AnalyseFile("words.txt");
-
-            //List<Word> analysedWords = analyser.AnalyseFile("words.txt");
         }
     }
 }

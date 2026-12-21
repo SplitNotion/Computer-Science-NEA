@@ -16,7 +16,6 @@ namespace TypingImprovementProgram.Forms.MainPages
 {
     public partial class SettingsPage : UserControl
     {
-        DatabaseManager databaseManager = new DatabaseManager();
         private int userID;
 
         public SettingsPage(int userID)
@@ -45,19 +44,17 @@ namespace TypingImprovementProgram.Forms.MainPages
         private void ShowUserAccountDetails(int userID)
         {
             lblUserID.Text = $"Your UserID = {userID}";
-            databaseManager.GetAccountDetails(userID, out string username);
+            DatabaseManager.GetAccountDetails(userID, out string username);
             lblUsername.Text = $"Your Username = {username}";
         }
 
         private void btnUpdateUsername_Click(object sender, EventArgs e)
         {
-            bool valid = false;
-            valid = AccountValidator.UsernameChangeValidator(textBoxCurrentUsername.Text, textBoxNewUsername.Text, textBoxConfirmUsername.Text);
-            if (valid)
+            if (AccountValidator.UsernameChangeValidator(textBoxCurrentUsername.Text, textBoxNewUsername.Text, textBoxConfirmUsername.Text))
             {
-                if (databaseManager.VerifyUsername(userID, textBoxCurrentUsername.Text))
+                if (DatabaseManager.VerifyUsername(userID, textBoxCurrentUsername.Text))
                 {
-                    databaseManager.ChangeUsername(userID, textBoxConfirmUsername.Text);
+                    DatabaseManager.ChangeUsername(userID, textBoxConfirmUsername.Text);
                     MessageBox.Show("Username updated!", "", MessageBoxButtons.OK);
                 }
                 else
@@ -73,14 +70,11 @@ namespace TypingImprovementProgram.Forms.MainPages
 
         private void btnUpdatePassword_Click(object sender, EventArgs e)
         {
-            bool valid = false;
-            valid = AccountValidator.PasswordChangeValidator(textBoxCurrentPassword.Text, textBoxNewPassword.Text, textBoxConfirmPassword.Text);
-
-            if (valid)
+            if (AccountValidator.PasswordChangeValidator(textBoxCurrentPassword.Text, textBoxNewPassword.Text, textBoxConfirmPassword.Text))
             {
-                if (databaseManager.VerifyPassword(userID, textBoxCurrentPassword.Text))
+                if (DatabaseManager.VerifyPassword(userID, textBoxCurrentPassword.Text))
                 {
-                    databaseManager.ChangePassword(userID, PasswordHasher.HashPassword(textBoxNewPassword.Text));
+                    DatabaseManager.ChangePassword(userID, PasswordHasher.HashPassword(textBoxNewPassword.Text));
                     MessageBox.Show("   Password updated!", "SUCCESS", MessageBoxButtons.OK);
                 }
                 else

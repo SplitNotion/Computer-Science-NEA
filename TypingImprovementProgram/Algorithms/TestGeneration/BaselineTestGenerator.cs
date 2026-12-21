@@ -38,9 +38,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
 
         public List<string> GenerateBaselineText()
         {
-
             List<string> linesTest = new List<string>();
-
             int startIndex = testNumber * 36;
 
             for (int line = 0; line < 4; line++)
@@ -59,9 +57,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             }
 
             testNumber++;
-
             return linesTest;
-
         }
     }
 }

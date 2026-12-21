@@ -13,7 +13,6 @@ namespace TypingImprovementProgram.Forms.MainPages
 {
     public partial class PreviousTestsPage : UserControl
     {
-        private DatabaseManager databaseManager = new DatabaseManager();
         private int userID;
 
         public PreviousTestsPage(int userID)
@@ -27,13 +26,13 @@ namespace TypingImprovementProgram.Forms.MainPages
         {
             dataGridViewPreviousTests.AutoGenerateColumns = false;
             dataGridViewPreviousTests.DefaultCellStyle.Font = new Font("Segue UI", 16);
-            dataGridViewPreviousTests.DataSource = databaseManager.GetUserPreviousTests(userID);
+            dataGridViewPreviousTests.DataSource = DatabaseManager.GetUserPreviousTests(userID);
             dataGridViewPreviousTests.ColumnHeadersHeight = 45;
         }
 
         private void btnDeleteLatestTest_Click(object sender, EventArgs e)
         {
-            databaseManager.DeleteLatestTest(userID);
+            DatabaseManager.DeleteLatestTest(userID);
             RefreshTestHistory();
         }
     }

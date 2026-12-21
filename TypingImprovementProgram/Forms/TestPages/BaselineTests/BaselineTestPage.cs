@@ -24,7 +24,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
         TypingTestManager typingTestManager = new TypingTestManager();
         BaselineTestGenerator generator = new BaselineTestGenerator();
         HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
-        DatabaseManager databaseManager = new DatabaseManager();
 
         bool testFinished = false;
         public int incorrectCounter { get; set; }
@@ -53,7 +52,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
         {
             InitializeComponent();
             this.userID = userID;
-            // this.BackColor = Color.FromArgb(20, 32, 45);
             lblCapsLockOnWarning.Visible = Control.IsKeyLocked(Keys.CapsLock);
             btnContinueBaselineTest.Visible = false;
 
@@ -228,7 +226,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 keyboardPanel.Visible = false;
                 testFinished = true;
 
-                databaseManager.CompletedBaselineTest(userID);
+                DatabaseManager.CompletedBaselineTest(userID);
 
                 this.FindForm().Hide();
                 MainPagesForm mainPagesForm = new MainPagesForm(userID);

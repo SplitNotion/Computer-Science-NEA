@@ -31,7 +31,7 @@ namespace TypingImprovementProgram.Database
         }
 
         #region InitalTableGenerationInsertion
-        public bool CreateTables()
+        public static bool CreateTables()
         {
             // creates all necessary SQL tables required for the program. Checks whether they already exist also.
             using (var connection = GetConnection())
@@ -244,7 +244,7 @@ namespace TypingImprovementProgram.Database
             InsertIntoWordBigrams(wordID, word, BigramIDs);
         }
 
-        private void InsertIntoWordLetters(int wordID, Word word)
+        private static void InsertIntoWordLetters(int wordID, Word word)
         {
             using (var connection = GetConnection())
             {
@@ -265,7 +265,7 @@ namespace TypingImprovementProgram.Database
                 }
             }
         }
-        private void InsertIntoWordDifficulty(int wordID, WordDifficulty difficulty)
+        private static void InsertIntoWordDifficulty(int wordID, WordDifficulty difficulty)
         {
             using (var connection = GetConnection())
             {
@@ -292,7 +292,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void InsertIntoWordBigrams(int wordID, Word word, Dictionary<string, int> bigramIDs)
+        public static void InsertIntoWordBigrams(int wordID, Word word, Dictionary<string, int> bigramIDs)
         {
             using (var connection = GetConnection())
             {
@@ -323,10 +323,9 @@ namespace TypingImprovementProgram.Database
                     }
                 }
             }
-
         }
 
-        public int InsertIntoPossibleBigrams(string bigram, int bigramFrequency)
+        public static int InsertIntoPossibleBigrams(string bigram, int bigramFrequency)
         {
             using (var connection = GetConnection())
             {
@@ -345,7 +344,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region UserAccountManagement
-        public int InsertNewUserAccount(string username, string passwordHash)
+        public static int InsertNewUserAccount(string username, string passwordHash)
         {
             // method which creates a new record/user account in the Users database, however if it already exists then it returns and error to
             int testID = 0;
@@ -416,7 +415,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void GetAccountDetails(int userID, out string username)
+        public static void GetAccountDetails(int userID, out string username)
         {
             using (var connection = GetConnection())
             {
@@ -439,7 +438,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void ChangeUsername(int userID, string newUsername)
+        public static void ChangeUsername(int userID, string newUsername)
         {
             using (var connection = GetConnection())
             {
@@ -457,7 +456,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void ChangePassword(int userID, string newPassword)
+        public static void ChangePassword(int userID, string newPassword)
         {
             using (var connection = GetConnection())
             {
@@ -475,7 +474,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public bool VerifyUsername(int userID, string currentUsername)
+        public static bool VerifyUsername(int userID, string currentUsername)
         {
             using (var connection = GetConnection())
             {
@@ -495,7 +494,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public bool VerifyPassword(int userID, string currentPassword)
+        public static bool VerifyPassword(int userID, string currentPassword)
         {
             string storedHash = null;
 
@@ -599,7 +598,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region TestCompletion
-        public int SaveTestResults(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double accuracy, int totalWords, int totalMistakes, double testDuration, Dictionary<char, (double errorRate, bool hesitated)> problemLetters, Dictionary<string, (double errorRate, bool hesitated)> problemBigrams)
+        public static int SaveTestResults(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double accuracy, int totalWords, int totalMistakes, double testDuration, Dictionary<char, (double errorRate, bool hesitated)> problemLetters, Dictionary<string, (double errorRate, bool hesitated)> problemBigrams)
         {
             int testID = 0;
 
@@ -675,7 +674,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void CompletedBaselineTest(int userID)
+        public static void CompletedBaselineTest(int userID)
         {
             using (var connection = GetConnection())
             {
@@ -694,7 +693,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region PracticeTestGeneration
-        public (Dictionary<char, (double, bool)> currentProblemLetters, Dictionary<string, (double, bool)> currentProblemBigrams, Dictionary<char, (double, bool)> previousProblemLetters, Dictionary<string, (double, bool)> previousProblemBigrams) GetLatestUserLetterBigramProblems(int userID)
+        public static (Dictionary<char, (double, bool)> currentProblemLetters, Dictionary<string, (double, bool)> currentProblemBigrams, Dictionary<char, (double, bool)> previousProblemLetters, Dictionary<string, (double, bool)> previousProblemBigrams) GetLatestUserLetterBigramProblems(int userID)
         {
             Dictionary<char, (double errorRate, bool hesitation)> currentProblemLetters = new Dictionary<char, (double, bool)>();
             Dictionary<string, (double errorRate, bool hesitation)> currentProblemBigrams = new Dictionary<string, (double, bool)>();
@@ -735,7 +734,7 @@ namespace TypingImprovementProgram.Database
             return (currentProblemLetters, currentProblemBigrams, previousProblemLetters, previousProblemBigrams);
         }
 
-        private Dictionary<char, (double, bool)> GetProblemLetters(int testID)
+        private static Dictionary<char, (double, bool)> GetProblemLetters(int testID)
         {
             Dictionary<char, (double errorRate, bool hesitation)> problemLetters = new Dictionary<char, (double, bool)>();
             using (var connection = GetConnection())
@@ -763,7 +762,7 @@ namespace TypingImprovementProgram.Database
             return problemLetters;
         }
 
-        private Dictionary<string, (double, bool)> GetProblemBigrams(int testID)
+        private static Dictionary<string, (double, bool)> GetProblemBigrams(int testID)
         {
             Dictionary<string, (double errorRate, bool hesitation)> problemBigrams = new Dictionary<string, (double, bool)>();
 
@@ -792,7 +791,7 @@ namespace TypingImprovementProgram.Database
             return problemBigrams;
         }
 
-        public List<string> GetWordsFromChosenBigrams(string bigram)
+        public static List<string> GetWordsFromChosenBigrams(string bigram)
         {
             List<string> possibleWords = new List<string>();
 
@@ -821,7 +820,7 @@ namespace TypingImprovementProgram.Database
             return possibleWords;
         }
 
-        public List<string> GetWordsFromChosenLetters(char letter)
+        public static List<string> GetWordsFromChosenLetters(char letter)
         {
             List<string> possibleWords = new List<string>();
 
@@ -850,7 +849,8 @@ namespace TypingImprovementProgram.Database
             return possibleWords;
         }
 
-        public List<string> GetRemainingRandomWords(int numberofWords, int scoreMinimum, int scoreMaximum)
+        // selects a specified number of words of a specified difficulty from the database, where the possible words are first randomised and then selected
+        public static List<string> GetRemainingRandomWords(int numberofWords, int scoreMinimum, int scoreMaximum)
         {
             List<string> remainingWords = new List<string>();
 
@@ -882,7 +882,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region PreviousTestsManagement
-        public DataTable GetUserPreviousTests(int userID)
+        public static DataTable GetUserPreviousTests(int userID)
         {
             DataTable table = new DataTable();
 
@@ -907,7 +907,7 @@ namespace TypingImprovementProgram.Database
             return table;
         }
 
-        public void DeleteLatestTest(int userID)
+        public static void DeleteLatestTest(int userID)
         {
             int testID = 0;
             using (var connection = GetConnection())
@@ -961,7 +961,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region StatisticsManagement
-        public void GetUserStatistics(int userID, out double averageWPM, out double bestWPM, out double averageAccuracy, out int numberOfTests)
+        public static void GetUserStatistics(int userID, out double averageWPM, out double bestWPM, out double averageAccuracy, out int numberOfTests)
         {
             averageWPM = 0.0;
             bestWPM = 0.0;
@@ -993,7 +993,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public void GetLatestTestStatistics(int userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy, out int totalWordsTyped, out double bestAccuracy)
+        public static void GetLatestTestStatistics(int userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy, out int totalWordsTyped, out double bestAccuracy)
         {
             testDate = DateTime.MinValue;
             difficulty = "";

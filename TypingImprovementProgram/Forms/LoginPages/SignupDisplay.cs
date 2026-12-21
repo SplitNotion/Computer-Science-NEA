@@ -20,7 +20,6 @@ namespace TypingImprovementProgram.Forms.LoginPages
 {
     public partial class SignupDisplay : UserControl
     {
-
         public event EventHandler IfReturnClicked;
 
         public SignupDisplay()
@@ -46,14 +45,10 @@ namespace TypingImprovementProgram.Forms.LoginPages
             string password = textboxSignUpPassword.Text.Trim();
             string confirmPassword = textBoxReenterPassword.Text.Trim();
 
-            bool valid = false;
-            valid = AccountValidator.AccountCreationValidator(username, password, confirmPassword);
-
             // if textbox inputs are valid, then a new user account is created, added to the database, and baseline test is initated
-            if (valid)
+            if (AccountValidator.AccountCreationValidator(username, password, confirmPassword))
             {
-                DatabaseManager databaseManager = new DatabaseManager();
-                int userID = databaseManager.InsertNewUserAccount(username, PasswordHasher.HashPassword(password));
+                int userID = DatabaseManager.InsertNewUserAccount(username, PasswordHasher.HashPassword(password));
 
                 if (userID != -1)
                 {

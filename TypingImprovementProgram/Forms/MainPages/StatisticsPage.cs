@@ -13,7 +13,6 @@ namespace TypingImprovementProgram.Forms.MainPages
 {
     public partial class StatisticsPage : UserControl
     {
-        DatabaseManager databaseManager = new DatabaseManager();
         private int userID;
         private string currentChart = "NetWPM";
         private DataTable userStats;
@@ -22,7 +21,7 @@ namespace TypingImprovementProgram.Forms.MainPages
         {
             InitializeComponent();
             this.userID = userID;
-            this.userStats = databaseManager.GetUserPreviousTests(userID);
+            this.userStats = DatabaseManager.GetUserPreviousTests(userID);
             RefreshStatistics();
         }
 
@@ -32,8 +31,7 @@ namespace TypingImprovementProgram.Forms.MainPages
             double bestWPM = 0.0;
             double averageAccuracy = 0.0;
 
-
-            databaseManager.GetUserStatistics(userID, out averageWPM, out bestWPM, out averageAccuracy, out _);
+            DatabaseManager.GetUserStatistics(userID, out averageWPM, out bestWPM, out averageAccuracy, out _);
 
             lblAverageWPMValue.Text = averageWPM.ToString();
             lblBestWPMValue.Text = bestWPM.ToString();
@@ -88,7 +86,7 @@ namespace TypingImprovementProgram.Forms.MainPages
 
         private void GetLatestProblemLetttersandBigrams()
         {
-            var fetchedProblemData = databaseManager.GetLatestUserLetterBigramProblems(userID);
+            var fetchedProblemData = DatabaseManager.GetLatestUserLetterBigramProblems(userID);
 
             int total = 0;
             string problemLetters = "";
