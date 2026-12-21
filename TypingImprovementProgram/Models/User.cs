@@ -10,5 +10,7 @@ namespace TypingImprovementProgram.Models
     {
         public int UserID { get; set; }
         public string Username { get; set; }
+        public string PasswordHash { get; set; }
+        public bool BaselineCompleted {  get; set; }
     }
 }

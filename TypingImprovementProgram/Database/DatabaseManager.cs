@@ -8,6 +8,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Algorithms.WordAnalysis;
 using TypingImprovementProgram.Models;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -17,7 +18,7 @@ namespace TypingImprovementProgram.Database
 {
     internal class DatabaseManager
     {
-        private SqlConnection GetConnection()
+        private static SqlConnection GetConnection()
         {
             return new SqlConnection(DatabaseConnection.connectionString);
         }
@@ -141,7 +142,7 @@ namespace TypingImprovementProgram.Database
                             (
                                 UserID INT PRIMARY KEY IDENTITY(1,1),
                                 Username VARCHAR(50) NOT NULL,
-                                PasswordHash VARCHAR(50) NOT NULL,
+                                PasswordHash VARCHAR(1000) NOT NULL,
                                 BaselineCompleted BIT NOT NULL
                             );
                         END
@@ -344,7 +345,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region UserAccountManagement
-        public int InsertNewUserAccount(string username, string password)
+        public int InsertNewUserAccount(string username, string passwordHash)
         {
             // method which creates a new record/user account in the Users database, however if it already exists then it returns and error to
             int testID = 0;
@@ -375,7 +376,7 @@ namespace TypingImprovementProgram.Database
                 using (var command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.AddWithValue("@Username", username);
-                    command.Parameters.AddWithValue("@PasswordHash", password);
+                    command.Parameters.AddWithValue("@PasswordHash", passwordHash);
                     command.Parameters.AddWithValue("@BaselineCompleted", false);
 
                     testID = (int)command.ExecuteScalar();
@@ -384,11 +385,8 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public string ValidateLogin(string username, string password, out int userID, out bool baselineCompleted)
+        public static Models.User GetUserDetailsForLogin(string username)
         {
-            userID = 0;
-            baselineCompleted = false;
-
             using (var connection = GetConnection())
             {
                 connection.Open();
@@ -402,22 +400,16 @@ namespace TypingImprovementProgram.Database
                     {
                         if (reader.Read())
                         {
-                            string storedPassword = (string)reader["PasswordHash"];
-
-                            if (password == storedPassword)
+                            return new Models.User
                             {
-                                userID = (int)reader["UserID"];
-                                baselineCompleted = (bool)reader["baselineCompleted"];
-                                return "Success";
-                            }
-                            else
-                            {
-                                return "Incorrect Password";
-                            }
+                                UserID = (int)reader["UserID"],
+                                PasswordHash = (string)reader["PasswordHash"],
+                                BaselineCompleted = (bool)reader["BaselineCompleted"],
+                            };
                         }
                         else
                         {
-                            return "Username not found";
+                            return null;
                         }
                     }
                 }

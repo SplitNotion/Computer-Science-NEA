@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Database;
 using TypingImprovementProgram.Forms.MainPages;
 using TypingImprovementProgram.Forms.SetupPages;
@@ -42,7 +43,7 @@ namespace TypingImprovementProgram.Forms.LoginPages
             string password = textBoxLoginPassword.Text.Trim();
 
             bool valid = false;
-            valid = accountLoginValidator(username, password);
+            valid = LoginValidator(username, password);
 
             if (valid)
             {
@@ -62,50 +63,21 @@ namespace TypingImprovementProgram.Forms.LoginPages
             }
         }
 
-
         // validates the details inputted into the login page textboxes, whilst also retrieving the user's ID and whether they have completed the baseline test on successful login
-        private bool accountLoginValidator(string username, string password)
+        private bool LoginValidator(string username, string password)
         {
-            string validationResult = databaseManager.ValidateLogin(username, password, out int getUserID, out bool getBaselineCompleted);
+            string validationResult = AccountValidator.AccountLoginValidator(username, password, out int userID, out bool baselineCompleted);
 
-            if (username.Length == 0)
+            if (validationResult != "Successful Login!")
             {
-                if (password.Length == 0)
-                {
-                    MessageBox.Show("  Boxes have been left blank!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
-                else
-                {
-                    MessageBox.Show("  Username has been left blank!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
-            }
-
-            else if (password.Length == 0)
-            {
-                MessageBox.Show("  Password has been left blank!", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(validationResult, "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                 return false;
             }
-
-            switch (validationResult)
+            else
             {
-                case "Username not found":
-                    MessageBox.Show("  Username not found!", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-                    return false;
-
-                case "Incorrect Password":
-                    MessageBox.Show("  Incorrect Password!", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-                    return false;
-
-                case "Success":
-                    userID = getUserID;
-                    baselineCompleted = getBaselineCompleted;
-                    return true;
-
-                default:
-                    MessageBox.Show("Login Validation Failed. Please contact program developer.", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                    return false;
+                this.userID = userID;
+                this.baselineCompleted = baselineCompleted;
+                return true;
             }
         }
 

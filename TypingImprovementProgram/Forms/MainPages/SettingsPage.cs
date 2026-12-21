@@ -15,7 +15,6 @@ namespace TypingImprovementProgram.Forms.MainPages
     public partial class SettingsPage : UserControl
     {
         DatabaseManager databaseManager = new DatabaseManager();
-        AccountValidator accountValidator = new AccountValidator();
         private int userID;
 
         public SettingsPage(int userID)
@@ -51,7 +50,7 @@ namespace TypingImprovementProgram.Forms.MainPages
         private void btnUpdateUsername_Click(object sender, EventArgs e)
         {
             bool valid = false;
-            valid = accountValidator.UsernameChangeValidator(textBoxCurrentUsername.Text, textBoxNewUsername.Text, textBoxConfirmUsername.Text);
+            valid = AccountValidator.UsernameChangeValidator(textBoxCurrentUsername.Text, textBoxNewUsername.Text, textBoxConfirmUsername.Text);
             if (valid)
             {
                 if (databaseManager.VerifyUsername(userID, textBoxCurrentUsername.Text) == true)
@@ -70,7 +69,7 @@ namespace TypingImprovementProgram.Forms.MainPages
         private void btnUpdatePassword_Click(object sender, EventArgs e)
         {
             bool valid = false;
-            valid = accountValidator.PasswordChangeValidator(textBoxCurrentPassword.Text, textBoxNewPassword.Text, textBoxConfirmPassword.Text);
+            valid = AccountValidator.PasswordChangeValidator(textBoxCurrentPassword.Text, textBoxNewPassword.Text, textBoxConfirmPassword.Text);
 
             if (valid)
             {

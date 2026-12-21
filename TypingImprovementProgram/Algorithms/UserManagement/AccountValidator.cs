@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TypingImprovementProgram.Database;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace TypingImprovementProgram.Algorithms.UserManagement
 {
-    internal class AccountValidator
+    internal static class AccountValidator
     {
-        public bool AccountCreationValidator(string username, string password, string confirmPassword)
+        public static bool AccountCreationValidator(string username, string password, string confirmPassword)
         {
             List<string> errors = new List<string>();
 
@@ -44,8 +45,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return DisplayPossibleErrors(errors);
         }
 
-
-        public bool UsernameChangeValidator(string currentUsername, string newUsername, string confirmUsername)
+        public static bool UsernameChangeValidator(string currentUsername, string newUsername, string confirmUsername)
         {
             List<string> errors = new List<string>();
 
@@ -83,7 +83,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return DisplayPossibleErrors(errors);
         }
 
-        public bool PasswordChangeValidator(string currentPassword, string newPassword, string confirmPassword)
+        public static bool PasswordChangeValidator(string currentPassword, string newPassword, string confirmPassword)
         {
             List<string> errors = new List<string>();
 
@@ -121,8 +121,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return DisplayPossibleErrors(errors);
         }
 
-
-        private List<string> ValidateUsername(string username)
+        private static List<string> ValidateUsername(string username)
         {
             List<string> errors = new List<string>();
 
@@ -138,7 +137,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return errors;
         }
 
-        private List<string> ValidatePassword(string password)
+        private static List<string> ValidatePassword(string password)
         {
             List<string> errors = new List<string>();
 
@@ -160,8 +159,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return errors;
         }
 
-
-        private bool DisplayPossibleErrors(List<string> errors)
+        private static bool DisplayPossibleErrors(List<string> errors)
         {
             if (errors.Count > 0)
             {
@@ -174,6 +172,42 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             }
         }
 
+        public static string AccountLoginValidator(string username, string password, out int userID, out bool baselineCompleted)
+        {
+            userID = -1;
+            baselineCompleted = false;
 
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                if (string.IsNullOrEmpty(password))
+                {
+                    return "Boxes have been left blank!";
+                }
+                return "Username has been left blank!";
+            }
+
+            if (string.IsNullOrEmpty(password))
+            {
+                return "Password has been left blank";
+            }
+
+            Models.User userData = DatabaseManager.GetUserDetailsForLogin(username);
+
+            if (userData == null)
+            {
+                return "Username not found!";
+            }
+
+            if (PasswordHasher.VerifyPassword(password, userData.PasswordHash))
+            {
+                userID = userData.UserID;
+                baselineCompleted = userData.BaselineCompleted;
+                return "Successful Login!";
+            }
+            else
+            {
+                return "Incorrect Password!";
+            }
+        }
     }
 }
