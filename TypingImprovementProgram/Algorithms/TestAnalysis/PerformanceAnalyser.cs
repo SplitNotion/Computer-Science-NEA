@@ -41,7 +41,6 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         public double TestAccuracy;
         public double NetWPM;
         public double RawWPM;
-
        
         private Dictionary<char, double> testLetters = new Dictionary<char, double>(); // can delete once problem boundary multipliers are finalised
         private Dictionary<string, double> testBigrams = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
@@ -62,10 +61,10 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             hesitatedLetters = hesitationAnalyser.HesitatedLetters;
             hesitatedBigrams = hesitationAnalyser.HesitatedBigrams;
 
-            letterOpportunities = typingTestManager.letterOpportunities;
-            bigramOpportunities = typingTestManager.bigramOpportunities;
-            incorrectLetters = typingTestManager.incorrectLetters;
-            incorrectBigrams = typingTestManager.incorrectBigrams;
+            letterOpportunities = typingTestManager.LetterOpportunities;
+            bigramOpportunities = typingTestManager.BigramOpportunities;
+            incorrectLetters = typingTestManager.IncorrectLetters;
+            incorrectBigrams = typingTestManager.IncorrectBigrams;
 
             AnalyseTest();
         }
@@ -100,7 +99,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 double errorRate = ((double)errors / opportunities);
                 bool hesitated = hesitatedLetters.Contains(letter);
 
-                testLetters.Add(letter, errorRate);
+                testLetters.Add(letter, errorRate); ////////////////////
 
                 if (opportunities >= 5 && (errorRate >= 0.02 && hesitated))
                 {
@@ -131,7 +130,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 double errorRate = ((double)errors / opportunities);
                 bool hesitated = hesitatedBigrams.Contains(bigram);
 
-                testBigrams.Add(bigram, errorRate);
+                testBigrams.Add(bigram, errorRate); /////////////////////
 
                 if (opportunities >= 3 && (errorRate >= 0.15 && hesitated))
                 {
@@ -145,7 +144,6 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             }
             #endregion
 
-            int yes = 5;
             // initialises all test data to be saved after data is analysed and finalised
             TestSaver testSaver = new TestSaver(this);
             testSaver.SaveTest(userID, testNote, difficulty, (double)NetWPM, (double)RawWPM, (double)Math.Round(TestAccuracy, 1), (int)typedWords, (int)incorrectCounter, (double)Math.Round(totalTestSeconds, 1));

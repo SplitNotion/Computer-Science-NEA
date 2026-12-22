@@ -1,21 +1,13 @@
 ﻿using Microsoft.Data.SqlClient;
-using Microsoft.VisualBasic.ApplicationServices;
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Diagnostics;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Algorithms.WordAnalysis;
 using TypingImprovementProgram.Models;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace TypingImprovementProgram.Database
 {
+    // This class' purpose is to handle all interactions between the system and the database.
+    // This includes adding, editing, retrieving and deleting data from the database for the use of the application through the use of SQL Queries.
     internal class DatabaseManager
     {
         private static SqlConnection GetConnection()
@@ -31,9 +23,9 @@ namespace TypingImprovementProgram.Database
         }
 
         #region InitalTableGenerationInsertion
+        // method which creates all necessary SQL tables required for the program. Checks whether they already exist also.
         public static bool CreateTables()
         {
-            // creates all necessary SQL tables required for the program. Checks whether they already exist also.
             using (var connection = GetConnection())
             {
                 connection.Open();
@@ -222,6 +214,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which inserts all corresponding data into the database tables
         public void InsertIntoTables(Word word)
         {
             int wordID;
@@ -236,7 +229,8 @@ namespace TypingImprovementProgram.Database
                     command.Parameters.AddWithValue("@length", word.Length);
                     command.Parameters.AddWithValue("@score", word.Difficulty.TotalScore);
 
-                    wordID = (int)command.ExecuteScalar(); // returns first column of the first row in the result (so wordID is accessed for each given command
+                    // returns first column of the first row in the result (so wordID is accessed for each given command)
+                    wordID = (int)command.ExecuteScalar(); 
                 }
             }
             InsertIntoWordLetters(wordID, word);
@@ -344,9 +338,9 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region UserAccountManagement
+        // method which creates a new record/user account in the Users database, however if it already exists then it returns an error
         public static int InsertNewUserAccount(string username, string passwordHash)
         {
-            // method which creates a new record/user account in the Users database, however if it already exists then it returns and error to
             int testID = 0;
             using (var connection = GetConnection())
             {
@@ -384,7 +378,8 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public static Models.User GetUserDetailsForLogin(string username)
+        // method which retrieves all user details when the user attempts to login
+        public static Models.User? GetUserDetailsForLogin(string username)
         {
             using (var connection = GetConnection())
             {
@@ -415,7 +410,8 @@ namespace TypingImprovementProgram.Database
             }
         }
 
-        public static void GetAccountDetails(int userID, out string username)
+        // method which retrieves the user's username from the database
+        public static void GetAccountUsername(int userID, out string username)
         {
             using (var connection = GetConnection())
             {
@@ -438,6 +434,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which updates the user's username in the database
         public static void ChangeUsername(int userID, string newUsername)
         {
             using (var connection = GetConnection())
@@ -456,6 +453,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which updates the user's password in the database
         public static void ChangePassword(int userID, string newPassword)
         {
             using (var connection = GetConnection())
@@ -474,6 +472,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which confirms that the user's inputted username exists in the database, and thus that it can be changed
         public static bool VerifyUsername(int userID, string currentUsername)
         {
             using (var connection = GetConnection())
@@ -490,10 +489,10 @@ namespace TypingImprovementProgram.Database
                     command.Parameters.AddWithValue("@UserID", userID);
                     return (int)command.ExecuteScalar() > 0;
                 }
-
             }
         }
 
+        // method which retrieves the user's current PasswordHash from the database, if it exists, and validates it using the PasswordHasher VerifyPassword function
         public static bool VerifyPassword(int userID, string currentPassword)
         {
             string storedHash = null;
@@ -528,6 +527,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which deletes all database entries relating to the user's account through a transaction
         public static bool DeleteUserAccount(int userID)
         {
             using (var connection = GetConnection())
@@ -598,6 +598,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region TestCompletion
+        // method which saves the user's latest test results into all the relevant database tables through the use of a transaction
         public static int SaveTestResults(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double accuracy, int totalWords, int totalMistakes, double testDuration, Dictionary<char, (double errorRate, bool hesitated)> problemLetters, Dictionary<string, (double errorRate, bool hesitated)> problemBigrams)
         {
             int testID = 0;
@@ -610,7 +611,8 @@ namespace TypingImprovementProgram.Database
                 {
                     try
                     {
-                        // creates a new test record in the Tests database and returns the TestID from that record, so then that ID can be used as the foreign key for the ProblemLetters and ProblemBigrams records of the same test
+                        // creates a new test record in the Tests database and returns the TestID from that record
+                        // this allows the ID to be used as the foreign key for the ProblemLetters and ProblemBigrams records of the same test
                         string sql = @"INSERT INTO Tests(UserID, TestNote, TestDate, NetWPM, RawWPM, Accuracy, TotalWords, Difficulty, TotalMistakes, TestDuration) 
                                        OUTPUT INSERTED.TestID 
                                        VALUES (@UserID, @TestNote, @TestDate, @NetWPM, @RawWPM, @Accuracy, @TotalWords, @Difficulty, @TotalMistakes, @TestDuration)";
@@ -674,6 +676,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which sets the user's database account to having fully completed the Baseline Test, so that during each user login the system no longer requests the user to complete the baseline test
         public static void CompletedBaselineTest(int userID)
         {
             using (var connection = GetConnection())
@@ -693,6 +696,8 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region PracticeTestGeneration
+        // retrieves the user's ProblemLetters and ProblemBigrams from the latest two tests
+        // it does this by retrieving the testIDs of these two tests, then calling the GetProblemLetters and GetProblemBigramsMethods to retrieve the data from the database.
         public static (Dictionary<char, (double, bool)> currentProblemLetters, Dictionary<string, (double, bool)> currentProblemBigrams, Dictionary<char, (double, bool)> previousProblemLetters, Dictionary<string, (double, bool)> previousProblemBigrams) GetLatestUserLetterBigramProblems(int userID)
         {
             Dictionary<char, (double errorRate, bool hesitation)> currentProblemLetters = new Dictionary<char, (double, bool)>();
@@ -734,6 +739,7 @@ namespace TypingImprovementProgram.Database
             return (currentProblemLetters, currentProblemBigrams, previousProblemLetters, previousProblemBigrams);
         }
 
+        // method which retrieves all problem letters from a specific test on the user's account
         private static Dictionary<char, (double, bool)> GetProblemLetters(int testID)
         {
             Dictionary<char, (double errorRate, bool hesitation)> problemLetters = new Dictionary<char, (double, bool)>();
@@ -762,6 +768,7 @@ namespace TypingImprovementProgram.Database
             return problemLetters;
         }
 
+        // method which retrieves all problem bigrams from a specific test on the user's account
         private static Dictionary<string, (double, bool)> GetProblemBigrams(int testID)
         {
             Dictionary<string, (double errorRate, bool hesitation)> problemBigrams = new Dictionary<string, (double, bool)>();
@@ -791,6 +798,7 @@ namespace TypingImprovementProgram.Database
             return problemBigrams;
         }
 
+        // method which retrieves all possible words which contain a specific bigram, so that they may be used during test generation
         public static List<string> GetWordsFromChosenBigrams(string bigram)
         {
             List<string> possibleWords = new List<string>();
@@ -820,6 +828,7 @@ namespace TypingImprovementProgram.Database
             return possibleWords;
         }
 
+        // method which retrieves all possible words which contain a specific letter, so that they may be used during test generation
         public static List<string> GetWordsFromChosenLetters(char letter)
         {
             List<string> possibleWords = new List<string>();
@@ -849,7 +858,7 @@ namespace TypingImprovementProgram.Database
             return possibleWords;
         }
 
-        // selects a specified number of words of a specified difficulty from the database, where the possible words are first randomised and then selected
+        // method which selects a specified number of words of a specified difficulty from the database, where the possible words are first randomised and then selected
         public static List<string> GetRemainingRandomWords(int numberofWords, int scoreMinimum, int scoreMaximum)
         {
             List<string> remainingWords = new List<string>();
@@ -882,6 +891,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region PreviousTestsManagement
+        // method which retrieves all previous tests on a user account for the PreviousTestsPage
         public static DataTable GetUserPreviousTests(int userID)
         {
             DataTable table = new DataTable();
@@ -907,6 +917,7 @@ namespace TypingImprovementProgram.Database
             return table;
         }
 
+        // method which deletes the latest test on the user's account if it is not a Baseline Test
         public static void DeleteLatestTest(int userID)
         {
             int testID = 0;
@@ -961,6 +972,7 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region StatisticsManagement
+        // method which retrieves user statistics for the StatisticsPage
         public static void GetUserStatistics(int userID, out double averageWPM, out double bestWPM, out double averageAccuracy, out int numberOfTests)
         {
             averageWPM = 0.0;
@@ -993,6 +1005,7 @@ namespace TypingImprovementProgram.Database
             }
         }
 
+        // method which retrieves user statistics for the DashboardPage
         public static void GetLatestTestStatistics(int userID, out DateTime testDate, out string difficulty, out double netWPM, out double accuracy, out int totalWordsTyped, out double bestAccuracy)
         {
             testDate = DateTime.MinValue;
@@ -1027,10 +1040,10 @@ namespace TypingImprovementProgram.Database
                     {
                         while (reader.Read())
                         {
-                            testDate = reader.GetDateTime(0);
-                            difficulty = reader.GetString(1);
-                            netWPM = Math.Round(reader.GetDouble(2), 1);
-                            accuracy = Math.Round(reader.GetDouble(3), 1);
+                            testDate = (DateTime)reader["TestDate"];
+                            difficulty = (string)reader["Difficulty"];
+                            netWPM = Math.Round((double)reader["NetWPM"], 1);
+                            accuracy = Math.Round((double)reader["Accuracy"], 1);
                             totalWordsTyped = reader.GetInt32(4);
                             bestAccuracy = Math.Round(reader.GetDouble(5), 1);
                         }

@@ -13,69 +13,74 @@ namespace TypingImprovementProgram.Forms.TestPages
 {
     internal class TypingTestManager
     {
-        public Dictionary<char, int> letterOpportunities = new Dictionary<char, int>();
-        public Dictionary<string, int> bigramOpportunities = new Dictionary<string, int>();
+        public Dictionary<char, int> LetterOpportunities = new Dictionary<char, int>();
+        public Dictionary<string, int> BigramOpportunities = new Dictionary<string, int>();
 
-        public void LoadTest(List<string> lines, TypingDisplayControl display)
+        public void GetLetterBigramOpportunities(List<string> lines, TypingDisplayControl display)
         {
+            // every individual character in the generated test gets appended to letterOpportunities
             for (int i = 0; i < lines.Count; i++)
             {
                 foreach (char c in lines[i])
                 {
-                    display.Characters.Add(new DisplayCharacter { Character = c, Line = i }); // adds a new char object to the list
+                    display.Characters.Add(new DisplayCharacter { Character = c, Line = i }); 
 
-                    if (letterOpportunities.ContainsKey(c))
+                    if (LetterOpportunities.ContainsKey(c))
                     {
-                        letterOpportunities[c]++;
+                        LetterOpportunities[c]++;
                     }
                     else
                     {
-                        letterOpportunities.Add(c, 1);
+                        LetterOpportunities.Add(c, 1);
                     }
                 }
 
-                // edit needed?
+                // every individual bigram in the generated test gets appended to bigramOpportunities
                 for (int j = 0; j < lines[i].Length - 1; j++)
                 {
                     string bigram = "" + lines[i][j] + lines[i][j + 1];
 
                     if (!bigram.Contains(" "))
                     {
-                        if (bigramOpportunities.ContainsKey(bigram))
+                        if (BigramOpportunities.ContainsKey(bigram))
                         {
-                            bigramOpportunities[bigram]++;
+                            BigramOpportunities[bigram]++;
                         }
                         else
                         {
-                            bigramOpportunities.Add(bigram, 1);
+                            BigramOpportunities.Add(bigram, 1);
                         }
                     }
                 }
             }
         }
 
-
-        public List<KeystrokeTiming> timings { get; set; } = new List<KeystrokeTiming>();
-        private Stopwatch stopwatch = new Stopwatch(); 
-        private TimeSpan previousKeyTime = TimeSpan.Zero; 
+        private Stopwatch stopwatch = new Stopwatch();
+        private TimeSpan previousKeyTime = TimeSpan.Zero;
+        public List<KeystrokeTiming> Timings { get; set; } = new List<KeystrokeTiming>();
 
         public void StartTiming()
         {
             previousKeyTime = TimeSpan.Zero;
             stopwatch.Restart();
         }
+        public void StopTiming()
+        {
+            stopwatch.Stop();
+        }
 
+        // method which records the timing interval between each typed key
         public void RecordKey(char character)
         {
             TimeSpan currentTime = stopwatch.Elapsed;
             TimeSpan interval = TimeSpan.Zero;
 
-            if (timings.Count > 0)
+            if (Timings.Count > 0)
             {
                 interval = currentTime - previousKeyTime;
             }
 
-            timings.Add(new KeystrokeTiming
+            Timings.Add(new KeystrokeTiming
             {
                 CharacterTyped = character,
                 TimeSinceLastTypedKey = interval,
@@ -84,18 +89,13 @@ namespace TypingImprovementProgram.Forms.TestPages
             previousKeyTime = currentTime;
         }
 
-        public void StopTiming()
-        {
-            stopwatch.Stop();
-        }
-
+        // method which moves to the next character (and updates corresponding state) if key is pressed on typing test
         public bool MoveToNextCharacter(ref int currentIndex, List<DisplayCharacter> characters)
         {
             currentIndex++;
 
             if (currentIndex < characters.Count)
             {
-                // updates the current character
                 characters[currentIndex].State = CharacterState.Current;
                 return true;
             }
@@ -103,6 +103,7 @@ namespace TypingImprovementProgram.Forms.TestPages
             return false;
         }
 
+        // method which manages prevents errors and manages character states for backspace handling
         public bool BackspaceHandling(int currentIndex, List<DisplayCharacter> characters)
         {
             if (currentIndex <= 0)
@@ -121,69 +122,73 @@ namespace TypingImprovementProgram.Forms.TestPages
             return true;    
         }
 
-        public Dictionary<char, int> incorrectLetters = new Dictionary<char, int>();
-        public Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
-        public bool incorrectlyTyped = false;
+        public Dictionary<char, int> IncorrectLetters = new Dictionary<char, int>();
+        public Dictionary<string, int> IncorrectBigrams = new Dictionary<string, int>();
+        public bool IncorrectlyTyped = false;
 
+        // method which manages how keys are assigned correct/incorrect attributes, and calculates relevant statistics for the PerformanceAnalyser class so that WPM values can be calculated
+        // it also returns the expected character so that it may be displayed red in the keyboard visualiser
         public char? LetterBigramAttributeAssignment(char typedCharacter, int currentIndex, List<DisplayCharacter> characters, out int totalCorrectWordCharacters)
         {
             char expectedCharacter = characters[currentIndex].Character;
             totalCorrectWordCharacters = 0;
             bool charCorrect = false;
             
-            if (typedCharacter == expectedCharacter)                  // if keypress is same as char on screen
+            if (typedCharacter == expectedCharacter)                  
             {
-                characters[currentIndex].State = CharacterState.Correct;          // make correct
+                characters[currentIndex].State = CharacterState.Correct;          
                 charCorrect = true;
             }
 
             else
             {
-                characters[currentIndex].State = CharacterState.Incorrect;        // make incorrect
-                incorrectlyTyped = true;
+                characters[currentIndex].State = CharacterState.Incorrect;        
+                IncorrectlyTyped = true;
 
                 // adds incorrect character to a dictionary/increments occurences if it has been incorrectly typed
                 char character = characters[currentIndex].Character;
-                if (!incorrectLetters.ContainsKey(character))
+                if (!IncorrectLetters.ContainsKey(character))
                 {
-                    incorrectLetters.Add(character, 1);
+                    IncorrectLetters.Add(character, 1);
                 }
-                else if (incorrectLetters.ContainsKey(character))
+                else if (IncorrectLetters.ContainsKey(character))
                 {
-                    incorrectLetters[character]++;
+                    IncorrectLetters[character]++;
                 }
 
-                // adds incorrect bigrams (e.g. word => 'wo' and 'or') to a dictionary/increments occurences if it has been incorrectly typed
+                // adds incorrect bigrams before and after incorrect letter (e.g. word => 'wo' and 'or') to a dictionary/increments occurences if it has been incorrectly typed
+                // 'before' bigram
                 if (currentIndex > 0 && characters[currentIndex - 1].Character != ' ' && characters[currentIndex].Character != ' ')
                 {
                     string bigramBefore = "" + characters[currentIndex - 1].Character + characters[currentIndex].Character;
 
-                    if (!incorrectBigrams.ContainsKey(bigramBefore))
+                    if (!IncorrectBigrams.ContainsKey(bigramBefore))
                     {
-                        incorrectBigrams.Add(bigramBefore, 1);
+                        IncorrectBigrams.Add(bigramBefore, 1);
                     }
-                    else if (incorrectBigrams.ContainsKey(bigramBefore) && (incorrectBigrams[bigramBefore] < bigramOpportunities[bigramBefore]))
+                    else if (IncorrectBigrams.ContainsKey(bigramBefore) && (IncorrectBigrams[bigramBefore] < BigramOpportunities[bigramBefore]))
                     {
-                        incorrectBigrams[bigramBefore]++;
+                        IncorrectBigrams[bigramBefore]++;
                     }
                 }
 
+                // 'after' bigram
                 if (currentIndex < characters.Count - 1 && characters[currentIndex + 1].Character != ' ' && characters[currentIndex].Character != ' ')
                 {
                     string bigramAfter = "" + characters[currentIndex].Character + characters[currentIndex + 1].Character;
 
-                    if (!incorrectBigrams.ContainsKey(bigramAfter))
+                    if (!IncorrectBigrams.ContainsKey(bigramAfter))
                     {
-                        incorrectBigrams.Add(bigramAfter, 1);
+                        IncorrectBigrams.Add(bigramAfter, 1);
                     }
-                    else if (incorrectBigrams.ContainsKey(bigramAfter) && (incorrectBigrams[bigramAfter] < bigramOpportunities[bigramAfter]))
+                    else if (IncorrectBigrams.ContainsKey(bigramAfter) && (IncorrectBigrams[bigramAfter] < BigramOpportunities[bigramAfter]))
                     {
-                        incorrectBigrams[bigramAfter]++;
+                        IncorrectBigrams[bigramAfter]++;
                     }
                 }
             }
 
-            // function which checks whether the current word has been fully typed correctly. This data is used to calculate net and raw WPM.
+            // after each character this section checks whether the current word has been fully typed correctly and increments this total. This data is used to calculate net and raw WPM
             if (currentIndex == characters.Count - 1 || characters[currentIndex + 1].Character == ' ')
             {
                 bool wordCorrect = true;
@@ -215,7 +220,6 @@ namespace TypingImprovementProgram.Forms.TestPages
             {
                 return null;
             }
-
             return expectedCharacter;
         }
     }

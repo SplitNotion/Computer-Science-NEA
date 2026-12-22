@@ -76,7 +76,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             List<string> lines = generator.GenerateBaselineText();
             display.NumberOfLines = lines.Count;
 
-            typingTestManager.LoadTest(lines, display);
+            typingTestManager.GetLetterBigramOpportunities(lines, display);
 
             // sets display and keyboard visualiser colours
             display.Characters[0].State = CharacterState.Current; 
@@ -241,7 +241,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
         private void btnContinueBaselineTest_Click(object sender, EventArgs e)
         {
             TotalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
-            hesitationAnalyser.AnalyseHesitaton(typingTestManager.timings);
+            hesitationAnalyser.AnalyseHesitaton(typingTestManager.Timings);
             PerformanceAnalyser performanceAnalyser = new PerformanceAnalyser(this, hesitationAnalyser, typingTestManager);
 
             totalTypingTimeStopwatch.Reset();

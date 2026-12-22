@@ -44,7 +44,7 @@ namespace TypingImprovementProgram.Forms.MainPages
         private void ShowUserAccountDetails(int userID)
         {
             lblUserID.Text = $"Your UserID = {userID}";
-            DatabaseManager.GetAccountDetails(userID, out string username);
+            DatabaseManager.GetAccountUsername(userID, out string username);
             lblUsername.Text = $"Your Username = {username}";
         }
 

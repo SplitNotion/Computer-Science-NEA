@@ -97,7 +97,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             List<string> lines = generator.GeneratePracticeText();
             display.NumberOfLines = lines.Count;
 
-            typingTestManager.LoadTest(lines, display);
+            typingTestManager.GetLetterBigramOpportunities(lines, display);
 
             // sets display and keyboard visualiser colours
             display.Characters[0].State = CharacterState.Current; 
@@ -278,7 +278,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             display.CurrentLine = 0;
 
             TotalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
-            hesitationAnalyser.AnalyseHesitaton(typingTestManager.timings);
+            hesitationAnalyser.AnalyseHesitaton(typingTestManager.Timings);
             PerformanceAnalyser performanceAnalyser = new PerformanceAnalyser(this, hesitationAnalyser, typingTestManager);
 
             Controls.Remove(display);

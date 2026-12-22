@@ -16,7 +16,7 @@ namespace TypingImprovementProgram.Forms
         public DashboardPage(int userID)
         {
             InitializeComponent();
-            DatabaseManager.GetAccountDetails(userID, out string username);
+            DatabaseManager.GetAccountUsername(userID, out string username);
             lblWelcomeUser.Text = $"Welcome, {username}!";
             PopulateDashboardData(userID);
             this.Paint += DrawSectionBorders;
