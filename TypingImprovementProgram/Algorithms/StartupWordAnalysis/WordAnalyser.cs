@@ -19,6 +19,7 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
         public List<Word> AnalyseFile(string filePath)  
         {
             string[] words = File.ReadAllLines(filePath);
+
             Bigrams = new WordBigramsSorter();
 
             List<Word> analysedWords = new List<Word>();

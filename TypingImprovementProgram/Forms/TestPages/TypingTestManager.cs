@@ -105,7 +105,7 @@ namespace TypingImprovementProgram.Forms.TestPages
 
         public bool BackspaceHandling(int currentIndex, List<DisplayCharacter> characters)
         {
-            if (currentIndex < 0)
+            if (currentIndex <= 0)
             {
                 return false;
             }
@@ -125,7 +125,7 @@ namespace TypingImprovementProgram.Forms.TestPages
         public Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
         public bool incorrectlyTyped = false;
 
-        public char? CharacterBigramAttributeAssignment(char typedCharacter, int currentIndex, List<DisplayCharacter> characters, out int totalCorrectWordCharacters)
+        public char? LetterBigramAttributeAssignment(char typedCharacter, int currentIndex, List<DisplayCharacter> characters, out int totalCorrectWordCharacters)
         {
             char expectedCharacter = characters[currentIndex].Character;
             totalCorrectWordCharacters = 0;

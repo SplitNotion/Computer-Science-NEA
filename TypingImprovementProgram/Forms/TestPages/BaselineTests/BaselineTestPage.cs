@@ -21,10 +21,12 @@ namespace TypingImprovementProgram.Forms.SetupPages
     public partial class BaselineTestPage : UserControl, ITypingTest
     {
         TypingDisplayControl display = new TypingDisplayControl();
+
         TypingTestManager typingTestManager = new TypingTestManager();
         BaselineTestGenerator generator = new BaselineTestGenerator();
         HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
 
+        private bool testStarted = false;
         private bool testFinished = false;
         private int currentIndex = 0;
         private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
@@ -43,7 +45,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public string Difficulty => "Fixed";
 
 
-        // this initialises the typing display control, including its dimensions and position, plus some other fields and variables
+        // constructor which initialises the typing display control, including its dimensions and position, plus some other fields and variables
         public BaselineTestPage(int userID)
         {
             InitializeComponent();
@@ -62,86 +64,73 @@ namespace TypingImprovementProgram.Forms.SetupPages
             TotalWords = display.TotalWords;
 
             UpdateProgressLabel();
-            KeyPress += BaselineTestPage_KeyPress; // calls key press method
+            KeyPress += BaselineTestPage_KeyPress;
         }
 
+        #region TestInitialisation
+        // method which requests test to be generated and calls for the test words to be displayed. It also configures the page into a state ready for use.
         private void LoadTest()
         {
+            // resets and requests new test to be generated
             display.Characters.Clear();
             List<string> lines = generator.GenerateBaselineText();
             display.NumberOfLines = lines.Count;
 
             typingTestManager.LoadTest(lines, display);
 
-            display.Characters[0].State = CharacterState.Current; // colours the first character blue
+            // sets display and keyboard visualiser colours
+            display.Characters[0].State = CharacterState.Current; 
             keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
 
             display.MakeDisplayReady();
 
-            display.Refresh(); // calls to redraw (e.g. OnPaint method)
+            // calls to redraw (e.g. OnPaint method) and allows for typing
+            display.Refresh(); 
             this.Focus();
+        }
+        #endregion
 
+        #region TestOperations
+        // method which begins the test once the user first starts typing
+        private void StartTest()
+        {
+            typingTestManager.StartTiming();
+            totalTypingTimeStopwatch.Start();
+            testStarted = true;
         }
 
-        public void UpdateProgressLabel()
+        // method which allows for backspace, however disallowing over space between words and when user is already on first character
+        private void ManageBackspace()
         {
-            lbltypedWordProgressCounter.Text = TypedWords + "/" + TotalWords;
-        }
-
-        private void CapsLockChecker(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.CapsLock)
+            if (typingTestManager.BackspaceHandling(currentIndex, display.Characters))
             {
-                lblCapsLockOnWarning.Visible = Control.IsKeyLocked(Keys.CapsLock);
-            }
-        }
+                currentIndex--;
 
-        private void BaselineTestPage_KeyPress(object? sender, KeyPressEventArgs e) // method which reacts to each keypress
-        {
-            char? incorrectCharacter = null;
-            int correctWordCharacters = 0;
-
-            if (currentIndex == 0)
-            {
-                typingTestManager.StartTiming();
-                totalTypingTimeStopwatch.Start();
-            }
-
-            if (testFinished)
-            {
-                return;
-            }
-
-
-            #region Backspace Key Function
-            // allows for backspace, however disallowing over space between words
-            if (e.KeyChar == (char)Keys.Back)
-            {
-                if (typingTestManager.BackspaceHandling(currentIndex, display.Characters) == true)
+                if (currentIndex > 0 && display.Characters[currentIndex - 1].State == CharacterState.Incorrect)
                 {
-                    currentIndex--;
-
-                    if (currentIndex > 0 && display.Characters[currentIndex - 1].State == CharacterState.Incorrect)
-                    {
-                        keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, display.Characters[currentIndex - 1].Character);
-                    }
-                    else
-                    {
-                        keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
-                    }
+                    keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, display.Characters[currentIndex - 1].Character);
                 }
-                display.Refresh();
-                return;
+                else
+                {
+                    keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, null);
+                }
             }
-            #endregion
+            display.Refresh();
+        }
 
+        // method which process each character after each individual keypress
+        private char? ProcessCharacter(char keyChar)
+        {
+            int correctWordCharacters = 0;
             TotalCharacterAttempts++;
+
             if (currentIndex < display.Characters.Count)
             {
                 typingTestManager.RecordKey(display.Characters[currentIndex].Character);
             }
 
-            incorrectCharacter = typingTestManager.CharacterBigramAttributeAssignment(e.KeyChar, currentIndex, display.Characters, out correctWordCharacters); // Character Assignment
+            // Assigns individual attributes to each letter
+            char? incorrectCharacter = typingTestManager.LetterBigramAttributeAssignment(keyChar, currentIndex, display.Characters, out correctWordCharacters);
             TotalCorrectWordCharacters += correctWordCharacters;
 
             if (incorrectCharacter != null)
@@ -149,7 +138,79 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 IncorrectCounter++;
             }
 
-            bool nextCharacterExists = typingTestManager.MoveToNextCharacter(ref currentIndex, display.Characters); // whether test can continue to next character, or test should end
+            return incorrectCharacter;
+        }
+
+        public void UpdateProgressLabel()
+        {
+            lbltypedWordProgressCounter.Text = TypedWords + "/" + TotalWords;
+        }
+        #endregion
+
+        #region EndofTest
+        private void FinishTest()
+        {
+            typingTestManager.StopTiming();
+            totalTypingTimeStopwatch.Stop();
+            testFinished = true;
+            btnContinueBaselineTest.Visible = true;
+            TypedWords++;
+            keyboardVisualiserControl1.ResetKeyColours();
+            UpdateProgressLabel();
+        }
+
+        // method which resets the current test so that the next baseline test may be initialised and started
+        private void ResetTest()
+        {
+            testStarted = false;
+            testFinished = false;
+            LoadTest();
+            TotalWords = display.TotalWords;
+            TotalCharacters = display.TotalCharacters;
+            UpdateProgressLabel();
+        }
+
+        // method which closes baseline test screen and opens the main dashboard if all baseline tests have been completed
+        private void CompleteBaselineTests()
+        {
+            Controls.Remove(display);
+            lbltypedWordProgressCounter.Visible = false;
+            keyboardPanel.Visible = false;
+            testFinished = true;
+
+            DatabaseManager.CompletedBaselineTest(UserID);
+
+            this.FindForm().Hide();
+            MainPagesForm mainPagesForm = new MainPagesForm(UserID);
+            mainPagesForm.Show();
+        }
+
+        #endregion
+
+        #region EventHandlers
+        // method which reacts accordingly to each keypress
+        private void BaselineTestPage_KeyPress(object? sender, KeyPressEventArgs e) // method which reacts to each keypress
+        {
+            if (!testStarted)
+            {
+                StartTest();
+            }
+
+            if (testFinished)
+            {
+                return;
+            }
+
+            if (e.KeyChar == (char)Keys.Back)
+            {
+                ManageBackspace();
+                return;
+            }
+
+            char? incorrectCharacter = ProcessCharacter(e.KeyChar);
+
+            // whether test can continue to next character, or test should end
+            bool nextCharacterExists = typingTestManager.MoveToNextCharacter(ref currentIndex, display.Characters);
 
             // end of test event
             if (!nextCharacterExists)
@@ -176,18 +237,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             display.Refresh();
         }
 
-        private void FinishTest()
-        {
-            typingTestManager.StopTiming();
-            totalTypingTimeStopwatch.Stop();
-            testFinished = true;
-            btnContinueBaselineTest.Visible = true;
-            TypedWords++;
-            keyboardVisualiserControl1.ResetKeyColours();
-            UpdateProgressLabel();
-
-        }
-
+        // method which handles when the user presses the continue button after the test finishes, and manages if new baseline test should be created, or the main pages opened
         private void btnContinueBaselineTest_Click(object sender, EventArgs e)
         {
             TotalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
@@ -207,7 +257,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
             display.CurrentLine = 0;
             TypedWords = 0;
 
-
             if (generator.testNumber != 3)
             {
                 ResetTest();
@@ -218,28 +267,14 @@ namespace TypingImprovementProgram.Forms.SetupPages
             }
         }
 
-        private void ResetTest()
+        // checks after each keypress if Capslock button has been pressed, so that a warning display may appear/disappear
+        private void CapsLockChecker(object sender, KeyEventArgs e)
         {
-            testFinished = false;
-            LoadTest();
-            TotalWords = display.TotalWords;
-            TotalCharacters = display.TotalCharacters;
-            UpdateProgressLabel();
+            if (e.KeyCode == Keys.CapsLock)
+            {
+                lblCapsLockOnWarning.Visible = Control.IsKeyLocked(Keys.CapsLock);
+            }
         }
-
-        private void CompleteBaselineTests()
-        {
-            Controls.Remove(display);
-            lbltypedWordProgressCounter.Visible = false;
-            keyboardPanel.Visible = false;
-            testFinished = true;
-
-            DatabaseManager.CompletedBaselineTest(UserID);
-
-            this.FindForm().Hide();
-            MainPagesForm mainPagesForm = new MainPagesForm(UserID);
-            mainPagesForm.Show();
-        }
-
+        #endregion
     }
 }
