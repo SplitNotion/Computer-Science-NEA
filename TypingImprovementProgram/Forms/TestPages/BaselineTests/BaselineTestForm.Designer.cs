@@ -41,7 +41,6 @@
             panelScreen.Name = "panelScreen";
             panelScreen.Size = new Size(1732, 1113);
             panelScreen.TabIndex = 0;
-            panelScreen.Paint += panel1_Paint;
             // 
             // introductionPage1
             // 
@@ -53,7 +52,6 @@
             introductionPage1.Name = "introductionPage1";
             introductionPage1.Size = new Size(1750, 1160);
             introductionPage1.TabIndex = 0;
-            introductionPage1.Load += introductionPage1_Load;
             // 
             // BaselineTestForm
             // 

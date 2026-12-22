@@ -1,16 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Diagnostics;
 using TypingImprovementProgram.Forms.SetupPages;
 using TypingImprovementProgram.Models;
-using static System.Windows.Forms.LinkLabel;
 
 namespace TypingImprovementProgram.Forms.TestPages
 {
+    // This class' purpose is to house the methods which relate to both the BaselineTestPage and the PracticeTestPage in order to avoid repeated code.
+    // It only includes code which is not specific to each individual class, such as individual text labels or visualiser controls.
+    // Each field is situated above their relevant code, instead of all fields at the top of the class, to ease understanding.
     internal class TypingTestManager
     {
         public Dictionary<char, int> LetterOpportunities = new Dictionary<char, int>();

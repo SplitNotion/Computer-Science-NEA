@@ -10,16 +10,12 @@ using System.Windows.Forms;
 
 namespace TypingImprovementProgram.Forms.MainPages
 {
+    // This class houses the HelpPage, where the user goes to understand how the program works and what the Key Words/statistics mean.
     public partial class HelpPage : UserControl
     {
         public HelpPage()
         {
             InitializeComponent();
-        }
-
-        private void HelpPage_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

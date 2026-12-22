@@ -1,19 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Forms.LoginPages;
-
-namespace TypingImprovementProgram.Forms.SetupPages
+﻿namespace TypingImprovementProgram.Forms.SetupPages
 {
+    //  The main form class which houses the PracticeTestPage screen, and respective test results. It primarily manages the visibility of the screen, including opening and closing events.
     public partial class PracticeTestForm : Form
     {
         private int userID;
+
         public PracticeTestForm(int userID, string difficulty, int testTiming, int testWords)
         {
             InitializeComponent();
@@ -22,13 +13,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
             practiceTestPage1.InitialiseTest(difficulty, testTiming, testWords, userID);
 
             ShowScreen(practiceTestPage1);
-
-        }
-
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         public void ShowScreen(UserControl screen)
@@ -39,10 +23,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
             screen.Focus();
         }
 
-        private void introductionPage1_Load(object sender, EventArgs e)
-        {
-
-        }
         private void PracticeTestForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             this.FindForm().Hide();

@@ -1,18 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Forms.LoginPages;
+﻿using TypingImprovementProgram.Forms.LoginPages;
 using TypingImprovementProgram.Forms.MainPages;
-using TypingImprovementProgram.Forms.SetupPages;
 
 namespace TypingImprovementProgram.Forms
 {
+    // This class houses all the screens on the MainPages Form. This is the main interface which the user interacts with, other than the individual test screens and the Login/Signup screen.
+    // It also contains each individual click event for the buttons sidebar on the screen, and performs the tasks associated with changing screen.
+    // It also allows the user to signout of their account back into the LoginPageForm.
     public partial class MainPagesForm : Form
     {
         private int userID;
@@ -30,13 +23,13 @@ namespace TypingImprovementProgram.Forms
                     btn.Height = 75;
                 }
             }
-
             panelContent.Controls.Clear();
             DashboardPage dashboardPage = new DashboardPage(userID);
             panelContent.Controls.Add(dashboardPage);
         }
 
-        private void btnSidebarDashboard_Click(object sender, EventArgs e) // open dashboard page button click event
+        // open dashboard page button click event
+        private void btnSidebarDashboard_Click(object sender, EventArgs e) 
         {
             panelContent.Controls.Clear();
             DashboardPage dashboardPage = new DashboardPage(userID);
@@ -45,7 +38,8 @@ namespace TypingImprovementProgram.Forms
             lblPageName.Text = "Dashboard";
         }
 
-        private void btnSidebarPractice_Click(object sender, EventArgs e) // open practice button click event
+        // open practice button click event
+        private void btnSidebarPractice_Click(object sender, EventArgs e)
         {
             panelContent.Controls.Clear();
             PracticePage practicePage = new PracticePage(userID);
@@ -54,7 +48,8 @@ namespace TypingImprovementProgram.Forms
             lblPageName.Text = "Practice";
         }
 
-        private void btnSidebarStatistics_Click(object sender, EventArgs e) // open statistics page button event
+        // open statistics page button event
+        private void btnSidebarStatistics_Click(object sender, EventArgs e)
         {
             panelContent.Controls.Clear();
             StatisticsPage statsPage = new StatisticsPage(userID);
@@ -63,7 +58,8 @@ namespace TypingImprovementProgram.Forms
             lblPageName.Text = "Statistics";
         }
 
-        private void btnSidebarPrevTests_Click(object sender, EventArgs e) // open previous tests page button event
+        // open previous tests page button event
+        private void btnSidebarPrevTests_Click(object sender, EventArgs e)
         {
             panelContent.Controls.Clear();
             PreviousTestsPage prevTestsPage = new PreviousTestsPage(userID);
@@ -72,7 +68,8 @@ namespace TypingImprovementProgram.Forms
             lblPageName.Text = "Previous Tests";
         }
 
-        private void btnSidebarHelp_Click(object sender, EventArgs e) // open help page button event
+        // open help page button event
+        private void btnSidebarHelp_Click(object sender, EventArgs e)
         {
             panelContent.Controls.Clear();
             HelpPage helpPage = new HelpPage();
@@ -81,7 +78,8 @@ namespace TypingImprovementProgram.Forms
             lblPageName.Text = "Help";
         }
 
-        private void btnSidebarSettings_Click(object sender, EventArgs e) // open settings page button event
+        // open settings page button event
+        private void btnSidebarSettings_Click(object sender, EventArgs e)
         {
             panelContent.Controls.Clear();
             SettingsPage settingsPage = new SettingsPage(userID);
@@ -90,6 +88,7 @@ namespace TypingImprovementProgram.Forms
             lblPageName.Text = "Settings";
         }
 
+        // method which allows the user to signout of their account and exit to the login page
         private void btnSidebarSignout_Click(object sender, EventArgs e)
         {
             DialogResult userSelection = MessageBox.Show("   Are you sure you want to sign out?", "WARNING", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
@@ -105,11 +104,7 @@ namespace TypingImprovementProgram.Forms
             }
         }
 
-        private void dashboardPage1_Load_1(object sender, EventArgs e)
-        {
-
-        }
-
+        // if the screen is forcibly closed, close the whole form
         private void MainPagesForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             Application.Exit();

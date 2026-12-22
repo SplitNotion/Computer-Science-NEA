@@ -1,20 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics;
-using System.Drawing;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Diagnostics;
 using TypingImprovementProgram.Algorithms.TestAnalysis;
 using TypingImprovementProgram.Algorithms.TestGeneration;
 using TypingImprovementProgram.Forms.TestPages;
 using TypingImprovementProgram.Models;
 using TypingImprovementProgram.Interfaces;
-using System.Security.Policy;
 
 namespace TypingImprovementProgram.Forms.SetupPages
 {

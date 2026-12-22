@@ -141,4 +141,9 @@ the data to generate future tests. Note: You are unable to delete the Baseline T
     <value>After completing the Baseline Tests, you can view your test results in the Previous Tests Screen or the Statistics Screen. Alternatively, you can directly
 start practicing and generate a new test in the Practice Screen.</value>
   </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>Naturally, you may have some 'good' tests and some 'bad' tests. That is entirely normal. Your test results can also depend on the types of test
+you perform, with the difficulty and length being the key negotiators. Tests that are longer typically give you a lower WPM, as you generally 
+slow down the longer you type!</value>
+  </data>
 </root>

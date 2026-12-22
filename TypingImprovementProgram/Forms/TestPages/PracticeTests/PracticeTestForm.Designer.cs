@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PracticeTestForm));
             panelScreen = new Panel();
             practiceTestPage1 = new PracticeTestPage();
             panelScreen.SuspendLayout();
@@ -42,7 +41,6 @@
             panelScreen.Name = "panelScreen";
             panelScreen.Size = new Size(1732, 1113);
             panelScreen.TabIndex = 0;
-            panelScreen.Paint += panel1_Paint;
             // 
             // practiceTestPage1
             // 
@@ -52,7 +50,6 @@
             practiceTestPage1.Name = "practiceTestPage1";
             practiceTestPage1.Size = new Size(1732, 1113);
             practiceTestPage1.TabIndex = 0;
-
             // 
             // PracticeTestForm
             // 

@@ -1,20 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
-using TypingImprovementProgram.Algorithms.WordAnalysis;
-using TypingImprovementProgram.Database;
-using TypingImprovementProgram.Forms.SetupPages;
-using TypingImprovementProgram.Models;
-
-namespace TypingImprovementProgram.Forms.LoginPages
+﻿namespace TypingImprovementProgram.Forms.LoginPages
 {
+    // This class houses the LoginDisplay and the SignUpDisplay, and hence allows the user to either create an account or login to an existing account.
+    // This class opens automatically when the program launches, or if the user signs-out of their account.
     public partial class LoginPageForm : Form
     {
         public LoginPageForm()
@@ -38,11 +25,13 @@ namespace TypingImprovementProgram.Forms.LoginPages
 
             ShowScreen(loginDisplay);
 
+            // displays a message to the user if the database tables are being created and forcfully exits the program. This prevents errors when accessing tables with no data.
             this.Shown += (s, e) =>
             {
                 if (tableCreated)
                 {
-                    MessageBox.Show("   Please restart the application. Database tables are\n   initialising!", "WARNING!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("   Application Closing. Database tables are initialising! Please restart.", "WARNING!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    Application.Exit();
                 }
             };
         }
@@ -58,7 +47,6 @@ namespace TypingImprovementProgram.Forms.LoginPages
 
         private void ReturnClicked(object sender, EventArgs e)
         {
-
             LoginDisplay loginDisplay = new LoginDisplay();
 
             loginDisplay.IfCreateAccountClicked += CreateAccountClicked;

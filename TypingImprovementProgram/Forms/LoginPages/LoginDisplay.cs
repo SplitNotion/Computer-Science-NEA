@@ -1,25 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Algorithms.UserManagement;
-using TypingImprovementProgram.Database;
-using TypingImprovementProgram.Forms.MainPages;
+﻿using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Forms.SetupPages;
 
 namespace TypingImprovementProgram.Forms.LoginPages
 {
+    // This class is used to manage the account login feature of the system.
+    // It allows the user to input their personal details into the textboxes, and login into their own account, provided their details are correct. 
     public partial class LoginDisplay : UserControl
     {
         public event EventHandler IfCreateAccountClicked;
 
-        public int userID { get; private set; }
-        public bool baselineCompleted { get; private set; }
+        public int UserID { get; private set; }
+        public bool BaselineCompleted { get; private set; }
 
         public LoginDisplay()
         {
@@ -36,33 +27,32 @@ namespace TypingImprovementProgram.Forms.LoginPages
             IfCreateAccountClicked?.Invoke(this, EventArgs.Empty);
         }
 
+        // method which manages user login
         private void btnSignIn_Click(object sender, EventArgs e)
         {
             string username = textBoxLoginUsername.Text.Trim();
             string password = textBoxLoginPassword.Text.Trim();
 
-            bool valid = false;
-            valid = LoginValidator(username, password);
-
-            if (valid)
+            // validates whether the inputted textbox fields are valid
+            if (LoginValidator(username, password))
             {
-                if (!baselineCompleted)
+                if (!BaselineCompleted)
                 {
-                    BaselineTestForm baselineTestForm = new BaselineTestForm(userID);
+                    BaselineTestForm baselineTestForm = new BaselineTestForm(UserID);
                     baselineTestForm.Show();
                     this.FindForm().Hide();
                 }
 
                 else
                 {
-                    MainPagesForm mainPagesForm = new MainPagesForm(userID);
+                    MainPagesForm mainPagesForm = new MainPagesForm(UserID);
                     mainPagesForm.Show();
                     this.FindForm().Hide();
                 }
             }
         }
 
-        // validates the details inputted into the login page textboxes, whilst also retrieving the user's ID and whether they have completed the baseline test on successful login
+        // method which validates the details inputted into the login page textboxes, whilst also retrieving the user's ID and whether they have completed the baseline test on successful login
         private bool LoginValidator(string username, string password)
         {
             string validationResult = AccountValidator.AccountLoginValidator(username, password, out Models.User userData);
@@ -74,8 +64,8 @@ namespace TypingImprovementProgram.Forms.LoginPages
             }
             else
             {
-                this.userID = userData.UserID;
-                this.baselineCompleted = userData.BaselineCompleted;
+                this.UserID = userData.UserID;
+                this.BaselineCompleted = userData.BaselineCompleted;
                 return true;
             }
         }
@@ -91,6 +81,9 @@ namespace TypingImprovementProgram.Forms.LoginPages
                 textBoxLoginPassword.PasswordChar = '*';
             }
         }
+
+
+        // checks after each keypress if Capslock button has been pressed, so that a warning display may appear/disappear
         public void CapsLockChecker(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.CapsLock)

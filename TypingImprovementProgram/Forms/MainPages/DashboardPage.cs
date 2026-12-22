@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Database;
+﻿using TypingImprovementProgram.Database;
 
 namespace TypingImprovementProgram.Forms
 {
+    // This class houses the DashboardPage. The purpose of this page is be a 'Welcome Screen' for the user.
+    // It's also to allow the user to view their general statistics and achievements at a glance, including the statistics of their latest test.
     public partial class DashboardPage : UserControl
     {
         public DashboardPage(int userID)

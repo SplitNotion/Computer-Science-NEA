@@ -1,21 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Data;
 using TypingImprovementProgram.Database;
 
 namespace TypingImprovementProgram.Forms.MainPages
 {
+    // This class allows the user to view their general test statistics over the full period of time that they have been using the application.
+    // It does this through displaying a chart, which can be switched between WPM and Accuracy over Time, as well as their most recent Problem Letters and Bigrams.
+    // Above the chart, it also displays individual metrics such as Average/Best WPM as well as Average Accuracy.
     public partial class StatisticsPage : UserControl
     {
-        private int userID;
+        private const int MaxProblemsDisplayed = 15;
+
+        private readonly int userID;
         private string currentChart = "NetWPM";
-        private DataTable userStats;
+        private readonly DataTable userStats;
 
         public StatisticsPage(int userID)
         {
@@ -25,6 +22,7 @@ namespace TypingImprovementProgram.Forms.MainPages
             RefreshStatistics();
         }
 
+        // method which updates the user's general test statistics at the top of the page
         private void RefreshStatistics()
         {
             double averageWPM = 0.0;
@@ -53,7 +51,6 @@ namespace TypingImprovementProgram.Forms.MainPages
             }
             chartStatsVisualiser.ChartAreas[0].AxisY.Title = "Net Words Per Minute";
             chartStatsVisualiser.Series[0].Color = Color.Blue;
-
         }
 
         private void DisplayAccuracyChart()
@@ -70,6 +67,7 @@ namespace TypingImprovementProgram.Forms.MainPages
             chartStatsVisualiser.Series[0].Color = Color.OrangeRed;
         }
 
+        // method which allows the user to change the chart displayed
         private void btnChangeChart_Click(object sender, EventArgs e)
         {
             if (currentChart == "NetWPM")
@@ -84,6 +82,7 @@ namespace TypingImprovementProgram.Forms.MainPages
             }
         }
 
+        // method which requests and displays the user's Problem Letters and Bigrams from their most recent test
         private void GetLatestProblemLetttersandBigrams()
         {
             var fetchedProblemData = DatabaseManager.GetLatestUserLetterBigramProblems(userID);
@@ -92,7 +91,7 @@ namespace TypingImprovementProgram.Forms.MainPages
             string problemLetters = "";
             foreach (var problemLetter in fetchedProblemData.currentProblemLetters.Keys)
             {
-                if (total > 15)
+                if (total > MaxProblemsDisplayed)
                 {
                     break;
                 }
@@ -107,7 +106,8 @@ namespace TypingImprovementProgram.Forms.MainPages
             string problemBigrams = "";
             foreach (var problemBigram in fetchedProblemData.currentProblemBigrams.Keys)
             {
-                if (total > 15)
+                // prevents there from being 
+                if (total > MaxProblemsDisplayed)
                 {
                     break;
                 }

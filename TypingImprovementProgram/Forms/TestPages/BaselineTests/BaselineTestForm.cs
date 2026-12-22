@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Forms.LoginPages;
-
-namespace TypingImprovementProgram.Forms.SetupPages
+﻿namespace TypingImprovementProgram.Forms.SetupPages
 {
+    //  The main form class which houses the BaselineTestPage screen and hence all three indivdual baseline tests. It also houses the IntroductionPage.
+    //  It primarily manages the visibility of the screen, including opening and closing events.
     public partial class BaselineTestForm : Form
     {
         private int userID = 0;
+
         public BaselineTestForm(int userID)
         {
             InitializeComponent();
@@ -21,15 +13,9 @@ namespace TypingImprovementProgram.Forms.SetupPages
             this.userID = userID;
 
             IntroductionPage introductionPage = new IntroductionPage();
+            introductionPage.IfIntroductionAcceptClicked += IntroductionAcceptClicked;
 
-            introductionPage.IfIntroductionAcceptClicked += IntroductionAcceptClicked; // calls method to show baseline test page, if accept button event is triggered by button
-
-            ShowScreen(introductionPage); // calls method which shows the introduction page on load
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
+            ShowScreen(introductionPage); 
         }
 
         public void ShowScreen(UserControl screen)
@@ -45,11 +31,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             ShowScreen(new BaselineTestPage(userID));
         }
 
-        private void introductionPage1_Load(object sender, EventArgs e)
-        {
-
-        }
-
+        // if the screen is forcibly closed, close the whole form
         private void BaselineTestForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             Application.Exit();

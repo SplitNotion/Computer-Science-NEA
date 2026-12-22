@@ -1,26 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Algorithms.TestGeneration;
-using TypingImprovementProgram.Forms.SetupPages;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using TypingImprovementProgram.Forms.SetupPages;
 
 namespace TypingImprovementProgram.Forms.MainPages
 {
+    // This class is the gateway to the user generating custom practice tests.
+    // It allows the user, through the use of selectable buttons, to choose the settings they desire for the test, and then consequently generate a new practice test for them to complete.
+    // This class also manages all error prevention and the disabling of settings if two or more settings selected conflict.
     public partial class PracticePage : UserControl
     {
-        private int userID;
+        private const int MinCustomWords = 14;
+        private const int MaxCustomWords = 100;
 
+        private int userID;
         private string difficulty = "Mixed";
         private int testTiming = -1;
         private int testWords = -1;
-
 
         public PracticePage(int userID)
         {
@@ -34,9 +27,9 @@ namespace TypingImprovementProgram.Forms.MainPages
             // 99 meaning that it is a custom value
             if (testWords == 99)
             {
-                if (txtBoxCustomLength.Text.Any(c => !char.IsDigit(c)) || txtBoxCustomLength.Text == "")
+                if (txtBoxCustomLength.Text.Any(c => !char.IsDigit(c)) || txtBoxCustomLength.Text == "" || Convert.ToInt32(txtBoxCustomLength.Text) < MinCustomWords || Convert.ToInt32(txtBoxCustomLength.Text) > MaxCustomWords)
                 {
-                    MessageBox.Show("   Number of words must be an integer between 20-99", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+                    MessageBox.Show("   Number of words must be an integer between 15-99", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
                     return;
                 }
 
@@ -44,10 +37,8 @@ namespace TypingImprovementProgram.Forms.MainPages
             }
 
             this.FindForm().Hide();
-
             PracticeTestForm practiceTestForm = new PracticeTestForm(userID, difficulty, testTiming, testWords);
             practiceTestForm.Show();
-
         }
 
 

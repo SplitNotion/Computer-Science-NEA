@@ -1,23 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics.Eventing.Reader;
-using System.Drawing;
-using System.Linq;
-using System.Runtime.Intrinsics.X86;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using TypingImprovementProgram.Algorithms.UserManagement;
+﻿using TypingImprovementProgram.Algorithms.UserManagement;
 using TypingImprovementProgram.Database;
 using TypingImprovementProgram.Forms.SetupPages;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+
 
 namespace TypingImprovementProgram.Forms.LoginPages
 {
+    // This class is used to manage the account creation feature of the system. It allows the user to input relevant account data, such as a username, password and password confirmation.
+    // This is then validated and if valid, then a new account is created and the user is sent to begin the Baseline Tests.
     public partial class SignupDisplay : UserControl
     {
         public event EventHandler IfReturnClicked;
@@ -39,13 +28,14 @@ namespace TypingImprovementProgram.Forms.LoginPages
             IfReturnClicked?.Invoke(this, EventArgs.Empty);
         }
 
+        // method which manages the creation of new user accounts
         private void btnCreateUserAccount_Click(object sender, EventArgs e)
         {
             string username = textBoxSignUpUsername.Text.Trim();
             string password = textboxSignUpPassword.Text.Trim();
             string confirmPassword = textBoxReenterPassword.Text.Trim();
 
-            // if textbox inputs are valid, then a new user account is created, added to the database, and baseline test is initated
+            // if textbox inputs are valid, and the account doesn't already exist, then a new user account is created, added to the database, and baseline test is initated
             if (AccountValidator.AccountCreationValidator(username, password, confirmPassword))
             {
                 int userID = DatabaseManager.InsertNewUserAccount(username, PasswordHasher.HashPassword(password));
@@ -88,6 +78,7 @@ namespace TypingImprovementProgram.Forms.LoginPages
             }
         }
 
+        // checks after each keypress if Capslock button has been pressed, so that a warning display may appear/disappear
         public void CapsLockChecker(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.CapsLock)

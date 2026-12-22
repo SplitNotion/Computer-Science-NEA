@@ -7,6 +7,7 @@ using System.Security.Cryptography;
 
 namespace TypingImprovementProgram.Algorithms.UserManagement
 {
+    // This class is used to both hash passwords and to verify the hashed passwords for both login/signup and the change username/password functions in the SettingsPage.
     internal class PasswordHasher
     {
         private const int SaltSize = 16;

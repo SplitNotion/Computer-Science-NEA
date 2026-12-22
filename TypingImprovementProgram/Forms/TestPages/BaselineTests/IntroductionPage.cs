@@ -1,15 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace TypingImprovementProgram.Forms.SetupPages
+﻿namespace TypingImprovementProgram.Forms.SetupPages
 {
+    //  This class simply displays the IntroductionPage before the BaselineTest, which describes what the BaselineTest is and how it works.
     public partial class IntroductionPage : UserControl
     {
         public event EventHandler IfIntroductionAcceptClicked;
