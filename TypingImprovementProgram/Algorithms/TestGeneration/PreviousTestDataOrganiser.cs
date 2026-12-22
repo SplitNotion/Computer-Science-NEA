@@ -1,28 +1,51 @@
-﻿namespace TypingImprovementProgram.Algorithms.TestGeneration
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
     // This class organises the Problem Bigrams and Letters from the previous three tests so that they are in one singular dictionary.
-    // Each test also has individual weightings for how likely their Problem Bigrams and Letters should have words containing them generated in the next Practice Test.
+    // Each test also has individual weightings for how likely their Problem Bigrams and Letters should have words contain generated in the next Practice Test.
+
+    // Latest Test = Most Recently Completed
+    // Previous Test = Second Most Recently Completed
+    // Oldest Test = Third Most Recently Completed
     internal class PreviousTestDataOrganiser
     {
-        public static Dictionary<char, (double errorRate, bool hesitation)> CombineLetterData(Dictionary<char, (double errorRate, bool hesitation)> previousTestLetters, Dictionary<char, (double errorRate, bool hesitation)> currentTestLetters)
+        public static Dictionary<char, (double errorRate, bool hesitation)> CombineLetterData(
+            Dictionary<char, (double errorRate, bool hesitation)> oldestTestLetters,
+            Dictionary<char, (double errorRate, bool hesitation)> previousTestLetters,
+            Dictionary<char, (double errorRate, bool hesitation)> latestTestLetters)
         {
             Dictionary<char, (double, bool)> combinedLetterData = new Dictionary<char, (double, bool)>();
 
-            if (previousTestLetters.Count == 0)
+            if (previousTestLetters.Count == 0 && oldestTestLetters.Count == 0)
             {
-                return currentTestLetters;
+                return latestTestLetters;
             }
 
-            foreach (var letter in previousTestLetters)
+            foreach (var letter in oldestTestLetters)
             {
-                double combinedRate = letter.Value.errorRate * 0.4;
+                double combinedRate = letter.Value.errorRate * 0.2;  // sets error weighting: (20% of oldest)
                 bool hesitation = letter.Value.hesitation;
 
-                if (currentTestLetters.ContainsKey(letter.Key))
+                // if the previous test ALSO contains the problem letter
+                if (previousTestLetters.ContainsKey(letter.Key))
                 {
-                    combinedRate += currentTestLetters[letter.Key].errorRate * 0.6;
+                    combinedRate += previousTestLetters[letter.Key].errorRate * 0.3;  // sets error weighting: (20% of oldest) + (30% of previous)
 
-                    if (currentTestLetters[letter.Key].hesitation)
+                    // sets hesitation value to true if at least one contains hesitation
+                    if (previousTestLetters[letter.Key].hesitation)
+                    {
+                        hesitation = true;
+                    }
+                }
+
+                // if the latest test ALSO contains the problem letter
+                if (latestTestLetters.ContainsKey(letter.Key))
+                {
+                    combinedRate += latestTestLetters[letter.Key].errorRate * 0.5;  // sets error weighting: (20% of oldest) + (30% of previous) + (50% of latest)
+
+                    // sets hesitation value to true if at least one contains hesitation
+                    if (latestTestLetters[letter.Key].hesitation)
                     {
                         hesitation = true;
                     }
@@ -30,35 +53,77 @@
                 combinedLetterData.Add(letter.Key, (combinedRate, hesitation));
             }
 
-            foreach (var letter in currentTestLetters)
+
+            foreach (var letter in previousTestLetters)
             {
-                if (!previousTestLetters.ContainsKey(letter.Key))
+                // if the oldest test DOESN'T contain the problem letter in the previous test
+                if (!oldestTestLetters.ContainsKey(letter.Key))
                 {
-                    combinedLetterData.Add(letter.Key, (letter.Value.errorRate, letter.Value.hesitation));
+                    double combinedRate = letter.Value.errorRate * 0.3;  // sets error weighting: (30 % of previous)
+                    bool hesitation = letter.Value.hesitation;
+
+                    if (latestTestLetters.ContainsKey(letter.Key))
+                    {
+                        combinedRate += latestTestLetters[letter.Key].errorRate * 0.5;  // sets error weighting: (30 % of previous) + (50 % of latest)
+
+                        // sets hesitation value to true if at least one contains hesitation
+                        if (latestTestLetters[letter.Key].hesitation)
+                        {
+                            hesitation = true;
+                        }
+                    }
+                    combinedLetterData.Add(letter.Key, (combinedRate, hesitation));
+                }
+            }
+
+            foreach (var letter in latestTestLetters)
+            {
+                // if ONLY the latest test contains the problem letter
+                if (!previousTestLetters.ContainsKey(letter.Key) && !oldestTestLetters.ContainsKey(letter.Key))
+                {
+                    combinedLetterData.Add(letter.Key, (letter.Value.errorRate * 0.5, letter.Value.hesitation));  // sets error weighting: (50 % of latest)
                 }
             }
             return combinedLetterData;
         }
 
-        public static Dictionary<string, (double errorRate, bool hesitation)> CombineBigramData(Dictionary<string, (double errorRate, bool hesitation)> previousTestBigrams, Dictionary<string, (double errorRate, bool hesitation)> currentTestBigrams)
+
+        public static Dictionary<string, (double errorRate, bool hesitation)> CombineBigramData(
+            Dictionary<string, (double errorRate, bool hesitation)> oldestTestBigrams,
+            Dictionary<string, (double errorRate, bool hesitation)> previousTestBigrams,
+            Dictionary<string, (double errorRate, bool hesitation)> latestTestBigrams)
         {
             Dictionary<string, (double, bool)> combinedBigramData = new Dictionary<string, (double, bool)>();
 
-            if (previousTestBigrams.Count == 0)
+            if (previousTestBigrams.Count == 0 && oldestTestBigrams.Count == 0)
             {
-                return currentTestBigrams;
+                return latestTestBigrams;
             }
 
-            foreach (var bigram in previousTestBigrams)
+            foreach (var bigram in oldestTestBigrams)
             {
-                double combinedRate = bigram.Value.errorRate * 0.4;
+                double combinedRate = bigram.Value.errorRate * 0.2;  // sets error weighting: (20% of oldest)
                 bool hesitation = bigram.Value.hesitation;
 
-                if (currentTestBigrams.ContainsKey(bigram.Key))
+                // if the previous test ALSO contains the problem bigram
+                if (previousTestBigrams.ContainsKey(bigram.Key))
                 {
-                    combinedRate += currentTestBigrams[bigram.Key].errorRate * 0.6;
+                    combinedRate += previousTestBigrams[bigram.Key].errorRate * 0.3;  // sets error weighting: (20% of oldest) + (30% of previous)
 
-                    if (currentTestBigrams[bigram.Key].hesitation)
+                    // sets hesitation value to true if at least one contains hesitation
+                    if (previousTestBigrams[bigram.Key].hesitation)
+                    {
+                        hesitation = true;
+                    }
+                }
+
+                // if the latest test ALSO contains the problem letter
+                if (latestTestBigrams.ContainsKey(bigram.Key))
+                {
+                    combinedRate += latestTestBigrams[bigram.Key].errorRate * 0.5;  // sets error weighting: (20% of oldest) + (30% of previous) + (50% of latest)
+
+                    // sets hesitation value to true if at least one contains hesitation
+                    if (latestTestBigrams[bigram.Key].hesitation)
                     {
                         hesitation = true;
                     }
@@ -66,17 +131,37 @@
                 combinedBigramData.Add(bigram.Key, (combinedRate, hesitation));
             }
 
-            foreach (var letter in currentTestBigrams)
+            foreach (var bigram in previousTestBigrams)
             {
-                if (!previousTestBigrams.ContainsKey(letter.Key))
+                // if the oldest test DOESN'T contain the problem bigram in the previous test
+                if (!oldestTestBigrams.ContainsKey(bigram.Key))
                 {
-                    combinedBigramData.Add(letter.Key, (letter.Value.errorRate, letter.Value.hesitation));
+                    double combinedRate = bigram.Value.errorRate * 0.3;  // sets error weighting: (30 % of previous)
+                    bool hesitation = bigram.Value.hesitation;
+
+                    if (latestTestBigrams.ContainsKey(bigram.Key))
+                    {
+                        combinedRate += latestTestBigrams[bigram.Key].errorRate * 0.6;  // sets error weighting: (30 % of previous) + (50 % of latest)
+
+                        // sets hesitation value to true if at least one contains hesitation
+                        if (latestTestBigrams[bigram.Key].hesitation)
+                        {
+                            hesitation = true;
+                        }
+                    }
+                    combinedBigramData.Add(bigram.Key, (combinedRate, hesitation));
+                }
+            }
+
+            foreach (var bigram in latestTestBigrams)
+            {
+                // if ONLY the latest test contains the problem bigram
+                if (!previousTestBigrams.ContainsKey(bigram.Key) && !oldestTestBigrams.ContainsKey(bigram.Key))
+                {
+                    combinedBigramData.Add(bigram.Key, (bigram.Value.errorRate * 0.5, bigram.Value.hesitation));  // sets error weighting: (50 % of latest)
                 }
             }
             return combinedBigramData;
         }
-
-
-
     }
 }

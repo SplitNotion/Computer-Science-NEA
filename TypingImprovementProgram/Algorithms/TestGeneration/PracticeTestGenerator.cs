@@ -11,7 +11,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         private Dictionary<string, (double errorRate, bool hesitation)> problemBigrams = new Dictionary<string, (double, bool)>();
         private readonly Random random = new Random();
 
-        private const double ErrorRateLetterMax = 0.3;
+        private const double ErrorRateLetterMax = 0.04;
         private const double ErrorRateBigramMax = 0.4;
         private const double ChosenProblemBigramWordsMax = 0.6;
         private const double ChosenProblemLetterWordsMax = 0.2;
@@ -65,9 +65,10 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         {
             var fetchedTestData = DatabaseManager.GetLatestUserLetterBigramProblems(userID);
 
-            problemLetters = PreviousTestDataOrganiser.CombineLetterData(fetchedTestData.previousProblemLetters, fetchedTestData.currentProblemLetters);
-            problemBigrams = PreviousTestDataOrganiser.CombineBigramData(fetchedTestData.previousProblemBigrams, fetchedTestData.currentProblemBigrams);
+            problemLetters = PreviousTestDataOrganiser.CombineLetterData(fetchedTestData.previousProblemLetters, fetchedTestData.currentProblemLetters, fetchedTestData.oldestProblemLetters);
+            problemBigrams = PreviousTestDataOrganiser.CombineBigramData(fetchedTestData.previousProblemBigrams, fetchedTestData.currentProblemBigrams, fetchedTestData.oldestProblemBigrams);
 
+            int yes = 5; ///////
             ChooseBigramsWords(problemBigrams);
             ChooseLettersWords(problemLetters);
             MergeWordsForTest();
@@ -77,7 +78,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         {
             List<char> chosenLetters = new List<char>();
 
-            // if letter error rate is greater than 0.3, or is a hesitated letter, then accept letter
+            // if letter error rate is greater than 0.04, or is a hesitated letter, then accept letter
             foreach (var letter in problemLetters)
             {
                 if (letter.Value.errorRate > ErrorRateLetterMax || letter.Value.hesitation)  

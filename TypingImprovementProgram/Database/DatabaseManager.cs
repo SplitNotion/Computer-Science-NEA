@@ -694,9 +694,9 @@ namespace TypingImprovementProgram.Database
         #endregion
 
         #region PracticeTestGeneration
-        // retrieves the user's ProblemLetters and ProblemBigrams from the latest two tests
-        // it does this by retrieving the testIDs of these two tests, then calling the GetProblemLetters and GetProblemBigramsMethods to retrieve the data from the database.
-        public static (Dictionary<char, (double, bool)> currentProblemLetters, Dictionary<string, (double, bool)> currentProblemBigrams, Dictionary<char, (double, bool)> previousProblemLetters, Dictionary<string, (double, bool)> previousProblemBigrams) GetLatestUserLetterBigramProblems(int userID)
+        // retrieves the user's ProblemLetters and ProblemBigrams from the latest three tests
+        // it does this by retrieving the testIDs of these three tests, then calling the GetProblemLetters and GetProblemBigramsMethods to retrieve the data from the database.
+        public static (Dictionary<char, (double, bool)> currentProblemLetters, Dictionary<string, (double, bool)> currentProblemBigrams, Dictionary<char, (double, bool)> previousProblemLetters, Dictionary<string, (double, bool)> previousProblemBigrams, Dictionary<char, (double, bool)> oldestProblemLetters, Dictionary<string, (double, bool)> oldestProblemBigrams) GetLatestUserLetterBigramProblems(int userID)
         {
             Dictionary<char, (double errorRate, bool hesitation)> currentProblemLetters = new Dictionary<char, (double, bool)>();
             Dictionary<string, (double errorRate, bool hesitation)> currentProblemBigrams = new Dictionary<string, (double, bool)>();
@@ -704,11 +704,13 @@ namespace TypingImprovementProgram.Database
             Dictionary<char, (double errorRate, bool hesitation)> previousProblemLetters = new Dictionary<char, (double, bool)>();
             Dictionary<string, (double errorRate, bool hesitation)> previousProblemBigrams = new Dictionary<string, (double, bool)>();
 
+            Dictionary<char, (double errorRate, bool hesitation)> oldestProblemLetters = new Dictionary<char, (double, bool)>();
+            Dictionary<string, (double errorRate, bool hesitation)> oldestProblemBigrams = new Dictionary<string, (double, bool)>();
 
             using (var connection = GetConnection())
             {
                 connection.Open();
-                string sql = @"SELECT TOP 2 TestID FROM Tests WHERE UserID = @UserID ORDER BY TestDate DESC, TestID DESC";
+                string sql = @"SELECT TOP 3 TestID FROM Tests WHERE UserID = @UserID ORDER BY TestDate DESC, TestID DESC";
 
                 List<int> testIDs = new List<int>();
 
@@ -727,14 +729,19 @@ namespace TypingImprovementProgram.Database
                 currentProblemLetters = GetProblemLetters(testIDs[0]);
                 currentProblemBigrams = GetProblemBigrams(testIDs[0]);
 
-                if (testIDs.Count > 1)
+                if (testIDs.Count > 2)
+                {
+                    oldestProblemLetters = GetProblemLetters(testIDs[2]);
+                    oldestProblemBigrams = GetProblemBigrams(testIDs[2]);
+                }
+
+                else if (testIDs.Count > 1)
                 {
                     previousProblemLetters = GetProblemLetters(testIDs[1]);
                     previousProblemBigrams = GetProblemBigrams(testIDs[1]);
                 }
-
             }
-            return (currentProblemLetters, currentProblemBigrams, previousProblemLetters, previousProblemBigrams);
+            return (currentProblemLetters, currentProblemBigrams, previousProblemLetters, previousProblemBigrams, oldestProblemLetters, oldestProblemBigrams);
         }
 
         // method which retrieves all problem letters from a specific test on the user's account
