@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Models;
+﻿using TypingImprovementProgram.Models;
 
 namespace TypingImprovementProgram.Algorithms.WordAnalysis
 {
+    // This class counts the frequency of each individual bigram which can be made from all words in the Words database. 
+    // It is used to help refine the retrieval of words from the database for test generation.
     internal class WordBigramsSorter
     {
         public Dictionary<string, int> PossibleBigramsDictionary { get; set; }

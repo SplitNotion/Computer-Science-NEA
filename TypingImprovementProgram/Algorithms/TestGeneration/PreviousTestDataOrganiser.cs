@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace TypingImprovementProgram.Algorithms.TestGeneration
+﻿namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
+    // This class organises the Problem Bigrams and Letters from the previous three tests so that they are in one singular dictionary.
+    // Each test also has individual weightings for how likely their Problem Bigrams and Letters should have words containing them generated in the next Practice Test.
     internal class PreviousTestDataOrganiser
     {
         public static Dictionary<char, (double errorRate, bool hesitation)> CombineLetterData(Dictionary<char, (double errorRate, bool hesitation)> previousTestLetters, Dictionary<char, (double errorRate, bool hesitation)> currentTestLetters)
@@ -22,7 +18,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
                 double combinedRate = letter.Value.errorRate * 0.4;
                 bool hesitation = letter.Value.hesitation;
 
-                if (currentTestLetters.Contains(letter))
+                if (currentTestLetters.ContainsKey(letter.Key))
                 {
                     combinedRate += currentTestLetters[letter.Key].errorRate * 0.6;
 
@@ -58,7 +54,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
                 double combinedRate = bigram.Value.errorRate * 0.4;
                 bool hesitation = bigram.Value.hesitation;
 
-                if (currentTestBigrams.Contains(bigram))
+                if (currentTestBigrams.ContainsKey(bigram.Key))
                 {
                     combinedRate += currentTestBigrams[bigram.Key].errorRate * 0.6;
 

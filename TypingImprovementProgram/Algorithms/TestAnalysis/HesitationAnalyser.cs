@@ -26,10 +26,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         {
             baselineTimings.Clear();
 
-            foreach(KeystrokeTiming timing in timings)
-            {
-                baselineTimings.Add(timing);
-            }
+            baselineTimings = timings;
 
             letterMeanTimes.Clear();
             letterCount.Clear();
@@ -44,6 +41,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             AnalyseLetterHesitation();
             AnalyseBigramHesitation();
+            int yes = 3; ////////////////
         }
 
         // calculates the threshold in which letter should be characterised as having hesitation (via standard deviation formula)
@@ -62,7 +60,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             double meanTimings = sumTimings / countTimings; // Σx/n
             double standardDeviationTimings = Math.Sqrt((sumSquareTimings / countTimings) - Math.Pow((sumTimings / countTimings), 2)); // σ
-            slowSpeedThreshold = meanTimings + standardDeviationTimings;
+            slowSpeedThreshold = meanTimings + 0.5 * standardDeviationTimings;
 
 
             foreach (KeystrokeTiming timing in baselineTimings)
@@ -87,7 +85,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             foreach (var letter in letterMeanTimes)
             {
-                if (letter.Value > (meanTimings + (standardDeviationTimings * 0.3)))  // needs adjustment
+                if (letter.Value > (meanTimings + (standardDeviationTimings)))  // needs adjustment 0.3
                 {
                     HesitatedLetters.Add(letter.Key);
                 }
@@ -122,7 +120,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             foreach (var bigram in bigramMeanTimes)
             {
-                if (bigram.Value > (slowSpeedThreshold * 0.95)) // needs adjustment
+                if (bigramCount[bigram.Key] >= 3 && bigram.Value > (slowSpeedThreshold)) // needs adjustment 0.98
                 {
                     HesitatedBigrams.Add(bigram.Key);
                 }

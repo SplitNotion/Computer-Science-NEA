@@ -1,15 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing.Text;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Forms.SetupPages;
-using TypingImprovementProgram.Forms.TestPages;
+﻿using TypingImprovementProgram.Forms.TestPages;
 using TypingImprovementProgram.Interfaces;
-using TypingImprovementProgram.Models;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace TypingImprovementProgram.Algorithms.TestAnalysis
 {

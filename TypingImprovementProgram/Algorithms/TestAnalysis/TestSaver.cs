@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Database;
+﻿using TypingImprovementProgram.Database;
 
 namespace TypingImprovementProgram.Algorithms.TestAnalysis
 {
+    // This class is simply used to save individual tests to the database without repeating code between the Baseline Tests and the Practice Tests.
     internal class TestSaver
     {
         private Dictionary<char, (double, bool)> problemLetters = new Dictionary<char, (double, bool)>();

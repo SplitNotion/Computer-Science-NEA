@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Database;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+﻿using TypingImprovementProgram.Database;
 
 namespace TypingImprovementProgram.Algorithms.UserManagement
 {
+    // This class is used to validate Usernames and Passwords in the Login/Signup Pages, as well as in the Settings Page where they can be updated by the user.
     internal static class AccountValidator
     {
+        // method which validates the inputs for a new account being created
         public static bool AccountCreationValidator(string username, string password, string confirmPassword)
         {
             List<string> errors = new List<string>();
@@ -45,6 +40,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return DisplayPossibleErrors(errors);
         }
 
+        // method which validates the inputs for a username being updated in the Settings Page
         public static bool UsernameChangeValidator(string currentUsername, string newUsername, string confirmUsername)
         {
             List<string> errors = new List<string>();
@@ -62,7 +58,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
                 errors.Add("   Confirm Username has been left blank!");
             }
 
-            // errors displayed at this point prevents full algorithm from being completed unnecessarily and prevents message box overload.
+            // errors displayed at this point prevents full algorithm from being completed unnecessarily and prevents message box overload
             if (errors.Count > 0)
             {
                 return DisplayPossibleErrors(errors);
@@ -83,6 +79,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return DisplayPossibleErrors(errors);
         }
 
+        // method which validates the inputs for a password being updated in the Settings Page
         public static bool PasswordChangeValidator(string currentPassword, string newPassword, string confirmPassword)
         {
             List<string> errors = new List<string>();
@@ -100,7 +97,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
                 errors.Add("   Confirm Password has been left blank!");
             }
 
-            // errors displayed at this point prevents full algorithm from being completed unnecessarily and prevents message box overload.
+            // errors displayed at this point prevents full algorithm from being completed unnecessarily and prevents message box overload
             if (errors.Count > 0)
             {
                 return DisplayPossibleErrors(errors);
@@ -121,6 +118,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return DisplayPossibleErrors(errors);
         }
 
+        // method that validates the individual username according to the required specifications
         private static List<string> ValidateUsername(string username)
         {
             List<string> errors = new List<string>();
@@ -137,6 +135,8 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return errors;
         }
 
+
+        // method that validates the individual password according to the required specifications
         private static List<string> ValidatePassword(string password)
         {
             List<string> errors = new List<string>();
@@ -159,6 +159,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             return errors;
         }
 
+        // method which displays all current errors when called, unless there are no current errors to display
         private static bool DisplayPossibleErrors(List<string> errors)
         {
             if (errors.Count > 0)
@@ -172,6 +173,7 @@ namespace TypingImprovementProgram.Algorithms.UserManagement
             }
         }
 
+        // method which validates the inputs for an account being logged into (including verifying the PasswordHash is correct)
         public static string AccountLoginValidator(string username, string password, out Models.User userData)
         {
             userData = null;

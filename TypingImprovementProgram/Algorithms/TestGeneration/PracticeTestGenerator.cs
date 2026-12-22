@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Database;
-using TypingImprovementProgram.Models;
+﻿using TypingImprovementProgram.Database;
 
 namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
+    // This class is used to generate the Practice Tests that the user requests, whilst abiding by the user's selected test settings.
+    // In essence, this class requests all the possible words from the database which include the the two previous tests' Problem Letters and Bigrams and mixes them with a randomised selection of words from the database.
+    // Similar to the BaselineTestGenerator, it splits these words into indivdual lines of words which are then used for each individual practice test.
     internal class PracticeTestGenerator
     {
         private Dictionary<char, (double errorRate, bool hesitation)> problemLetters = new Dictionary<char, (double, bool)>();
@@ -21,12 +18,12 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         private const int RandomisedWordCountMin = 20;
         private const int RandomisedWordCountMax = 66;
         private const int TimedWordCount = 99;
+        private const int WordsPerLine = 15;
 
         private int testTiming;
         private int testWords;
         private int minimumDifficulty;
         private int maximumDifficulty;
-        private int wordsPerLine;
 
         List<string> possibleWordsFromLetters = new List<string>();
         List<string> possibleWordsFromBigrams = new List<string>();
@@ -40,29 +37,26 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             OrganiseDifficutly(difficulty);
         }
 
+        // method which retrieves the difficulty from the user options, and chooses the word difficulty score ranges for each specified user difficulty.
         private void OrganiseDifficutly(string difficulty)
         {
             switch (difficulty)
             {
                 case "Easy":
                     minimumDifficulty = 20;
-                    maximumDifficulty = 50;
-                    wordsPerLine = 15;
+                    maximumDifficulty = 57;
                     return;
                 case "Medium":
-                    minimumDifficulty = 51;
-                    maximumDifficulty = 65;
-                    wordsPerLine = 15;
+                    minimumDifficulty = 58;
+                    maximumDifficulty = 72;
                     return;
                 case "Hard":
-                    minimumDifficulty = 66; 
-                    maximumDifficulty = 100;
-                    wordsPerLine = 15;
+                    minimumDifficulty = 73; 
+                    maximumDifficulty = 110;
                     return;
                 default:
                     minimumDifficulty = 0;
-                    maximumDifficulty = 100;
-                    wordsPerLine = 15;
+                    maximumDifficulty = 95;
                     return;
             }
         }
@@ -183,15 +177,15 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         {
             List<string> linesTest = new List<string>();
 
-            int numberOfLines = (int)Math.Ceiling((double)usingWords.Count / wordsPerLine);
+            int numberOfLines = (int)Math.Ceiling((double)usingWords.Count / WordsPerLine);
 
             for (int line = 0; line < numberOfLines; line++)
             {
                 List<string> tempWordList = new List<string>();
 
-                for (int i = 0; i < wordsPerLine; i++)
+                for (int i = 0; i < WordsPerLine; i++)
                 {
-                    int wordIndex = (line * wordsPerLine) + i;
+                    int wordIndex = (line * WordsPerLine) + i;
 
                     if (wordIndex < usingWords.Count)
                     {
@@ -205,7 +199,6 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
 
                 linesTest.Add(tempSentence);
             }
-
             return linesTest;
         }
     }

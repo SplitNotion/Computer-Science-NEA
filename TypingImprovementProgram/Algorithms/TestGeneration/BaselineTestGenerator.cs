@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Database;
-
-namespace TypingImprovementProgram.Algorithms.TestGeneration
+﻿namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
+    // This class is used to generate the three individual Baseline Tests which they must complete fully before they are able to access the main application and hence generate their own practice tests.
+    // In essence, this class generates Baseline Tests using a pre-determined set of words separated into 3 difficulties, which are then randomised and then split into tests, and then into lines per test.
     internal class BaselineTestGenerator
     {
         public int testNumber = 0;
@@ -15,9 +10,11 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
 
         public BaselineTestGenerator()
         {
+            // randomises the words in the baselineWords list, so that each Baseline Test is never the same.
             shuffledBaselineWords = baselineWords.OrderBy(x => random.Next()).ToList();
         }            
 
+        // entire scope of words which will be generated between the three individual baseline tests.
         private readonly List<string> baselineWords = new List<string>
         {
             "fresh", "each", "would", "about", "which", "set", "from", "post", "order",
@@ -36,6 +33,8 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             "subjective", "experience", "keyboard", "language", "detailed", "disclaimer", "fundamental", "malpractice", "cellular"
         };
 
+        // generates a singular test by sorting the first 36 words into individual lines, then returning it as a list of strings
+        // for the following tests, the following 36 words are used etc.
         public List<string> GenerateBaselineText()
         {
             List<string> linesTest = new List<string>();
