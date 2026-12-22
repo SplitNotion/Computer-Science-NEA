@@ -1,6 +1,4 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace TypingImprovementProgram.Algorithms.TestGeneration
+﻿namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
     // This class organises the Problem Bigrams and Letters from the previous three tests so that they are in one singular dictionary.
     // Each test also has individual weightings for how likely their Problem Bigrams and Letters should have words contain generated in the next Practice Test.
