@@ -10,7 +10,7 @@ namespace TypingImprovementProgram.Forms.MainPages
         private const int MinCustomWords = 14;
         private const int MaxCustomWords = 100;
 
-        private int userID;
+        private readonly int userID;
         private string difficulty = "Mixed";
         private int testTiming = -1;
         private int testWords = -1;

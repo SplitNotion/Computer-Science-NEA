@@ -9,18 +9,18 @@ namespace TypingImprovementProgram.Forms.SetupPages
 {
     public partial class PracticeTestPage : UserControl, ITypingTest
     {
-        TypingDisplayControl display = new TypingDisplayControl();
+        readonly TypingDisplayControl display = new TypingDisplayControl();
 
-        TypingTestManager typingTestManager = new TypingTestManager();
+        readonly TypingTestManager typingTestManager = new TypingTestManager();
+        readonly HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
         PracticeTestGenerator generator;
-        HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
 
         private bool testStarted = false;
         private bool testFinished = false;
         private int currentIndex = 0;
         private bool timerInUse = false;
         private int remainingTime;
-        private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
+        private readonly Stopwatch totalTypingTimeStopwatch = new Stopwatch();
 
         public int IncorrectCounter { get; private set; }
         public int TotalCharacters { get; private set; }

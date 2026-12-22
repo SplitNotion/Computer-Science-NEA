@@ -1,4 +1,5 @@
-﻿using TypingImprovementProgram.Forms.TestPages;
+﻿using System.Collections.ObjectModel;
+using TypingImprovementProgram.Forms.TestPages;
 using TypingImprovementProgram.Interfaces;
 
 namespace TypingImprovementProgram.Algorithms.TestAnalysis
@@ -7,22 +8,22 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
     // After the data passes through this class, then we are left with two dictionaries containing all the problem letters and bigrams, to be sent to the user's database table.
     internal class PerformanceAnalyser
     {
-        private int incorrectCounter;
-        private int totalCharacterAttempts;
-        private int typedWords;
-        private int userID;
-        private string testNote;
-        private double totalTestSeconds;
-        private int totalCorrectWordCharacters;
-        private int totalTypedCharacters;
-        private string difficulty;
+        private readonly int incorrectCounter;
+        private readonly int totalCharacterAttempts;
+        private readonly int typedWords;
+        private readonly int userID;
+        private readonly string testNote;
+        private readonly double totalTestSeconds;
+        private readonly int totalCorrectWordCharacters;
+        private readonly int totalTypedCharacters;
+        private readonly string difficulty;
 
-        private Dictionary<char, int> letterOpportunities = new Dictionary<char, int>();
-        private Dictionary<string, int> bigramOpportunities = new Dictionary<string, int>();
-        private List<char> hesitatedLetters = new List<char>();
-        private List<string> hesitatedBigrams = new List<string>();
-        private Dictionary<char, int> incorrectLetters = new Dictionary<char, int>();
-        private Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
+        private readonly Dictionary<char, int> letterOpportunities = new Dictionary<char, int>();
+        private readonly Dictionary<string, int> bigramOpportunities = new Dictionary<string, int>();
+        private readonly List<char> hesitatedLetters = new List<char>();
+        private readonly List<string> hesitatedBigrams = new List<string>();
+        private readonly Dictionary<char, int> incorrectLetters = new Dictionary<char, int>();
+        private readonly Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
  
 
         public Dictionary<char, (double, bool)> ProblemLetters { get; private set; } = new Dictionary<char, (double, bool)>();
@@ -32,8 +33,8 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         public double NetWPM;
         public double RawWPM;
        
-        private Dictionary<char, double> testLetters = new Dictionary<char, double>(); // can delete once problem boundary multipliers are finalised
-        private Dictionary<string, double> testBigrams = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
+        private readonly Dictionary<char, double> testLetters = new Dictionary<char, double>(); // can delete once problem boundary multipliers are finalised
+        private readonly Dictionary<string, double> testBigrams = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
 
         public PerformanceAnalyser(ITypingTest typingTest, HesitationAnalyser hesitationAnalyser, TypingTestManager typingTestManager)
         {
@@ -111,7 +112,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 string bigram = item.Key;
                 int opportunities = item.Value;
 
-                if (opportunities < 3 || bigram.Contains(" "))
+                if (opportunities < 3 || bigram.Contains(' '))
                 {
                     continue;
                 }

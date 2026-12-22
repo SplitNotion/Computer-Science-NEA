@@ -7,7 +7,7 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
     // Each individual word score can then allow the test generation algorithm to choose words based on a select difficulty (i.e. a specific range in scores).
     internal class WordAnalyser
     {
-        DatabaseManager database = new DatabaseManager();
+        readonly DatabaseManager database = new DatabaseManager();
 
         public WordBigramsSorter Bigrams { get; set; }
 
@@ -32,7 +32,7 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
                 MessageBox.Show($"An error occurred when attempting to read the file: {ex.Message}", "WARNING!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return new List<Word>();
             }
-            catch (UnauthorizedAccessException ex)
+            catch (UnauthorizedAccessException)
             {
                 MessageBox.Show("The program doesn't have permission to read the file. Please fix this.", "WARNING!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return new List<Word>();

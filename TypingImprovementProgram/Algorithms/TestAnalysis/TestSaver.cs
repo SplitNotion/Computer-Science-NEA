@@ -1,12 +1,13 @@
-﻿using TypingImprovementProgram.Database;
+﻿using System.Collections.ObjectModel;
+using TypingImprovementProgram.Database;
 
 namespace TypingImprovementProgram.Algorithms.TestAnalysis
 {
     // This class is simply used to save individual tests to the database without repeating code between the Baseline Tests and the Practice Tests.
     internal class TestSaver
     {
-        private Dictionary<char, (double, bool)> problemLetters = new Dictionary<char, (double, bool)>();
-        private Dictionary<string, (double, bool)> problemBigrams = new Dictionary<string, (double, bool)>();
+        private readonly Dictionary<char, (double, bool)> problemLetters = new Dictionary<char, (double, bool)>();
+        private readonly Dictionary<string, (double, bool)> problemBigrams = new Dictionary<string, (double, bool)>();
 
         public TestSaver(PerformanceAnalyser performanceAnalyser)
         {

@@ -20,7 +20,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         private const int TimedWordCount = 99;
         private const int WordsPerLine = 15;
 
-        private int testTiming;
+        private readonly int testTiming;
         private int testWords;
         private int minimumDifficulty;
         private int maximumDifficulty;

@@ -3,7 +3,7 @@
     //  The main form class which houses the PracticeTestPage screen, and respective test results. It primarily manages the visibility of the screen, including opening and closing events.
     public partial class PracticeTestForm : Form
     {
-        private int userID;
+        private readonly int userID;
 
         public PracticeTestForm(int userID, string difficulty, int testTiming, int testWords)
         {

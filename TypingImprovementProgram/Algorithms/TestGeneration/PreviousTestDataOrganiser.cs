@@ -51,7 +51,6 @@
                 combinedLetterData.Add(letter.Key, (combinedRate, hesitation));
             }
 
-
             foreach (var letter in previousTestLetters)
             {
                 // if the oldest test DOESN'T contain the problem letter in the previous test

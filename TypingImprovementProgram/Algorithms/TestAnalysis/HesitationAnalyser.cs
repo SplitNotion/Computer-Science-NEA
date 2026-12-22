@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Text;
@@ -11,12 +12,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
     internal class HesitationAnalyser
     {
         private List<KeystrokeTiming> baselineTimings = new List<KeystrokeTiming>();
-        private Dictionary<char, double> letterMeanTimes = new Dictionary<char, double>();
-        private Dictionary<char, int> letterCount = new Dictionary<char, int>();
-        private Dictionary<char, double> letterTotals = new Dictionary<char, double>();
-        private Dictionary<string, double> bigramMeanTimes = new Dictionary<string, double>();
-        private Dictionary<string, int> bigramCount = new Dictionary<string, int>();
-        private Dictionary<string, double> bigramTotals = new Dictionary<string, double>();
+        private readonly Dictionary<char, double> letterMeanTimes = new Dictionary<char, double>();
+        private readonly Dictionary<char, int> letterCount = new Dictionary<char, int>();
+        private readonly Dictionary<char, double> letterTotals = new Dictionary<char, double>();
+        private readonly Dictionary<string, double> bigramMeanTimes = new Dictionary<string, double>();
+        private readonly Dictionary<string, int> bigramCount = new Dictionary<string, int>();
+        private readonly Dictionary<string, double> bigramTotals = new Dictionary<string, double>();
         private double slowSpeedThreshold;
 
         public List<char> HesitatedLetters = new List<char>();

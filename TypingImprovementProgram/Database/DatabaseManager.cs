@@ -664,7 +664,7 @@ namespace TypingImprovementProgram.Database
                         return testID;
                     }
 
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         transaction.Rollback();
                         MessageBox.Show("Data saving failed. Please try again, or contact the program developer!", "WARNING", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);

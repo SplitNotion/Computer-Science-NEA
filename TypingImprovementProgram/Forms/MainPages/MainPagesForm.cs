@@ -8,7 +8,7 @@ namespace TypingImprovementProgram.Forms
     // It also allows the user to signout of their account back into the LoginPageForm.
     public partial class MainPagesForm : Form
     {
-        private int userID;
+        private readonly int userID;
 
         public MainPagesForm(int userID)
         {

@@ -4,7 +4,7 @@
     //  It primarily manages the visibility of the screen, including opening and closing events.
     public partial class BaselineTestForm : Form
     {
-        private int userID = 0;
+        private readonly int userID = 0;
 
         public BaselineTestForm(int userID)
         {

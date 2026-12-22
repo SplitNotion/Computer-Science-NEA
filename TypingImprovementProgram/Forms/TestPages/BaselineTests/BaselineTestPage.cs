@@ -20,16 +20,16 @@ namespace TypingImprovementProgram.Forms.SetupPages
 {
     public partial class BaselineTestPage : UserControl, ITypingTest
     {
-        TypingDisplayControl display = new TypingDisplayControl();
+        readonly TypingDisplayControl display = new TypingDisplayControl();
 
         TypingTestManager typingTestManager = new TypingTestManager();
-        BaselineTestGenerator generator = new BaselineTestGenerator();
+        readonly BaselineTestGenerator generator = new BaselineTestGenerator();
         HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
 
         private bool testStarted = false;
         private bool testFinished = false;
         private int currentIndex = 0;
-        private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
+        private readonly Stopwatch totalTypingTimeStopwatch = new Stopwatch();
 
         public int IncorrectCounter { get; private set; }
         public int TotalCharacters { get; private set; }
@@ -121,7 +121,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
         // method which process each character after each individual keypress
         private char? ProcessCharacter(char keyChar)
         {
-            int correctWordCharacters = 0;
             TotalCharacterAttempts++;
 
             if (currentIndex < display.Characters.Count)
@@ -130,7 +129,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             }
 
             // Assigns individual attributes to each letter
-            char? incorrectCharacter = typingTestManager.LetterBigramAttributeAssignment(keyChar, currentIndex, display.Characters, out correctWordCharacters);
+            char? incorrectCharacter = typingTestManager.LetterBigramAttributeAssignment(keyChar, currentIndex, display.Characters, out int correctWordCharacters);
             TotalCorrectWordCharacters += correctWordCharacters;
 
             if (incorrectCharacter != null)

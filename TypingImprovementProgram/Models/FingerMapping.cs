@@ -8,6 +8,9 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace TypingImprovementProgram.Models
 {
+    // This class assigns each individual character with the Finger Enum from the KeyboardEnums file through the use of a dictionary.
+    // Lastly, it maps out the individual key positions on the keyboard with coordinates, which allows the WordDifficulty class to find the distance between each key and calculate an individual difficulty score from that.
+    // Finally, it contains a dictionary containing all characters which should be classes as rare, and a specific score for each rare character.
     internal class FingerMapping
     {
         public static Dictionary<char, Finger> Fingers { get; } = new Dictionary<char, Finger>()
@@ -47,6 +50,8 @@ namespace TypingImprovementProgram.Models
         {'p', Finger.RightPinky }
     };
 
+
+        // method which assigns each Finger Enum with their respective Hand Enum.
         public static Hand GetHand(Finger Fingers)
         {
             return Fingers switch
@@ -72,6 +77,7 @@ namespace TypingImprovementProgram.Models
         {'k', 2 },
         {'v', 2 }
     };
+
 
         public static Dictionary<char, (double X, double Y)> KeyPositions = new()
         {

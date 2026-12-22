@@ -256,7 +256,6 @@
         private FlowLayoutPanel flowLayoutPanel1;
         private Panel panelContent;
         private Panel panelTop;
-        private DashboardPage dashboardPage1;
         private Label lblPageName;
     }
 }

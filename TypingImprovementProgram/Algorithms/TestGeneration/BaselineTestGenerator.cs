@@ -5,8 +5,8 @@
     internal class BaselineTestGenerator
     {
         public int testNumber = 0;
-        Random random = new Random();
-        private List<string> shuffledBaselineWords;
+        readonly Random random = new Random();
+        private readonly List<string> shuffledBaselineWords;
 
         public BaselineTestGenerator()
         {

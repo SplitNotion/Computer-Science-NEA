@@ -1,6 +1,6 @@
 ﻿using TypingImprovementProgram.Models;
 
-namespace TypingImprovementProgram.Forms.SetupPages
+namespace TypingImprovementProgram.Forms.TestPages
 {
     // This class is one of the most complicated in the entire system.
     // It's role is to recieve the generated tests, and to paint each line of words onto the screen using the OnPaint() method, instead of simply displaying text.
@@ -73,7 +73,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
         }
 
         // method which removes the last words on an overflowing line and returns them in a separate list
-        private List<DisplayCharacter> RemoveLastWords(List<DisplayCharacter> characters)
+        private static List<DisplayCharacter> RemoveLastWords(List<DisplayCharacter> characters)
         {
             List<DisplayCharacter> removedWords = new List<DisplayCharacter>();
 
@@ -234,6 +234,9 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
                     case CharacterState.Incorrect:
                         brush = Brushes.Red;
+                        break;
+
+                    case CharacterState.Untyped:
                         break;
 
                     default:

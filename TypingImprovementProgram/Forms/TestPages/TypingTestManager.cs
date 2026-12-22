@@ -51,7 +51,7 @@ namespace TypingImprovementProgram.Forms.TestPages
             }
         }
 
-        private Stopwatch stopwatch = new Stopwatch();
+        private readonly  Stopwatch stopwatch = new Stopwatch();
         private TimeSpan previousKeyTime = TimeSpan.Zero;
         public List<KeystrokeTiming> Timings { get; set; } = new List<KeystrokeTiming>();
 
