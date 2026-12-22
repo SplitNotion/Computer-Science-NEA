@@ -1,48 +1,45 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Windows.Forms.VisualStyles;
-using TypingImprovementProgram.Models;
+﻿using TypingImprovementProgram.Models;
 
 namespace TypingImprovementProgram.Forms.SetupPages
 {
+    // This class is one of the most complicated in the entire system.
+    // It's role is to recieve the generated tests, and to paint each line of words onto the screen using the OnPaint() method, instead of simply displaying text.
+    // It also prevents lines from overflowing the designated space on the screen, as each test has independently generated words of different lengths.
+    // Everything that is displayed onto the visible typing text display, is managed through this class.
+
     public class TypingDisplayControl : Control
     {
         public List<DisplayCharacter> Characters { get; set; } = new List<DisplayCharacter>(); // stores each character being displayed as a list
         public int CurrentLine { get; set; }
         public int NumberOfLines { get; set; }
-        public int TotalCharacters => Characters.Count;
         public int TotalWords { get; private set; }
+        public int TotalCharacters => Characters.Count;
 
         public TypingDisplayControl()
         {
-            DoubleBuffered = true; // stops flickering, draws everything onto the screen at once
+            // stops flickering, draws everything onto the screen at once
+            DoubleBuffered = true; 
 
             TabStop = false;
-            Font = new Font("Consolas", 30); // sets font
-
-            BackColor = Color.White; // sets colour of background to white
+            Font = new Font("Consolas", 30); 
+            BackColor = Color.White;
         }
 
         #region OverflowPreventionFunctions
+        // method which checks the width of each line to decide whether any words need to be removed and placed on the last line to prevent the text from overflowing the screen
         private List<DisplayCharacter> CheckLineWidth(Graphics graphics, int lineNumber, float maxWidth)
         {
-            List<DisplayCharacter> lineCharacters = Characters.Where(c => c.Line == lineNumber).ToList();
-            List<DisplayCharacter> removedCharacters = new List<DisplayCharacter>();
+            List<DisplayCharacter> lineCharacters = Characters.Where(c => c.Line == lineNumber).ToList();  // all characters on the line
+            List<DisplayCharacter> removedCharacters = new List<DisplayCharacter>();  // list of characters that have been removed from the line (in correct order)
 
-
+            // remove words while the total width of all the words on the line exceed the max width of the line then append these words into a list of characters
             while (CalculateLineWidth(graphics, lineCharacters) > maxWidth)
             {
                 List<DisplayCharacter> removedWords = RemoveLastWords(lineCharacters);
-                removedCharacters.InsertRange(0, removedWords);
-
+                removedCharacters.InsertRange(0, removedWords);   // inserts the removed words into a new list
             }
 
+            // deletes every removed character from the main Characters list
             foreach (DisplayCharacter character in Characters.Where(c => c.Line == lineNumber).ToList())
             {
                 if (!lineCharacters.Contains(character))
@@ -54,6 +51,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             return removedCharacters;
         }
 
+        // method which calculates the total width of the line including the characters displayed
         private float CalculateLineWidth(Graphics graphics, List<DisplayCharacter> characters)
         {
             float width = 0;
@@ -73,24 +71,25 @@ namespace TypingImprovementProgram.Forms.SetupPages
             }
             return width;
         }
+
+        // method which removes the last words on an overflowing line and returns them in a separate list
         private List<DisplayCharacter> RemoveLastWords(List<DisplayCharacter> characters)
         {
             List<DisplayCharacter> removedWords = new List<DisplayCharacter>();
 
-            // removes trailing spaces
+            // removes trailing space
             if (characters.Count > 0 && characters.Last().Character == ' ')
             {
                 removedWords.Insert(0, characters.Last());
                 characters.RemoveAt(characters.Count - 1);
             }
 
-            // addds last (removed) characters to a new list
+            // adds last (removed) characters to a new list until it reaches a space (i.e. new word)
             while (characters.Count > 0 && characters.Last().Character != ' ')
             {
                 removedWords.Insert(0, characters.Last());
                 characters.RemoveAt(characters.Count - 1);
             }
-
             return removedWords;
         }
 
@@ -112,39 +111,40 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 }
 
                 int lastLine = CurrentLine + NumberOfLines - 1;
-                List<DisplayCharacter> lastLineCharacters = Characters.Where(c => c.Line == lastLine).ToList();     // all characters which are on the last line (used to check total space available)
+                List<DisplayCharacter> lastLineCharacters = Characters.Where(c => c.Line == lastLine).ToList();  // all characters which are on the last line (used to check total space available)
+                List<DisplayCharacter> wordBeingChecked = new List<DisplayCharacter>();  // each individual word to be checked if it can fit, taken from the removed words
 
-                List<DisplayCharacter> wordBeingChecked = new List<DisplayCharacter>();      // each individual word to be checked if it can fit, taken from the removed words
-
-                foreach (DisplayCharacter character in  removedCharacters)
+                foreach (DisplayCharacter character in removedCharacters)
                 {
-                    wordBeingChecked.Add(character);
-
+                    wordBeingChecked.Add(character);  // adds characters until a full word is ready to be checked
                     if (character.Character == ' ')
                     {
+                        // moves to a new line if it exceeds the max width
                         if (CalculateLineWidth(graphics, lastLineCharacters) + CalculateLineWidth(graphics, wordBeingChecked) > maxWidth)
                         {
-                            lastLine++;  // moves to a new line if it exceeds the max width
+                            lastLine++;  
                             lastLineCharacters.Clear();
                         }
 
-                        // sets the line of the word being checked to the current max line value
+                        // sets the line of the word being checked to the current max line value (whether it's on the same line or on a new line)
                         foreach (DisplayCharacter c in wordBeingChecked)      
                         {
                             c.Line = lastLine;
                         }
 
-                        Characters.AddRange(wordBeingChecked);       // adds the word being checked to the test
+                        Characters.AddRange(wordBeingChecked);  // adds the word being checked to the test
                         lastLineCharacters.AddRange(wordBeingChecked);  // remaining available space is shortened accordingly to new word being added to final line
                         wordBeingChecked.Clear();
                     }
                 }
 
+                // for last word in wordBeingChecked (as it doesn't include a space)
                 if (wordBeingChecked.Count > 0)
                 {
+                    // moves to a new line if it exceeds the max width
                     if (CalculateLineWidth(graphics, lastLineCharacters) + CalculateLineWidth(graphics, wordBeingChecked) > maxWidth)
                     {
-                        lastLine++;  // moves to a new line if it exceeds the max width
+                        lastLine++;  
                         lastLineCharacters.Clear();
                     }
 
@@ -197,9 +197,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                     lastLine = character.Line;
                 }
 
-
                 Brush brush = Brushes.Gray;
-
 
                 // caret jumps after each character
                 if ((character.State == CharacterState.Current) && (character.Character != ' '))  
@@ -223,7 +221,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
                         FontHeight);    // height
                 }
 
-
                 // manages character colours based on state
                 switch (character.State)
                 {
@@ -244,7 +241,6 @@ namespace TypingImprovementProgram.Forms.SetupPages
                         break;
                 }
 
-
                 // draws the character
                 e.Graphics.DrawString(                      
                     character.Character.ToString(),
@@ -257,11 +253,11 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 SizeF size = e.Graphics.MeasureString(character.Character.ToString(), Font);
                 if (character.Character == ' ')
                 {
-                    x += size.Width + 8;                  // increases gap for space
+                    x += size.Width + 8;  // increases gap for space
                 }
                 else
                 {
-                    x += size.Width - 14;                  // decreases gap between letters
+                    x += size.Width - 14;  // decreases gap between letters
                 }
             }
         }
@@ -284,8 +280,5 @@ namespace TypingImprovementProgram.Forms.SetupPages
             }
             return totalWords + 1;
         }
-
-
-
     }
 }

@@ -79,7 +79,6 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
             return analysedWords;
         }
 
-
         // for each word in file (one at a time given by the words array), it calculates the text, length and frequency of letters as part of the Word object
         private static Word AnalyseWord(string text) 
         {

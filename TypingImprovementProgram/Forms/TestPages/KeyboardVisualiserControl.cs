@@ -1,15 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace TypingImprovementProgram.Forms.SetupPages
+﻿namespace TypingImprovementProgram.Forms.SetupPages
 {
+    // This class houses the KeyboardVisualiser, which is used as a virtual display of the user's keyboard, so they can easily tell which key they need to press next on their screen.
     public partial class KeyboardVisualiserControl : UserControl
     {
         private List<KeyboardKey> keys = new List<KeyboardKey>();
@@ -21,6 +12,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
             CreateKeyboard();
         }
 
+        // This class represents each indivdiual keyboard key, containing text, physical sizing bounds and boolean variables regarding its state.
         public class KeyboardKey
         {
             public string Text { get; set; }
@@ -39,11 +31,9 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         private void CreateKeyboard()
         {
-            keys.Clear();   // deletes keys to be redrawn if resized
-
-            int gap = 5;
-
-            int availableWidth = (Width - 30) - (9 * gap);
+            keys.Clear();
+            const int Gap = 5;
+            int availableWidth = (Width - 30) - (9 * Gap);
             int keyWidth = (availableWidth) / 10;
 
             int keyHeight = keyWidth - 20;
@@ -55,23 +45,23 @@ namespace TypingImprovementProgram.Forms.SetupPages
               "ZXCVBNM,.",
             };
 
-            for (int row = 0; row < rows.Length; row++)  // loops through rows
+            // loops through rows and each character in each row to draw each individual key
+            for (int row = 0; row < rows.Length; row++) 
             {
-                for (int column = 0; column < rows[row].Length; column++)  // loops through each character in each row
+                for (int column = 0; column < rows[row].Length; column++) 
                 {
-                    int x = 15 + column * (keyWidth + gap);
-                    int y = (row * (keyHeight + gap)) + 25;
+                    int x = 15 + column * (keyWidth + Gap);
+                    int y = (row * (keyHeight + Gap)) + 25;
 
                     if (row == 1)
                     {
-                        x += (int)Math.Round(((keyWidth + gap) * 0.25));
+                        x += (int)Math.Round(((keyWidth + Gap) * 0.25));
                     }
 
                     else if (row == 2)
                     {
-                        x += (int)Math.Round(((keyWidth + gap) * 0.75));
+                        x += (int)Math.Round(((keyWidth + Gap) * 0.75));
                     }
-
 
                     Rectangle rectangle = new Rectangle (
                         x,
@@ -84,10 +74,10 @@ namespace TypingImprovementProgram.Forms.SetupPages
             }
         }
 
+        // method which paints the keys onto the display
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-
             Graphics g = e.Graphics;
 
             foreach (KeyboardKey key in keys)
@@ -123,10 +113,10 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
                     g.DrawString(key.Text, Font, textBrush, key.Bounds, stringFormat);
                 }
-                
             }
         }
 
+        // method which sets the key colour of the current character, and previous incorrect character if applicable
         public void SetKeyColour(char currentCharacter, char? incorrectCharacter)
         {
             foreach (KeyboardKey key in keys)
@@ -151,19 +141,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
                 key.IsCurrent = false;
                 key.WasIncorrect = false;
             }
-
             Invalidate();
         }
-
-
-        protected override void OnMouseDown(MouseEventArgs e)
-        {
-
-        }
-
     }
-
-
-
-    
 }
