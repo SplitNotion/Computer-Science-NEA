@@ -10,26 +10,20 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 {
     internal class HesitationAnalyser
     {
-        private List<KeystrokeTiming> timings = new List<KeystrokeTiming>();
         private List<KeystrokeTiming> baselineTimings = new List<KeystrokeTiming>();
         private Dictionary<char, double> letterMeanTimes = new Dictionary<char, double>();
         private Dictionary<char, int> letterCount = new Dictionary<char, int>();
         private Dictionary<char, double> letterTotals = new Dictionary<char, double>();
-
         private Dictionary<string, double> bigramMeanTimes = new Dictionary<string, double>();
         private Dictionary<string, int> bigramCount = new Dictionary<string, int>();
         private Dictionary<string, double> bigramTotals = new Dictionary<string, double>();
-
-        public List<char> hesitatedLetters = new List<char>();
-        public List<string> hesitatedBigrams = new List<string>();
-
-
         private double slowSpeedThreshold;
+
+        public List<char> HesitatedLetters = new List<char>();
+        public List<string> HesitatedBigrams = new List<string>();
 
         public void AnalyseHesitaton(List<KeystrokeTiming> timings)
         {
-            this.timings = timings;
-
             baselineTimings.Clear();
 
             foreach(KeystrokeTiming timing in timings)
@@ -45,14 +39,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             bigramCount.Clear();
             bigramTotals.Clear();
 
-            hesitatedLetters.Clear();
-            hesitatedBigrams.Clear();
+            HesitatedLetters.Clear();
+            HesitatedBigrams.Clear();
 
             AnalyseLetterHesitation();
             AnalyseBigramHesitation();
-
         }
-
 
         // calculates the threshold in which letter should be characterised as having hesitation (via standard deviation formula)
         private void AnalyseLetterHesitation()
@@ -97,7 +89,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             {
                 if (letter.Value > (meanTimings + (standardDeviationTimings * 0.3)))  // needs adjustment
                 {
-                    hesitatedLetters.Add(letter.Key);
+                    HesitatedLetters.Add(letter.Key);
                 }
             }
         }
@@ -130,13 +122,13 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             foreach (var bigram in bigramMeanTimes)
             {
-                if (bigram.Value > (slowSpeedThreshold * 0.95))
+                if (bigram.Value > (slowSpeedThreshold * 0.95)) // needs adjustment
                 {
-                    hesitatedBigrams.Add(bigram.Key);
+                    HesitatedBigrams.Add(bigram.Key);
                 }
             }
 
-            hesitatedBigrams.RemoveAll(bigram => bigram.Contains(' '));
+            HesitatedBigrams.RemoveAll(bigram => bigram.Contains(' '));
         }
 
     }

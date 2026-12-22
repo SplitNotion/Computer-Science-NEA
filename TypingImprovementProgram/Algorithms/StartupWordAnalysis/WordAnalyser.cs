@@ -23,7 +23,7 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
 
             List<Word> analysedWords = new List<Word>();
 
-            // each word in file is sent to be analysed
+            // each word in file is sent to be analysed (see AnalyseWord method)
             foreach (string wordText in words)  
             {
                 Word word = AnalyseWord(wordText);
@@ -34,14 +34,13 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
             // each bigram that is contained in the bigram dictionary is inserted into the PossibleBigrams database table
             foreach (var bigram in Bigrams.PossibleBigramsDictionary)    
             {
-                int id = DatabaseManager.InsertIntoPossibleBigrams(bigram.Key, bigram.Value);   // Each Bigram and its frequency is inserted into the PossibleBigrams table in the database. It also returns the BigramID for each bigram.
+                int id = DatabaseManager.InsertIntoPossibleBigrams(bigram.Key, bigram.Value);
 
-                database.BigramIDs.Add(bigram.Key, id);  // Adds the Bigram and its respective ID into a dictionary in the DatabaseManager class.
+                database.BigramIDs.Add(bigram.Key, id);
             }
 
             List<double> distances = new List<double>();
             List<double> totalScores = new List<double>();
-
             foreach (Word word in analysedWords)
             {
                 distances.Add(word.Difficulty.AverageDistance);
@@ -65,16 +64,18 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
         }
 
 
-        // for each word in file (one at a time given by words array), it calculates the text, length and frequency of letters as part of word object
+        // for each word in file (one at a time given by words array), it calculates the text, length and frequency of letters as part of the Word object
         private static Word AnalyseWord(string text) 
         {
-            Word word = new Word();
+            Word word = new Word
+            {
+                Text = text,
+                Length = text.Length,   
+                LetterFrequency = new Dictionary<char, int>()
+            };
 
-            word.Text = text;
-            word.Length = text.Length;
-            word.LetterFrequency = new Dictionary<char, int>();
-
-            foreach (char c in text) // calculates frequency of each letter in the word
+            // calculates frequency of each letter in the word
+            foreach (char c in text) 
             {
                 if (word.LetterFrequency.ContainsKey(c))
                 {
@@ -86,8 +87,9 @@ namespace TypingImprovementProgram.Algorithms.WordAnalysis
                 }
             }
 
+            // word difficulty for each individual word is calculated
             word.Difficulty = new WordDifficulty();
-            word.Difficulty.WordDifficultyCalculator(word);  // word difficulty for each word is calculated
+            word.Difficulty.WordDifficultyCalculator(word);  
             
             return word;
         }

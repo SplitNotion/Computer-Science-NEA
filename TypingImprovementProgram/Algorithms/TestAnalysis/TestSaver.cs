@@ -17,8 +17,8 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             problemLetters.Clear();
             problemBigrams.Clear();
 
-            problemLetters = performanceAnalyser.problemLetters;
-            problemBigrams = performanceAnalyser.problemBigrams;
+            problemLetters = performanceAnalyser.ProblemLetters;
+            problemBigrams = performanceAnalyser.ProblemBigrams;
         }
 
         public int SaveTest(int userID, string testNote, string difficulty, double netWPM, double rawWPM, double testAccuracy, int totalWords, int totalMistakes, double testDuration)

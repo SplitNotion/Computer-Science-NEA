@@ -8,16 +8,15 @@ namespace TypingImprovementProgram.Interfaces
 {
     internal interface ITypingTest
     {
-        int incorrectCounter { get; }
-        int totalCharacterAttempts { get; }
+        int IncorrectCounter { get; }
+        int TotalCharacterAttempts { get; }
         int TotalTypedCharacters { get; }  // total number of characters the user has typed (including spaces, ignoring retyped letters)
         int TotalCorrectWordCharacters { get; }
         int TotalCharacters {  get; }
-        int totalWords { get; }
-        int userID { get; }
-        double totalTestSeconds { get; }
-        int TypedWords { get; }
         int TotalWords { get; }
+        int UserID { get; }
+        double TotalTestSeconds { get; }
+        int TypedWords { get; }
         string TestNote { get; }
         string Difficulty { get; }
     }

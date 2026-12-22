@@ -24,7 +24,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
 
         private int testTiming;
         private int testWords;
-        private int minimumDifficulty;  
+        private int minimumDifficulty;
         private int maximumDifficulty;
         private int wordsPerLine;
 

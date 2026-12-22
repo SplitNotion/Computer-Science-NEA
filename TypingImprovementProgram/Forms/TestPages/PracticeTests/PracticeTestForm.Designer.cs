@@ -48,14 +48,14 @@
             // 
             practiceTestPage1.BackColor = SystemColors.ControlDarkDark;
             practiceTestPage1.Dock = DockStyle.Fill;
-            practiceTestPage1.incorrectCounter = 0;
+            practiceTestPage1.IncorrectCounter = 0;
             practiceTestPage1.Location = new Point(0, 0);
             practiceTestPage1.Name = "practiceTestPage1";
             practiceTestPage1.Size = new Size(1732, 1113);
             practiceTestPage1.TabIndex = 0;
-            practiceTestPage1.totalCharacterAttempts = 0;
+            practiceTestPage1.TotalCharacterAttempts = 0;
             practiceTestPage1.totalCharacters = 174;
-            practiceTestPage1.totalWords = 23;
+            practiceTestPage1.TotalWords = 23;
             practiceTestPage1.typedWords = 0;
             // 
             // PracticeTestForm

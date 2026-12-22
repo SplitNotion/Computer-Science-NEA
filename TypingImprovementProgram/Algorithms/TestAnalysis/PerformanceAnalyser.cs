@@ -35,12 +35,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         private Dictionary<string, int> incorrectBigrams = new Dictionary<string, int>();
  
 
-        public Dictionary<char, (double, bool)> problemLetters { get; private set; } = new Dictionary<char, (double, bool)>();
-        public Dictionary<string, (double, bool)> problemBigrams { get; private set; } = new Dictionary<string, (double, bool)>();
+        public Dictionary<char, (double, bool)> ProblemLetters { get; private set; } = new Dictionary<char, (double, bool)>();
+        public Dictionary<string, (double, bool)> ProblemBigrams { get; private set; } = new Dictionary<string, (double, bool)>();
 
-        public double testAccuracy;
-        public double netWPM;
-        public double rawWPM;
+        public double TestAccuracy;
+        public double NetWPM;
+        public double RawWPM;
 
        
         private Dictionary<char, double> testLetters = new Dictionary<char, double>(); // can delete once problem boundary multipliers are finalised
@@ -48,19 +48,19 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
         public PerformanceAnalyser(ITypingTest typingTest, HesitationAnalyser hesitationAnalyser, TypingTestManager typingTestManager)
         {
-            incorrectCounter = typingTest.incorrectCounter;
-            totalCharacterAttempts = typingTest.totalCharacterAttempts;
+            incorrectCounter = typingTest.IncorrectCounter;
+            totalCharacterAttempts = typingTest.TotalCharacterAttempts;
             typedWords = typingTest.TypedWords;
-            userID = typingTest.userID;
+            userID = typingTest.UserID;
             testNote = typingTest.TestNote;
             totalCorrectWordCharacters = typingTest.TotalCorrectWordCharacters;
             totalTypedCharacters = typingTest.TotalTypedCharacters;
 
-            totalTestSeconds = typingTest.totalTestSeconds;
+            totalTestSeconds = typingTest.TotalTestSeconds;
             difficulty = typingTest.Difficulty;
 
-            hesitatedLetters = hesitationAnalyser.hesitatedLetters;
-            hesitatedBigrams = hesitationAnalyser.hesitatedBigrams;
+            hesitatedLetters = hesitationAnalyser.HesitatedLetters;
+            hesitatedBigrams = hesitationAnalyser.HesitatedBigrams;
 
             letterOpportunities = typingTestManager.letterOpportunities;
             bigramOpportunities = typingTestManager.bigramOpportunities;
@@ -73,14 +73,14 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
         public void AnalyseTest()
         {
-            testAccuracy = ((totalCharacterAttempts - (double)incorrectCounter) / totalCharacterAttempts) * 100;
-            testAccuracy = Math.Round(testAccuracy, 2);
+            TestAccuracy = ((totalCharacterAttempts - (double)incorrectCounter) / totalCharacterAttempts) * 100;
+            TestAccuracy = Math.Round(TestAccuracy, 2);
             
-            netWPM = (totalCorrectWordCharacters / 5.0) * (60.0 / totalTestSeconds);
-            netWPM = Math.Round(netWPM, 1);
+            NetWPM = (totalCorrectWordCharacters / 5.0) * (60.0 / totalTestSeconds);
+            NetWPM = Math.Round(NetWPM, 1);
 
-            rawWPM = (totalTypedCharacters / 5.0) * (60.0 / totalTestSeconds);
-            rawWPM = Math.Round(rawWPM, 1);
+            RawWPM = (totalTypedCharacters / 5.0) * (60.0 / totalTestSeconds);
+            RawWPM = Math.Round(RawWPM, 1);
 
             #region LetterAnalysis
             // Adds total weighting for letters in test
@@ -104,12 +104,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
                 if (opportunities >= 5 && (errorRate >= 0.02 && hesitated))
                 {
-                    problemLetters.Add(letter, (errorRate, true));
+                    ProblemLetters.Add(letter, (errorRate, true));
                 }
 
                 else if (opportunities >= 5 && errorRate >= 0.04)
                 {
-                    problemLetters.Add(letter, (errorRate, false));
+                    ProblemLetters.Add(letter, (errorRate, false));
                 }
             }
             #endregion
@@ -135,12 +135,12 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
                 if (opportunities >= 3 && (errorRate >= 0.15 && hesitated))
                 {
-                    problemBigrams.Add(bigram, (errorRate, true));
+                    ProblemBigrams.Add(bigram, (errorRate, true));
                 }
 
                 else if (opportunities >= 3 && errorRate >= 0.25)
                 {
-                    problemBigrams.Add(bigram, (errorRate, false));
+                    ProblemBigrams.Add(bigram, (errorRate, false));
                 }
             }
             #endregion
@@ -148,7 +148,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
             int yes = 5;
             // initialises all test data to be saved after data is analysed and finalised
             TestSaver testSaver = new TestSaver(this);
-            testSaver.SaveTest(userID, testNote, difficulty, (double)netWPM, (double)rawWPM, (double)Math.Round(testAccuracy, 1), (int)typedWords, (int)incorrectCounter, (double)Math.Round(totalTestSeconds, 1));
+            testSaver.SaveTest(userID, testNote, difficulty, (double)NetWPM, (double)RawWPM, (double)Math.Round(TestAccuracy, 1), (int)typedWords, (int)incorrectCounter, (double)Math.Round(totalTestSeconds, 1));
             
         }
     }

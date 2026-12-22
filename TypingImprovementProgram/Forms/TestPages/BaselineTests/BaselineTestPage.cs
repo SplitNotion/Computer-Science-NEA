@@ -25,23 +25,19 @@ namespace TypingImprovementProgram.Forms.SetupPages
         BaselineTestGenerator generator = new BaselineTestGenerator();
         HesitationAnalyser hesitationAnalyser = new HesitationAnalyser();
 
-        bool testFinished = false;
-        public int incorrectCounter { get; set; }
-        public int totalCharacters { get; set; }
-        public int totalCharacterAttempts { get; set; }
-        public int totalWords { get; set; }
-        public int totalBaselineWords { get; set; }
-        public int typedWords { get; set; }
-        public int userID { get; set; }
-        public double totalTestSeconds { get; set; }
-        public int totalCorrectWordCharacters { get; set; }
-        int currentIndex = 0;
+        private bool testFinished = false;
+        private int currentIndex = 0;
         private Stopwatch totalTypingTimeStopwatch = new Stopwatch();
 
-        public int TotalCorrectWordCharacters => totalCorrectWordCharacters;
-        public int TotalWords => totalWords;
-        public int TypedWords => typedWords;
-        public int TotalCharacters => totalCharacters;
+        public int IncorrectCounter { get; private set; }
+        public int TotalCharacters { get; private set; }
+        public int TotalCharacterAttempts { get; private set; }
+        public int TotalWords { get; private set; }
+        public int TypedWords { get; private set; }
+        public int UserID { get; private set; }
+        public double TotalTestSeconds { get; private set; }
+        public int TotalCorrectWordCharacters { get; private set; }
+
         public int TotalTypedCharacters => currentIndex;
         public string TestNote => "Baseline Test";
         public string Difficulty => "Fixed";
@@ -51,7 +47,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
         public BaselineTestPage(int userID)
         {
             InitializeComponent();
-            this.userID = userID;
+            this.UserID = userID;
             lblCapsLockOnWarning.Visible = Control.IsKeyLocked(Keys.CapsLock);
             btnContinueBaselineTest.Visible = false;
 
@@ -62,8 +58,8 @@ namespace TypingImprovementProgram.Forms.SetupPages
             Controls.Add(display);
             LoadTest();
 
-            totalCharacters = display.TotalCharacters;
-            totalWords = display.TotalWords;
+            TotalCharacters = display.TotalCharacters;
+            TotalWords = display.TotalWords;
 
             UpdateProgressLabel();
             KeyPress += BaselineTestPage_KeyPress; // calls key press method
@@ -89,7 +85,7 @@ namespace TypingImprovementProgram.Forms.SetupPages
 
         public void UpdateProgressLabel()
         {
-            lbltypedWordProgressCounter.Text = typedWords + "/" + totalWords;
+            lbltypedWordProgressCounter.Text = TypedWords + "/" + TotalWords;
         }
 
         private void CapsLockChecker(object sender, KeyEventArgs e)
@@ -139,18 +135,18 @@ namespace TypingImprovementProgram.Forms.SetupPages
             }
             #endregion
 
-            totalCharacterAttempts++;
+            TotalCharacterAttempts++;
             if (currentIndex < display.Characters.Count)
             {
                 typingTestManager.RecordKey(display.Characters[currentIndex].Character);
             }
 
             incorrectCharacter = typingTestManager.CharacterBigramAttributeAssignment(e.KeyChar, currentIndex, display.Characters, out correctWordCharacters); // Character Assignment
-            totalCorrectWordCharacters += correctWordCharacters;
+            TotalCorrectWordCharacters += correctWordCharacters;
 
             if (incorrectCharacter != null)
             {
-                incorrectCounter++;
+                IncorrectCounter++;
             }
 
             bool nextCharacterExists = typingTestManager.MoveToNextCharacter(ref currentIndex, display.Characters); // whether test can continue to next character, or test should end
@@ -158,24 +154,17 @@ namespace TypingImprovementProgram.Forms.SetupPages
             // end of test event
             if (!nextCharacterExists)
             {
-                typingTestManager.StopTiming();
-                totalTypingTimeStopwatch.Stop();
-                testFinished = true;
-                btnContinueBaselineTest.Visible = true;
-                typedWords++;
-                keyboardVisualiserControl1.ResetKeyColours();
-                UpdateProgressLabel();
+                FinishTest();
             }
-
             else
             {
                 keyboardVisualiserControl1.SetKeyColour(display.Characters[currentIndex].Character, incorrectCharacter);
 
                 // updates number of typed words
-                if (display.Characters[currentIndex - 1].Character == ' ')
+                if (currentIndex > 0 && display.Characters[currentIndex - 1].Character == ' ')
                 {
-                    typedWords++;
-                    lbltypedWordProgressCounter.Text = typedWords + "/" + totalWords;
+                    TypedWords++;
+                    UpdateProgressLabel();
                 }
 
                 // shifts all text lines up when second row is completed
@@ -187,18 +176,28 @@ namespace TypingImprovementProgram.Forms.SetupPages
             display.Refresh();
         }
 
+        private void FinishTest()
+        {
+            typingTestManager.StopTiming();
+            totalTypingTimeStopwatch.Stop();
+            testFinished = true;
+            btnContinueBaselineTest.Visible = true;
+            TypedWords++;
+            keyboardVisualiserControl1.ResetKeyColours();
+            UpdateProgressLabel();
+
+        }
 
         private void btnContinueBaselineTest_Click(object sender, EventArgs e)
         {
-            totalBaselineWords += totalWords;
-            totalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
+            TotalTestSeconds = totalTypingTimeStopwatch.Elapsed.TotalSeconds;
             hesitationAnalyser.AnalyseHesitaton(typingTestManager.timings);
             PerformanceAnalyser performanceAnalyser = new PerformanceAnalyser(this, hesitationAnalyser, typingTestManager);
 
             totalTypingTimeStopwatch.Reset();
-            incorrectCounter = 0;
-            totalCharacterAttempts = 0;
-            totalCorrectWordCharacters = 0;
+            IncorrectCounter = 0;
+            TotalCharacterAttempts = 0;
+            TotalCorrectWordCharacters = 0;
             typingTestManager = new TypingTestManager();
             hesitationAnalyser = new HesitationAnalyser();
 
@@ -206,34 +205,41 @@ namespace TypingImprovementProgram.Forms.SetupPages
             currentIndex = 0;
             btnContinueBaselineTest.Visible = false;
             display.CurrentLine = 0;
-            typedWords = 0;
+            TypedWords = 0;
 
 
             if (generator.testNumber != 3)
             {
-                testFinished = false;
-                LoadTest();
-                totalWords = display.TotalWords;
-                totalCharacters = display.TotalCharacters;
-               // totalBaselineWords += totalWords;
-                UpdateProgressLabel();
+                ResetTest();
             }
-
             else
             {
-                Controls.Remove(display);
-                lbltypedWordProgressCounter.Visible = false;
-                keyboardPanel.Visible = false;
-                testFinished = true;
-
-                DatabaseManager.CompletedBaselineTest(userID);
-
-                this.FindForm().Hide();
-                MainPagesForm mainPagesForm = new MainPagesForm(userID);
-                mainPagesForm.Show();
+                CompleteBaselineTests();
             }
         }
 
+        private void ResetTest()
+        {
+            testFinished = false;
+            LoadTest();
+            TotalWords = display.TotalWords;
+            TotalCharacters = display.TotalCharacters;
+            UpdateProgressLabel();
+        }
+
+        private void CompleteBaselineTests()
+        {
+            Controls.Remove(display);
+            lbltypedWordProgressCounter.Visible = false;
+            keyboardPanel.Visible = false;
+            testFinished = true;
+
+            DatabaseManager.CompletedBaselineTest(UserID);
+
+            this.FindForm().Hide();
+            MainPagesForm mainPagesForm = new MainPagesForm(UserID);
+            mainPagesForm.Show();
+        }
 
     }
 }
