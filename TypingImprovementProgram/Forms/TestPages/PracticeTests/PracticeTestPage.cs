@@ -7,6 +7,13 @@ using TypingImprovementProgram.Interfaces;
 
 namespace TypingImprovementProgram.Forms.SetupPages
 {
+    // This class is the user control which the user uses to complete any Practice Test which the user requests to generate. Visibly, it is identical to the PracticeTestPage (excluding the Timed Test Mode and the results screen which is displayed after test completion)
+    // The user control contains both the TypingDisplayControl, which displays the text for the user to type (including their progress through the text), as well as the KeyboardVisualiserControl, which, as the name suggests, is a keyboard visualisation for the user to see exactly which key that they need to type next.
+    // This class manages the execution, and some processing, of what occurs in each test. For example, it contains the functions relating to the test starting and finishing and various event handlers. It also coordinates the performance analysis of each test.
+    // This class receives its tests from the PracticeTestGenerator class only.
+    // It also frequently references the TypingTestManager class for many of its methods, which contains methods identical to both this class and the BaselineTestPage class.
+    // All code that is still present in these classes, which may be the same in both, all require usage of the individual control's properties and fields (such as labels), so these have not been shared in TypingTestManager for this reason.
+
     public partial class PracticeTestPage : UserControl, ITypingTest
     {
         readonly TypingDisplayControl display = new TypingDisplayControl();

@@ -1,16 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Diagnostics.Metrics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TypingImprovementProgram.Models;
+﻿using TypingImprovementProgram.Models;
 
 namespace TypingImprovementProgram.Algorithms.TestAnalysis
 {
+    // This class is used to calculate the mean interval times of each individual letter and bigram which is typed by the user in each test they complete.
+    // Using these means, it uses the standard deviation formula to calculate a threshold whereby the letter/bigram can be described as having been hesitated on.
+    // Hesitation is then marked as true in the Hesitated boolean for each individual letter of bigram in the Problems database tables.
     internal class HesitationAnalyser
     {
+        private const double StandardDeviationAdjustment = 0.3;
+        private const int MinimumBigramOccurences = 3;
+
         private List<KeystrokeTiming> baselineTimings = new List<KeystrokeTiming>();
         private readonly Dictionary<char, double> letterMeanTimes = new Dictionary<char, double>();
         private readonly Dictionary<char, int> letterCount = new Dictionary<char, int>();
@@ -42,7 +41,6 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             AnalyseLetterHesitation();
             AnalyseBigramHesitation();
-            int yes = 3; ////////////////
         }
 
         // calculates the threshold in which letter should be characterised as having hesitation (via standard deviation formula)
@@ -61,7 +59,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             double meanTimings = sumTimings / countTimings; // Σx/n
             double standardDeviationTimings = Math.Sqrt((sumSquareTimings / countTimings) - Math.Pow((sumTimings / countTimings), 2)); // σ
-            slowSpeedThreshold = meanTimings + 0.5 * standardDeviationTimings;
+            slowSpeedThreshold = meanTimings + (StandardDeviationAdjustment * standardDeviationTimings); // 0.3σ above the mean 
 
 
             foreach (KeystrokeTiming timing in baselineTimings)
@@ -79,6 +77,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 letterCount[letter]++;
             }
 
+            // calculates the mean time for each individual letter
             foreach (char letter in letterTotals.Keys)
             {
                 letterMeanTimes[letter] = letterTotals[letter] / letterCount[letter];
@@ -86,13 +85,14 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             foreach (var letter in letterMeanTimes)
             {
-                if (letter.Value > (meanTimings + (standardDeviationTimings)))  // needs adjustment 0.3
+                if (letter.Value > (meanTimings + (standardDeviationTimings)))
                 {
                     HesitatedLetters.Add(letter.Key);
                 }
             }
         }
 
+        // calculates the threshold in which bigrams should be characterised as having hesitation (via standard deviation formula used above)
         private void AnalyseBigramHesitation()
         {
             for (int i = 1; i < baselineTimings.Count; i++)
@@ -101,7 +101,6 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 char currentLetter = baselineTimings[i].CharacterTyped;
 
                 string bigram = previousLetter + "" + currentLetter;
-
                 double seconds = baselineTimings[i].TimeSinceLastTypedKey.TotalSeconds;
 
                 if (!bigramTotals.ContainsKey(bigram))
@@ -114,6 +113,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 bigramCount[bigram]++;
             }
 
+            // calculates the mean time for each individual bigram
             foreach (string bigram in bigramTotals.Keys)
             {
                 bigramMeanTimes[bigram] = bigramTotals[bigram] / bigramCount[bigram];
@@ -121,7 +121,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
 
             foreach (var bigram in bigramMeanTimes)
             {
-                if (bigramCount[bigram.Key] >= 3 && bigram.Value > (slowSpeedThreshold)) // needs adjustment 0.98
+                if (bigramCount[bigram.Key] >= MinimumBigramOccurences && bigram.Value > (slowSpeedThreshold))
                 {
                     HesitatedBigrams.Add(bigram.Key);
                 }

@@ -8,6 +8,14 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
     // After the data passes through this class, then we are left with two dictionaries containing all the problem letters and bigrams, to be sent to the user's database table.
     internal class PerformanceAnalyser
     {
+        private const double LetterHesitationErrorRateMinimum = 0.15;
+        private const double LetterErrorRateMinimum = 0.25;
+        private const double BigramHesitationErrorRateMinimum = 0.02;
+        private const double BigramErrorRateMinimum = 0.04;
+        private const int LetterMinimumOpportunities = 5;
+        private const int BigramMinimumOpportunities = 3;
+
+
         private readonly int incorrectCounter;
         private readonly int totalCharacterAttempts;
         private readonly int typedWords;
@@ -33,9 +41,6 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
         public double NetWPM;
         public double RawWPM;
        
-        private readonly Dictionary<char, double> testLetters = new Dictionary<char, double>(); // can delete once problem boundary multipliers are finalised
-        private readonly Dictionary<string, double> testBigrams = new Dictionary<string, double>(); // can delete once problem boundary multipliers are finalised
-
         public PerformanceAnalyser(ITypingTest typingTest, HesitationAnalyser hesitationAnalyser, TypingTestManager typingTestManager)
         {
             incorrectCounter = typingTest.IncorrectCounter;
@@ -81,7 +86,7 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 char letter = item.Key;
                 int opportunities = item.Value;
 
-                if (opportunities < 5 || letter == ' ')
+                if (opportunities < LetterMinimumOpportunities || letter == ' ')
                 {
                     continue;
                 }
@@ -90,14 +95,13 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 double errorRate = ((double)errors / opportunities);
                 bool hesitated = hesitatedLetters.Contains(letter);
 
-                testLetters.Add(letter, errorRate); ////////////////////
-
-                if (opportunities >= 5 && (errorRate >= 0.02 && hesitated))
+                // adds letter to problem letters depending on specific error rate/hesitation values
+                if (opportunities >= LetterMinimumOpportunities && (errorRate >= LetterHesitationErrorRateMinimum && hesitated))
                 {
                     ProblemLetters.Add(letter, (errorRate, true));
                 }
 
-                else if (opportunities >= 5 && errorRate >= 0.04)
+                else if (opportunities >= LetterMinimumOpportunities && errorRate >= LetterErrorRateMinimum)
                 {
                     ProblemLetters.Add(letter, (errorRate, false));
                 }
@@ -112,7 +116,8 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 string bigram = item.Key;
                 int opportunities = item.Value;
 
-                if (opportunities < 3 || bigram.Contains(' '))
+                // if bigram appears too infrequently or is at the start/end of a word, then discount it in analysis
+                if (opportunities < BigramMinimumOpportunities || bigram.Contains(' '))
                 {
                     continue;
                 }
@@ -121,14 +126,13 @@ namespace TypingImprovementProgram.Algorithms.TestAnalysis
                 double errorRate = ((double)errors / opportunities);
                 bool hesitated = hesitatedBigrams.Contains(bigram);
 
-                testBigrams.Add(bigram, errorRate); /////////////////////
-
-                if (opportunities >= 3 && (errorRate >= 0.15 && hesitated))
+                // adds letter to problem letters depending on specific error rate/hesitation values
+                if (opportunities >= BigramMinimumOpportunities && (errorRate >= BigramHesitationErrorRateMinimum && hesitated))
                 {
                     ProblemBigrams.Add(bigram, (errorRate, true));
                 }
 
-                else if (opportunities >= 3 && errorRate >= 0.25)
+                else if (opportunities >= BigramMinimumOpportunities && errorRate >= BigramErrorRateMinimum)
                 {
                     ProblemBigrams.Add(bigram, (errorRate, false));
                 }

@@ -3,7 +3,7 @@
 namespace TypingImprovementProgram.Forms.TestPages
 {
     // This class is one of the most complicated in the entire system.
-    // It's role is to recieve the generated tests, and to paint each line of words onto the screen using the OnPaint() method, instead of simply displaying text.
+    // Its role is to receive the generated tests, and to paint each line of words onto the screen using the OnPaint() method, instead of simply displaying text.
     // It also prevents lines from overflowing the designated space on the screen, as each test has independently generated words of different lengths.
     // Everything that is displayed onto the visible typing text display, is managed through this class.
 

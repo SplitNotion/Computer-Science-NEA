@@ -1,6 +1,6 @@
 ﻿namespace TypingImprovementProgram.Forms.SetupPages
 {
-    // This class houses the KeyboardVisualiser, which is used as a virtual display of the user's keyboard, so they can easily tell which key they need to press next on their screen.
+    // This class houses the Keyboard Visualiser, which is used as a virtual display of the user's keyboard, so they can easily tell which key they need to press next on their screen.
     public partial class KeyboardVisualiserControl : UserControl
     {
         private readonly List<KeyboardKey> keys = new List<KeyboardKey>();

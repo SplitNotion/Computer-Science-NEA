@@ -1,6 +1,7 @@
 ﻿namespace TypingImprovementProgram.Forms.SetupPages
 {
-    //  The main form class which houses the PracticeTestPage screen, and respective test results. It primarily manages the visibility of the screen, including opening and closing events.
+    // This form contains the PracticeTestPage user control. It is primarily responsible for displaying all relevant data regarding the custom practice tests which are generated on request by the user.
+    // This would be after they have completed the initial baseline test.
     public partial class PracticeTestForm : Form
     {
         private readonly int userID;

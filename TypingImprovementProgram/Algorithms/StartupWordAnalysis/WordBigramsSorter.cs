@@ -3,7 +3,7 @@
 namespace TypingImprovementProgram.Algorithms.WordAnalysis
 {
     // This class counts the frequency of each individual bigram which can be made from all words in the Words database. 
-    // It is used to help refine the retrieval of words from the database for test generation.
+    // It is used to help refine the retrieval of words from the database for test generation, specifically for ProblemLetters, where each word must have a minimum frequency of the chosen problem letter for it to be picked for test generation.
     internal class WordBigramsSorter
     {
         public Dictionary<string, int> PossibleBigramsDictionary { get; set; }

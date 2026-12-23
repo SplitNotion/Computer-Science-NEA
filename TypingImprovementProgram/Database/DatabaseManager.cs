@@ -833,7 +833,7 @@ namespace TypingImprovementProgram.Database
             return possibleWords;
         }
 
-        // method which retrieves all possible words which contain a specific letter, so that they may be used during test generation
+        // method which retrieves all possible words which contain a specific letter at least three times, so that they may be used during test generation
         public static List<string> GetWordsFromChosenLetters(char letter)
         {
             List<string> possibleWords = new List<string>();

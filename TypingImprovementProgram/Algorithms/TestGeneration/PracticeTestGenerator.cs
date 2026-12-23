@@ -3,7 +3,7 @@
 namespace TypingImprovementProgram.Algorithms.TestGeneration
 {
     // This class is used to generate the Practice Tests that the user requests, whilst abiding by the user's selected test settings.
-    // In essence, this class requests all the possible words from the database which include the the two previous tests' Problem Letters and Bigrams and mixes them with a randomised selection of words from the database.
+    // In essence, this class requests all the possible words from the database which include the two previous tests' Problem Letters and Bigrams and mixes them with a randomised selection of words from the database.
     // Similar to the BaselineTestGenerator, it splits these words into indivdual lines of words which are then used for each individual practice test.
     internal class PracticeTestGenerator
     {
@@ -19,6 +19,7 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
         private const int RandomisedWordCountMax = 66;
         private const int TimedWordCount = 99;
         private const int WordsPerLine = 15;
+        private const int MinimumBigramsValue = 3;
 
         private readonly int testTiming;
         private int testWords;
@@ -68,7 +69,6 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             problemLetters = PreviousTestDataOrganiser.CombineLetterData(fetchedTestData.previousProblemLetters, fetchedTestData.currentProblemLetters, fetchedTestData.oldestProblemLetters);
             problemBigrams = PreviousTestDataOrganiser.CombineBigramData(fetchedTestData.previousProblemBigrams, fetchedTestData.currentProblemBigrams, fetchedTestData.oldestProblemBigrams);
 
-            int yes = 5; ///////
             ChooseBigramsWords(problemBigrams);
             ChooseLettersWords(problemLetters);
             MergeWordsForTest();
@@ -103,9 +103,14 @@ namespace TypingImprovementProgram.Algorithms.TestGeneration
             List<string> chosenBigrams = new List<string>();
 
             // if bigram error rate is greater than 0.4, or is a hesitated bigram, then accept bigram
+            // alternatively if total number of available bigrams is 3 or less, then use all
             foreach (var bigram in problemBigrams)
             {
                 if (bigram.Value.errorRate > ErrorRateBigramMax || bigram.Value.hesitation)
+                {
+                    chosenBigrams.Add(bigram.Key);
+                }
+                else if (problemBigrams.Count <= MinimumBigramsValue)
                 {
                     chosenBigrams.Add(bigram.Key);
                 }

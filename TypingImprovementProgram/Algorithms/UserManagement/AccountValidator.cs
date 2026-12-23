@@ -2,7 +2,7 @@
 
 namespace TypingImprovementProgram.Algorithms.UserManagement
 {
-    // This class is used to validate Usernames and Passwords in the Login/Signup Pages, as well as in the Settings Page where they can be updated by the user.
+    // This class is used to validate usernames and passwords in the Login/Signup Pages, as well as in the Settings Page where they can be updated by the user.
     internal static class AccountValidator
     {
         // method which validates the inputs for a new account being created

@@ -89,7 +89,7 @@ namespace TypingImprovementProgram.Forms.MainPages
 
             int total = 0;
             string problemLetters = "";
-            foreach (var problemLetter in fetchedProblemData.currentProblemLetters.Keys)
+            foreach (var problemLetter in fetchedProblemData.currentProblemLetters.Keys.Concat(fetchedProblemData.previousProblemLetters.Keys).Concat(fetchedProblemData.oldestProblemLetters.Keys).Distinct())
             {
                 if (total > MaxProblemsDisplayed)
                 {
@@ -104,7 +104,7 @@ namespace TypingImprovementProgram.Forms.MainPages
 
             total = 0;
             string problemBigrams = "";
-            foreach (var problemBigram in fetchedProblemData.currentProblemBigrams.Keys)
+            foreach (var problemBigram in fetchedProblemData.currentProblemBigrams.Keys.Concat(fetchedProblemData.previousProblemBigrams.Keys).Concat(fetchedProblemData.oldestProblemBigrams.Keys).Distinct())
             {
                 // prevents there from being 
                 if (total > MaxProblemsDisplayed)
